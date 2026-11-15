@@ -64,7 +64,7 @@ A complete, fully functional, premium-quality interactive television quiz show w
 ### Installation
 ```bash
 # Clone or navigate to the workspace
-cd "c:\Users\Administrator\Downloads\kbc jb intern"
+cd crorepati-game
 
 # Install dependencies
 npm install

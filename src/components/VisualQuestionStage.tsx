@@ -37,6 +37,7 @@ export const VisualQuestionStage: React.FC<VisualQuestionStageProps> = ({
   }, [question.id]);
 
   const imageSrc = question.image_file || question.image_full_file || '/assets/brand/crorepati-logo.png';
+  const isPlaceLocation = question.visual_category === 'place_location' || question.category?.toLowerCase().includes('heritage') || question.category?.toLowerCase().includes('geography');
 
   return (
     <div className="w-full flex flex-col items-center select-none">
@@ -44,7 +45,7 @@ export const VisualQuestionStage: React.FC<VisualQuestionStageProps> = ({
       <div className="flex flex-wrap items-center justify-center gap-2 mb-1.5">
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-gradient-to-r from-amber-950 via-indigo-950 to-blue-950 text-amber-300 border border-amber-500/60 shadow">
           <Sparkles className="w-3.5 h-3.5 text-amber-400" />
-          <span>VISUAL IDENTIFICATION — FAMOUS INDIAN PERSONALITIES</span>
+          <span>{isPlaceLocation ? 'VISUAL IDENTIFICATION — HISTORIC INDIAN PLACES' : 'VISUAL IDENTIFICATION — FAMOUS INDIAN PERSONALITIES'}</span>
         </div>
 
         {/* Category Pill */}

@@ -60,7 +60,7 @@ export const FFFStage: React.FC<FFFStageProps> = ({
   };
 
   const handleSubmit = () => {
-    if (phase !== 'FFF_ACTIVE' || hasSubmitted) return;
+    if (phase !== 'FFF_ACTIVE' || hasSubmitted || timerSeconds <= 0) return;
     if (onSubmit) {
       onSubmit(arrangedOrder);
     }
@@ -323,15 +323,20 @@ export const FFFStage: React.FC<FFFStageProps> = ({
         {!isHostPreview && !hasSubmitted && phase === 'FFF_ACTIVE' ? (
           <div className="w-full flex items-center justify-between">
             <span className="text-xs text-slate-400">
-              Arrange items 1 to 4 above, then submit immediately.
+              {timerSeconds <= 0 ? 'Time expired. Submissions closed.' : 'Arrange items 1 to 4 above, then submit immediately.'}
             </span>
             <button
               type="button"
+              disabled={timerSeconds <= 0}
               onClick={handleSubmit}
-              className="bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold text-sm px-6 py-2 rounded-lg shadow transition flex items-center gap-2 cursor-pointer"
+              className={`${
+                timerSeconds <= 0
+                  ? 'bg-slate-700 text-slate-400 cursor-not-allowed opacity-50'
+                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer'
+              } text-sm px-6 py-2 rounded-lg shadow transition flex items-center gap-2`}
             >
               <Send className="w-4 h-4 stroke-[2.5]" />
-              <span>LOCK &amp; SUBMIT ORDER</span>
+              <span>{timerSeconds <= 0 ? 'TIME EXPIRED' : 'LOCK & SUBMIT ORDER'}</span>
             </button>
           </div>
         ) : !isHostPreview && hasSubmitted ? (

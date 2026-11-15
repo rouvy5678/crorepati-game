@@ -1470,26 +1470,26 @@
   {
     "id": "VIS_SET11_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 11,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Indian Sports",
-    "question": "Identify this six-time World Champion Indian boxer shown in the photograph:",
+    "category": "Indian Heritage & Architecture",
+    "question": "Identify this 8th-century architectural marvel in Rajasthan featuring 3,500 narrow steps arranged in perfect symmetry over 13 stories:",
     "options": {
-      "A": "Mary Kom",
-      "B": "Nikhat Zareen",
-      "C": "Lovlina Borgohain",
-      "D": "Sarita Devi"
+      "A": "Chand Baori",
+      "B": "Rani ki Vav",
+      "C": "Agrasen ki Baoli",
+      "D": "Adalaj Stepwell"
     },
     "correct_option": "A",
-    "explanation": "Magnificent Mary Kom from Manipur is the only boxer in history to become World Amateur Boxing Champion six times.",
+    "explanation": "Chand Baori in Abhaneri, Rajasthan is one of the deepest and largest stepwells in the world, built by King Chanda in the 8th–9th century.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_11.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_11.jpg",
-    "image_caption": "Mary Kom • Indian Sports",
-    "source_info": "Rashtrapati Bhavan • GODL-India • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_11.jpg",
+    "image_full_file": "/assets/questions/images/places/place_11.jpg",
+    "image_caption": "Chand Baori Stepwell • Abhaneri, Rajasthan",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Chand_Baori_perspective_panorama_(July_2022).jpg"
   },
   {
     "id": "Q1104",
@@ -1513,26 +1513,26 @@
   {
     "id": "AUD_SET11_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 11,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Which legendary 1968 comic classical jugalbandi duel composed by R.D. Burman and sung by Kishore Kumar and Manna Dey is heard here?",
+    "category": "Stand-Up Comedy & Satire",
+    "question": "Listen to this witty rustic stand-up monologue in Hindi. Which celebrated Indian Hasya Kavi renowned for his deadpan humor is delivering this?",
     "options": {
-      "A": "Ek Chatur Naar (Padosan)",
-      "B": "Mere Samnewali Khidki Mein",
-      "C": "Bhai Battoor",
-      "D": "Aao Aao Sanwaria"
+      "A": "Surendra Sharma",
+      "B": "Ashok Chakradhar",
+      "C": "Hariom Panwar",
+      "D": "Kumar Vishwas"
     },
     "correct_option": "A",
-    "explanation": "'Ek Chatur Naar' is an immortal comedic duel between Kishore Kumar (voicing Sunil Dutt) and Manna Dey (voicing Mehmood).",
-    "audio_file": "/assets/questions/audio/song/song_clue_11.mp3",
-    "audio_description": "Ek Chatur Naar Karke Sringaar (Padosan (1968))",
+    "explanation": "Padma Shri Surendra Sharma is famous for his deadpan Marwari style and trademark 'Do Chaar Pantiya' comedy about husband-wife dialogues.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_01.mp3",
+    "audio_description": "Surendra Sharma Hasya Kavi live standup satire excerpt.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Live Hasya Kavi Comic Recital",
     "verified": true,
-    "source_info": "Internet Archive (dc-4484-ek-chatur-naar...) • Angel First Press Recording"
+    "source_info": "Internet Archive Cultural Satire Collection • Public Cultural Broadcast"
   },
   {
     "id": "Q1106",
@@ -1613,26 +1613,26 @@
   {
     "id": "VIS_SET12_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 12,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Indian History",
-    "question": "Identify this Father of the Nation and leader of India's independence movement shown in the photograph:",
+    "category": "Indian Heritage & Sculpture",
+    "question": "Known for its colossal ancient rock-carved reliefs of Lord Shiva dating back to the 7th–9th centuries, identify this historic pilgrimage site in Tripura:",
     "options": {
-      "A": "Mahatma Gandhi",
-      "B": "Gopal Krishna Gokhale",
-      "C": "Dadabhai Naoroji",
-      "D": "Bal Gangadhar Tilak"
+      "A": "Elephanta Caves",
+      "B": "Unakoti",
+      "C": "Badami Caves",
+      "D": "Udayagiri Caves"
     },
-    "correct_option": "A",
-    "explanation": "Mohandas Karamchand Gandhi, revered as Mahatma Gandhi, pioneered non-violent resistance (Satyagraha) that led India to independence.",
+    "correct_option": "B",
+    "explanation": "Unakoti in Tripura, meaning 'one less than a crore', features massive bas-relief rock carvings of Shiva and other deities in the Raghunandan hills.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_12.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_12.jpg",
-    "image_caption": "Mahatma Gandhi • Indian History",
-    "source_info": "Studio portrait, London, 1931 • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_12.jpg",
+    "image_full_file": "/assets/questions/images/places/place_12.jpg",
+    "image_caption": "Unakoti Rock Reliefs • Kailashahar, Tripura",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Unakoti_3.jpg"
   },
   {
     "id": "Q1204",
@@ -1656,26 +1656,26 @@
   {
     "id": "AUD_SET12_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 12,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Which 1958 comedy musical classic composed by S.D. Burman and featuring Kishore Kumar and Madhubala has this unmistakable rain banter melody?",
+    "category": "Classic Comic Radio & Banter",
+    "question": "Listen to this cheerful, goofy comic dialogue banter. Which versatile legend of Indian cinema is famous for this eccentric vocal humor?",
     "options": {
-      "A": "Haal Kaisa Hai Janab Ka",
-      "B": "Ek Ladki Bheegi Bhaagi Si",
-      "C": "Paanch Rupaiya Baara Aana",
-      "D": "Babu Samjho Ishaare"
+      "A": "Kishore Kumar",
+      "B": "Johnny Walker",
+      "C": "Mehmood",
+      "D": "Utpal Dutt"
     },
     "correct_option": "A",
-    "explanation": "Composed by S.D. Burman with lyrics by Majrooh Sultanpuri for 'Chalti Ka Naam Gaadi' (1958), sung by Kishore Kumar and Asha Bhosle.",
-    "audio_file": "/assets/questions/audio/song/song_clue_12.mp3",
-    "audio_description": "Haal Kaisa Hai Janab Ka (Chalti Ka Naam Gaadi (1958))",
+    "explanation": "Kishore Kumar was iconic not just as a singer, but as an unmatched comic actor known for improvisational yodels, giggles, and spontaneous banter.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_02.mp3",
+    "audio_description": "Kishore Kumar comic dialogue banter and comedic laugh.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Classic Comic Banter & Yodel",
     "verified": true,
-    "source_info": "Internet Archive (haal-kaisa-hai-janab) • Vintage Master Recording"
+    "source_info": "Broadcast Archive Archive.org • Historical Radio Archive"
   },
   {
     "id": "Q1206",
@@ -1756,26 +1756,26 @@
   {
     "id": "VIS_SET13_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 13,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Indian History",
-    "question": "Identify this revered Indian freedom fighter and leader of the Azad Hind Fauj shown in the photograph:",
+    "category": "Indian Geography & Landscapes",
+    "question": "Recognized as the world's largest inhabited river island situated on the Brahmaputra River, identify this unique cultural hub in Assam:",
     "options": {
-      "A": "Bhagat Singh",
-      "B": "Subhas Chandra Bose",
-      "C": "Chandrashekhar Azad",
-      "D": "Rash Behari Bose"
+      "A": "Majuli",
+      "B": "Divar Island",
+      "C": "Munroe Island",
+      "D": "St. Mary's Islands"
     },
-    "correct_option": "B",
-    "explanation": "Netaji Subhas Chandra Bose led the Indian National Army (Azad Hind Fauj) with the clarion call 'Give me blood, and I shall give you freedom!'.",
+    "correct_option": "A",
+    "explanation": "Majuli in Assam is the world largest inhabited river island, formed by the Brahmaputra and Subansiri rivers, and is the hub of Neo-Vaishnavite culture.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_13.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_13.jpg",
-    "image_caption": "Subhas Chandra Bose • Indian History",
-    "source_info": "Netaji Research Bureau • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_13.jpg",
+    "image_full_file": "/assets/questions/images/places/place_13.jpg",
+    "image_caption": "Majuli River Island • Brahmaputra River, Assam",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Doriya_River_of_Majuli.jpg"
   },
   {
     "id": "Q1304",
@@ -1799,26 +1799,26 @@
   {
     "id": "AUD_SET13_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 13,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Identify this legendary 1971 psychedelic rock guitar riff and beat composed by R.D. Burman and sung by Asha Bhosle:",
+    "category": "Classic Bollywood Comedy Duels",
+    "question": "Listen to this high-octane musical comedy argument between two classical gurus. Which legendary comedic actor plays Master Pillai here?",
     "options": {
-      "A": "Dum Maro Dum (Hare Rama Hare Krishna)",
-      "B": "Mehbooba Mehbooba (Sholay)",
-      "C": "Piya Tu Ab To Aaja (Caravan)",
-      "D": "Yeh Mera Dil (Don)"
+      "A": "Mehmood",
+      "B": "Kishore Kumar",
+      "C": "Mukri",
+      "D": "Om Prakash"
     },
     "correct_option": "A",
-    "explanation": "'Dum Maro Dum' revolutionized Indian film music with its cutting-edge fuzz guitar and bassline, composed by R.D. Burman and picturized on Zeenat Aman.",
-    "audio_file": "/assets/questions/audio/song/song_clue_13.mp3",
-    "audio_description": "Dum Maro Dum (Hare Rama Hare Krishna (1971))",
+    "explanation": "Mehmood delivered an iconic comedic performance as Master Pillai in the musical duel 'Ek Chatur Naar' in Padosan (1968).",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_03.mp3",
+    "audio_description": "Mehmood & Kishore Kumar comic vocal duel excerpt.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Classic Musical Comic Banter",
     "verified": true,
-    "source_info": "Internet Archive (DumMaroDum_867) • Vintage Master Recording"
+    "source_info": "Padosan Historical Recording • Internet Archive"
   },
   {
     "id": "Q1306",
@@ -1899,26 +1899,26 @@
   {
     "id": "VIS_SET14_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 14,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Indian History & Public Life",
-    "question": "Identify this 'Iron Man of India' who unified the princely states shown in the photograph:",
+    "category": "Indian Heritage & Architecture",
+    "question": "Identify this 16th-century Vijayanagara temple in Andhra Pradesh renowned for its monolithic Nandi and miraculous hanging pillar that does not touch the ground:",
     "options": {
-      "A": "C. Rajagopalachari",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Govind Ballabh Pant",
-      "D": "Maulana Abul Kalam Azad"
+      "A": "Lepakshi Veerabhadra Temple",
+      "B": "Simhachalam Temple",
+      "C": "Yaganti Temple",
+      "D": "Srikalahasti Temple"
     },
-    "correct_option": "B",
-    "explanation": "Sardar Vallabhbhai Patel, India's first Deputy Prime Minister and Home Minister, integrated over 565 princely states into the unified Republic of India.",
+    "correct_option": "A",
+    "explanation": "The Veerabhadra Temple in Lepakshi, Andhra Pradesh is celebrated for its hanging pillar, intricate murals, and the colossal monolithic Lepakshi Nandi.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_14.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_14.jpg",
-    "image_caption": "Sardar Vallabhbhai Patel • Indian History & Public Life",
-    "source_info": "Government of India • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_14.jpg",
+    "image_full_file": "/assets/questions/images/places/place_14.jpg",
+    "image_caption": "Veerabhadra Temple • Lepakshi, Andhra Pradesh",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Front_side_of_Veerabhadra_Temple,_Lepakshi.jpg"
   },
   {
     "id": "Q1404",
@@ -1942,26 +1942,26 @@
   {
     "id": "AUD_SET14_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 14,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Identify this iconic mandolin and acoustic guitar intro from the longest-running film in Indian cinema history:",
+    "category": "Slapstick Sound Effects",
+    "question": "Listen to this iconic spring sound! In classic television slapstick comedy, this sound effect universally signifies:",
     "options": {
-      "A": "Tujhe Dekha Toh Yeh Jaana Sanam (DDLJ)",
-      "B": "Mehndi Laga Ke Rakhna",
-      "C": "Ruk Ja O Dil Deewane",
-      "D": "Ho Gaya Hai Tujhko Toh Pyar"
+      "A": "A character bouncing off an elastic trampoline or mattress",
+      "B": "A door slowly creaking shut",
+      "C": "Thunder rumbling in the mountains",
+      "D": "A clock ticking midnight"
     },
     "correct_option": "A",
-    "explanation": "Composed by Jatin-Lalit for Yash Chopra's 'DDLJ' (1995), the mandolin opening played by Kishore Sodha became the definitive sound of 90s romance.",
-    "audio_file": "/assets/questions/audio/song/song_clue_14.mp3",
-    "audio_description": "Tujhe Dekha Toh Yeh Jaana Sanam (Dilwale Dulhania Le Jayenge (1995))",
+    "explanation": "The cartoon 'boing' spring sound is the universal staple of slapstick comedy, indicating bouncy physical mishaps.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_04.mp3",
+    "audio_description": "Classic slapstick physical comedy boing spring sound.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Slapstick Sound Effect",
     "verified": true,
-    "source_info": "Internet Archive (tujhe-dekha-to-) • Authorized Cultural Archive"
+    "source_info": "Wikimedia Commons • CC BY-SA 3.0"
   },
   {
     "id": "Q1406",
@@ -2042,26 +2042,26 @@
   {
     "id": "VIS_SET15_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 15,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Indian History & Public Life",
-    "question": "Identify the first Prime Minister of independent India shown in the photograph:",
+    "category": "Indian Geography & Wildlife",
+    "question": "Famous for its unique floating circular biomass islands known as 'phumdis' and the endangered Sangai deer, identify this freshwater lake in Manipur:",
     "options": {
-      "A": "Lal Bahadur Shastri",
-      "B": "Jawaharlal Nehru",
-      "C": "Dr. Rajendra Prasad",
-      "D": "Dr. S. Radhakrishnan"
+      "A": "Loktak Lake",
+      "B": "Chilika Lake",
+      "C": "Wular Lake",
+      "D": "Vembanad Lake"
     },
-    "correct_option": "B",
-    "explanation": "Pandit Jawaharlal Nehru served as the first Prime Minister of independent India from 1947 to 1964 and architect of modern parliamentary democracy.",
+    "correct_option": "A",
+    "explanation": "Loktak Lake in Manipur is the largest freshwater lake in Northeast India, home to Keibul Lamjao, the world's only floating national park.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_15.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_15.jpg",
-    "image_caption": "Jawaharlal Nehru • Indian History & Public Life",
-    "source_info": "Dutch National Archives • CC0 • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_15.jpg",
+    "image_full_file": "/assets/questions/images/places/place_15.jpg",
+    "image_caption": "Loktak Lake & Floating Phumdis • Moirang, Manipur",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:The_Loktak_Lake.jpg"
   },
   {
     "id": "Q1504",
@@ -2085,26 +2085,26 @@
   {
     "id": "AUD_SET15_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 15,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Which historic debut composition by A.R. Rahman from Mani Ratnam's 1992 film 'Roja' features this joyous flute and acoustic groove?",
+    "category": "Comedy Foley Effects",
+    "question": "Listen to this explosive comedic moment! Which involuntary human sound effect just humorously blew away the scene?",
     "options": {
-      "A": "Chinna Chinna Aasai / Dil Hai Chhota Sa",
-      "B": "Yeh Haseen Wadiyan / Pudhu Vellai Mazhai",
-      "C": "Roja Jaaneman / Kaadhal Rojave",
-      "D": "Chhoti Si Aasha"
+      "A": "A theatrical explosive sneeze",
+      "B": "A balloon popping",
+      "C": "A tire blowing out",
+      "D": "A bottle cork bursting"
     },
     "correct_option": "A",
-    "explanation": "A.R. Rahman's debut film 'Roja' (1992) earned him the National Film Award for Best Music Direction; TIME magazine listed it among the 10 Best Soundtracks of All Time.",
-    "audio_file": "/assets/questions/audio/song/song_clue_15.mp3",
-    "audio_description": "Chinna Chinna Aasai / Dil Hai Chhota Sa (Roja (1992))",
+    "explanation": "An exaggerated theatrical sneeze, universally used in comedy sketches to blow off disguises or disrupt formal quiet ceremonies.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_05.mp3",
+    "audio_description": "Comedic theatrical sneeze sound effect.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Exaggerated Human Foley Effect",
     "verified": true,
-    "source_info": "Internet Archive (ChinnaChinnaAasai) • Original Soundtrack Recording"
+    "source_info": "Wikimedia Commons • CC0 Public Domain"
   },
   {
     "id": "Q1506",
@@ -2185,26 +2185,26 @@
   {
     "id": "VIS_SET16_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 16,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Science & Technology",
-    "question": "Identify this beloved scientist and 11th President of India known as the 'Missile Man' shown in the photograph:",
+    "category": "Indian Prehistory & Archaeology",
+    "question": "Identify this UNESCO World Heritage site in Madhya Pradesh containing over 750 prehistoric rock shelters spanning the Paleolithic to Mesolithic eras:",
     "options": {
-      "A": "Vikram Sarabhai",
-      "B": "Homi J. Bhabha",
-      "C": "A.P.J. Abdul Kalam",
-      "D": "Satish Dhawan"
+      "A": "Bhimbetka",
+      "B": "Edakkal Caves",
+      "C": "Jogimara Caves",
+      "D": "Belum Caves"
     },
-    "correct_option": "C",
-    "explanation": "Dr. A.P.J. Abdul Kalam, the 'Missile Man of India', served as the 11th President of India and spearheaded India's space launch vehicle and missile technology.",
+    "correct_option": "A",
+    "explanation": "Bhimbetka Rock Shelters in Raisen, Madhya Pradesh preserve some of the earliest traces of human life on the Indian subcontinent, with paintings dating back 30,000 years.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_16.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_16.jpg",
-    "image_caption": "Dr. A.P.J. Abdul Kalam • Science & Technology",
-    "source_info": "Government of India • GODL-India • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_16.jpg",
+    "image_full_file": "/assets/questions/images/places/place_16.jpg",
+    "image_caption": "Prehistoric Rock Shelters • Bhimbetka, Madhya Pradesh",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Rock_Shelter_8,_Bhimbetka_02.jpg"
   },
   {
     "id": "Q1604",
@@ -2228,26 +2228,26 @@
   {
     "id": "AUD_SET16_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 16,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Recognize this haunting Sufi-influenced melody and percussion intro composed by A.R. Rahman from the 1995 film 'Bombay':",
+    "category": "Animation & Prank Sounds",
+    "question": "Listen to this mischievous high-pitched giggle. Which comedy archetype does this infectious laugh depict?",
     "options": {
-      "A": "Kehna Hi Kya (Bombay)",
-      "B": "Tu Hi Re (Bombay)",
-      "C": "Hamma Hamma (Bombay)",
-      "D": "Kuchi Kuchi Rakma (Bombay)"
+      "A": "Mischievous cartoon prankster",
+      "B": "Solemn newsreader",
+      "C": "Military drill instructor",
+      "D": "Opera soprano singer"
     },
     "correct_option": "A",
-    "explanation": "Composed by A.R. Rahman, 'Kehna Hi Kya' (sung by K.S. Chithra) was praised internationally and sampled by artists worldwide.",
-    "audio_file": "/assets/questions/audio/song/song_clue_16.mp3",
-    "audio_description": "Kehna Hi Kya / Kannalane (Bombay (1995))",
+    "explanation": "This playful, high-spirited cartoon giggle is the quintessential sound of animated pranksters and comic mischief-makers.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_06.mp3",
+    "audio_description": "Mischievous cartoon prankster chuckles and giggles.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Cartoon Vocalization",
     "verified": true,
-    "source_info": "Internet Archive (KehnaHiKyaCover...) • Acoustic Re-performance"
+    "source_info": "Wikimedia Commons • Public Domain"
   },
   {
     "id": "Q1606",
@@ -2328,26 +2328,26 @@
   {
     "id": "VIS_SET17_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 17,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Science & Space",
-    "question": "Identify the first woman of Indian origin in space shown in the photograph:",
+    "category": "Geological Wonders of India",
+    "question": "Formed around 52,000 years ago by a high-velocity extraterrestrial meteorite impact on basalt rock, identify this unique saline lake in Maharashtra:",
     "options": {
-      "A": "Sunita Williams",
-      "B": "Kalpana Chawla",
-      "C": "Rakesh Sharma",
-      "D": "Sirisha Bandla"
+      "A": "Lonar Crater Lake",
+      "B": "Sambhar Lake",
+      "C": "Pangong Tso",
+      "D": "Tso Moriri"
     },
-    "correct_option": "B",
-    "explanation": "Kalpana Chawla was the first woman of Indian origin in space, flying aboard Space Shuttle Columbia in 1997 and STS-107 in 2003.",
+    "correct_option": "A",
+    "explanation": "Lonar Lake in Buldhana, Maharashtra is a National Geo-heritage Monument and one of the only known hypervelocity impact craters in basalt rock on Earth.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_17.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_17.jpg",
-    "image_caption": "Kalpana Chawla • Science & Space",
-    "source_info": "NASA official portrait • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_17.jpg",
+    "image_full_file": "/assets/questions/images/places/place_17.jpg",
+    "image_caption": "Meteorite Impact Crater Lake • Lonar, Maharashtra",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Lonar_Crater,_Panorama.jpg"
   },
   {
     "id": "Q1704",
@@ -2371,26 +2371,26 @@
   {
     "id": "AUD_SET17_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 17,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Which evergreen 1960 classic composed by Shankar-Jaikishan and sung by Lata Mangeshkar features this distinctive accordion intro and Hawaiian guitar rhythm?",
+    "category": "Game Show Soundtracks",
+    "question": "Listen to this joyous crowd cheer and hurray. What comedy game-show milestone does this sound celebrate?",
     "options": {
-      "A": "Ajeeb Dastan Hai Yeh",
-      "B": "Mera Naam Chin Chin Chu",
-      "C": "Pyar Hua Iqrar Hua",
-      "D": "Awaara Hoon"
+      "A": "A hilarious surprise victory",
+      "B": "A tragic loss of all points",
+      "C": "A boring commercial pause",
+      "D": "Reading rules from a handbook"
     },
     "correct_option": "A",
-    "explanation": "Composed by Shankar-Jaikishan with lyrics by Shailendra for 'Dil Apna Aur Preet Parai' (1960), picturized on Meena Kumari aboard a boat.",
-    "audio_file": "/assets/questions/audio/song/song_clue_17.mp3",
-    "audio_description": "Ajeeb Dastan Hai Yeh (Dil Apna Aur Preet Parai (1960))",
+    "explanation": "A cheerful, spontaneous crowd burst shouting 'Hurray!' accompanied by applause to celebrate a humorous win.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_07.mp3",
+    "audio_description": "Celebratory game-show crowd hurray and applause.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Audience Celebration Cheer",
     "verified": true,
-    "source_info": "Internet Archive (AjeebDastanHaiYeCover2...) • Acoustic Cover"
+    "source_info": "Wikimedia Commons • Public Domain"
   },
   {
     "id": "Q1706",
@@ -2471,26 +2471,26 @@
   {
     "id": "VIS_SET18_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 18,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Public Life & Industry",
-    "question": "Identify this visionary Indian industrialist and philanthropist shown in the photograph:",
+    "category": "Indian Landscapes & Canyons",
+    "question": "Often dubbed the 'Grand Canyon of India', this dramatic gorge carved through the Erramala hills by the Pennar River is located at:",
     "options": {
-      "A": "J.R.D. Tata",
-      "B": "Ratan Tata",
-      "C": "Azim Premji",
-      "D": "N.R. Narayana Murthy"
+      "A": "Gandikota",
+      "B": "Bhedaghat",
+      "C": "Araku Valley",
+      "D": "Chitrakote"
     },
-    "correct_option": "B",
-    "explanation": "Ratan Tata served as Chairman of the Tata Group from 1990 to 2012, transforming it into a global enterprise and donating over 65% of his wealth to philanthropy.",
+    "correct_option": "A",
+    "explanation": "Gandikota in Kadapa, Andhra Pradesh features a breathtaking gorge sculpted by the River Pennar alongside the historic 13th-century Gandikota Fort.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_18.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_18.jpg",
-    "image_caption": "Ratan Tata • Public Life & Industry",
-    "source_info": "Prime Minister's Office, Government of India • GODL-India • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_18.jpg",
+    "image_full_file": "/assets/questions/images/places/place_18.jpg",
+    "image_caption": "Grand Canyon of India • Gandikota, Andhra Pradesh",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Indian_Grand_Canyon_Sudhakar_Bichali.jpg"
   },
   {
     "id": "Q1804",
@@ -2514,26 +2514,26 @@
   {
     "id": "AUD_SET18_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 18,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Which 1996 blockbuster folk-pop composition by Nadeem-Shravan features this unmistakable dholak rhythm and shehnai motif?",
+    "category": "Melodrama & Parody Reactions",
+    "question": "Listen to this dramatic voice reaction. Which classic soap-opera over-the-top comic reaction is being exaggerated here?",
     "options": {
-      "A": "Pardesi Pardesi (Raja Hindustani)",
-      "B": "Kitna Pyaara Tujhe Rab Ne Banaya",
-      "C": "Aaye Ho Meri Zindagi Mein",
-      "D": "Poochho Zara Poochho"
+      "A": "Dramatic comic gasp of sudden shock",
+      "B": "Bored indifference",
+      "C": "Calm meditation breathing",
+      "D": "Sleepy yawn"
     },
     "correct_option": "A",
-    "explanation": "'Pardesi Pardesi' from 'Raja Hindustani' (1996) sold over 10 million soundtrack cassettes and won the Filmfare Award for Best Music Director.",
-    "audio_file": "/assets/questions/audio/song/song_clue_18.mp3",
-    "audio_description": "Pardesi Pardesi (Raja Hindustani (1996))",
+    "explanation": "The exaggerated sharp intake of breath (dramatic gasp) is a classic comedic parody of daily soap shock reactions.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_08.mp3",
+    "audio_description": "Theatrical exaggerated soap opera comedic gasp.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Over-the-Top Vocal Gasp",
     "verified": true,
-    "source_info": "Internet Archive (pardesi-pardesi-my-mp-3-song) • Authorized Cultural Archive"
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0"
   },
   {
     "id": "Q1806",
@@ -2614,26 +2614,26 @@
   {
     "id": "VIS_SET19_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 19,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Cinema & Literature",
-    "question": "Identify this Oscar-winning Indian filmmaker and author shown in the photograph:",
+    "category": "Himalayan Monasteries & Heritage",
+    "question": "Built around a natural limestone cliff cave in the rugged Zanskar valley, identify this 12th-century Tibetan Buddhist cave monastery in Ladakh:",
     "options": {
-      "A": "Ritwik Ghatak",
-      "B": "Mrinal Sen",
-      "C": "Satyajit Ray",
-      "D": "Guru Dutt"
+      "A": "Phugtal Monastery",
+      "B": "Hemis Monastery",
+      "C": "Diskit Monastery",
+      "D": "Thiksey Monastery"
     },
-    "correct_option": "C",
-    "explanation": "Satyajit Ray, creator of The Apu Trilogy and recipient of the Academy Honorary Award in 1992, is widely regarded as one of cinema's greatest masters.",
+    "correct_option": "A",
+    "explanation": "Phugtal (Phuktal) Gompa in Ladakh was built around a natural cave in the cliffside overlooking the Lungnak River, founded by Gangsem Sherap Sampo.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_19.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_19.jpg",
-    "image_caption": "Satyajit Ray • Cinema & Literature",
-    "source_info": "Bernard Gotfryd / Library of Congress • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_19.jpg",
+    "image_full_file": "/assets/questions/images/places/place_19.jpg",
+    "image_caption": "Cliffside Cave Monastery • Phugtal, Zanskar, Ladakh",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Cave_Buildings_Phuktal_Gompa_Oct22_A7C_04465.jpg"
   },
   {
     "id": "Q1904",
@@ -2657,26 +2657,26 @@
   {
     "id": "AUD_SET19_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 19,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Identify this celebrated Indian national melody, set to music by Pandit Ravi Shankar and broadcast across the nation for decades:",
+    "category": "Cartoon Sound Effects",
+    "question": "Listen to this high-pitched rising steam screech! In animated comedies, what emotion does this sound effect symbolize?",
     "options": {
-      "A": "Sare Jahan Se Acha",
-      "B": "Raghupati Raghav Raja Ram",
-      "C": "Vaishnava Jan To",
-      "D": "Kadam Kadam Badhaye Ja"
+      "A": "A character getting red-faced angry with steam blowing from their ears",
+      "B": "A gentle morning birdsong",
+      "C": "A soft breeze across the lake",
+      "D": "A quiet lullaby"
     },
     "correct_option": "A",
-    "explanation": "Written by Muhammad Iqbal in 1904, the iconic musical tune was composed by sitar maestro Pandit Ravi Shankar in 1945.",
-    "audio_file": "/assets/questions/audio/song/song_clue_19.mp3",
-    "audio_description": "Sare Jahan Se Acha (National Patriotic Heritage)",
+    "explanation": "The boiling teakettle whistle is the universal cartoon sound effect used when a character loses their temper and steam blows out of their ears.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_09.mp3",
+    "audio_description": "Rising steam kettle anger whistle sound effect.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Cartoon Metaphor Sound Effect",
     "verified": true,
-    "source_info": "Wikimedia Commons (File:Sare_Jahan_Se_Acha_-_Music.ogg) • Public Domain"
+    "source_info": "Wikimedia Commons • CC BY-SA 3.0"
   },
   {
     "id": "Q1906",
@@ -2757,26 +2757,26 @@
   {
     "id": "VIS_SET20_Q3",
     "type": "visual",
-    "visual_category": "personality_portrait",
+    "visual_category": "place_location",
     "guest_set": 20,
     "question_number": 3,
     "difficulty": "moderate",
-    "category": "Literature & Arts",
-    "question": "Identify this Nobel Prize-winning Indian poet and polymath shown in the photograph:",
+    "category": "Heritage & Folklore of India",
+    "question": "Known as the cursed 'Ghost Village' of the Thar Desert, abandoned overnight in 1825 by the Paliwal Brahmins, identify this heritage site near Jaisalmer:",
     "options": {
-      "A": "Bankim Chandra Chattopadhyay",
-      "B": "Kazi Nazrul Islam",
-      "C": "Rabindranath Tagore",
-      "D": "Sri Aurobindo"
+      "A": "Kuldhara",
+      "B": "Bhangarh",
+      "C": "Dhanushkodi",
+      "D": "Lakhpat"
     },
-    "correct_option": "C",
-    "explanation": "Rabindranath Tagore became the first non-European to win the Nobel Prize in Literature in 1913 for Gitanjali, and penned the national anthems of India and Bangladesh.",
+    "correct_option": "A",
+    "explanation": "Kuldhara, situated 18 km west of Jaisalmer, Rajasthan, is an abandoned historic village left desolate overnight after villagers fled the tyranny of Salim Singh.",
     "verified": true,
-    "image_file": "/assets/questions/images/full/pers_full_20.jpg",
-    "image_full_file": "/assets/questions/images/full/pers_full_20.jpg",
-    "image_caption": "Rabindranath Tagore • Literature & Arts",
-    "source_info": "Photograph 1926 • Public Domain • Wikimedia Commons",
-    "source_url": "https://commons.wikimedia.org"
+    "image_file": "/assets/questions/images/places/place_20.jpg",
+    "image_full_file": "/assets/questions/images/places/place_20.jpg",
+    "image_caption": "Abandoned Ghost Village • Kuldhara, Rajasthan",
+    "source_info": "Wikimedia Commons • CC BY-SA 4.0",
+    "source_url": "https://commons.wikimedia.org/wiki/File:Kuldhara,_an_abandoned_village_(30738705327).jpg"
   },
   {
     "id": "Q2004",
@@ -2800,26 +2800,26 @@
   {
     "id": "AUD_SET20_Q5",
     "type": "audio",
-    "audio_category": "indian_song",
+    "audio_category": "funny_audio",
     "guest_set": 20,
     "question_number": 5,
     "difficulty": "hard",
-    "category": "Indian Music & Cinema",
-    "question": "Identify this sublime Indian classical rendition of 'Vande Mataram' performed on the modified slide guitar (Mohan Veena):",
+    "category": "Animated Comedy Effects",
+    "question": "Listen to this rapid cartoon gibberish tantrum. What comedic state of mind is being portrayed?",
     "options": {
-      "A": "Pt. Vishwa Mohan Bhatt (Mohan Veena)",
-      "B": "Pt. Hariprasad Chaurasia (Flute)",
-      "C": "Ustad Amjad Ali Khan (Sarod)",
-      "D": "Pt. Shivkumar Sharma (Santoor)"
+      "A": "A comical cartoon temper tantrum and furious mumbling",
+      "B": "Delivering a formal parliamentary speech",
+      "C": "Reciting ancient Sanskrit shlokas",
+      "D": "A relaxed telephone greeting"
     },
     "correct_option": "A",
-    "explanation": "Performed by Grammy Award winner Pandit Vishwa Mohan Bhatt on the Mohan Veena, an instrument he invented by combining the Hawaiian slide guitar with sitar and sarod sympathetic strings.",
-    "audio_file": "/assets/questions/audio/song/song_clue_20.mp3",
-    "audio_description": "Vande Mataram (Mohan Veena Instrumental) (Indian Classical Heritage)",
+    "explanation": "Comedic cartoon gibberish mumbling used when a character has a harmless breakdown of words during a tantrum.",
+    "audio_file": "/assets/questions/audio/funny/funny_clue_10.mp3",
+    "audio_description": "Animated comedy gibberish tantrum sound effect.",
     "replay_limit": 2,
-    "clue_style": "Instrumental & Vocal Theme Excerpt",
+    "clue_style": "Cartoon Comic Gibberish",
     "verified": true,
-    "source_info": "Wikimedia Commons (File:Vande_Mataram_on_Mohan_Veena.ogg) • CC BY-SA 4.0"
+    "source_info": "Wikimedia Commons • Public Domain"
   },
   {
     "id": "Q2006",

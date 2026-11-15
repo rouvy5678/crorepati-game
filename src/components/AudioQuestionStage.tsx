@@ -141,7 +141,7 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
       <div className="flex items-center gap-2 mb-1.5">
         <div className="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider shadow border bg-[#060f33] text-cyan-300 border-cyan-500/40">
           <Music className="w-3.5 h-3.5 text-cyan-400 animate-pulse" />
-          <span>AUDIO IDENTIFICATION — ICONIC INDIAN SONGS & RIFFS</span>
+          <span>{isSong ? 'AUDIO IDENTIFICATION — ICONIC INDIAN SONGS & RIFFS' : 'AUDIO IDENTIFICATION — ORIGINAL FUNNY AUDIO CLIPS'}</span>
         </div>
       </div>
 

@@ -11,7 +11,7 @@ import { GuestScreen } from '@/components/GuestScreen';
 import { WinnerScreen } from '@/components/WinnerScreen';
 import { AdminQuestionManager } from '@/components/AdminQuestionManager';
 import { Contestant, GameState } from '@/types/game';
-import { syncEngine } from '@/utils/syncEngine';
+import { syncEngine, isProductionBackendMissing } from '@/utils/syncEngine';
 import { audioManager } from '@/utils/audioManager';
 import {
   Sparkles,
@@ -190,14 +190,23 @@ export default function Home() {
       </AnimatePresence>
 
       {/* Top Studio Watermark & Admin Access */}
-      <header className="relative z-20 flex items-center justify-between max-w-6xl mx-auto w-full">
+      <header className="relative z-20 flex flex-col sm:flex-row items-center justify-between max-w-6xl mx-auto w-full gap-2">
         <div className="flex items-center gap-3">
-          <div className="flex items-center gap-2 bg-[#060c29]/90 border border-cyan-500/30 px-3.5 py-1.5 rounded-full shadow-sm">
-            <span className="w-2 h-2 rounded-full bg-emerald-400" />
-            <span className="text-xs font-mono font-medium tracking-wider text-cyan-200 uppercase">
-              LIVE BROADCAST STUDIO • READY
-            </span>
-          </div>
+          {isProductionBackendMissing() ? (
+            <div className="flex items-center gap-2 bg-red-950/90 border border-red-500/50 px-3.5 py-1.5 rounded-full shadow-sm text-red-200">
+              <span className="w-2 h-2 rounded-full bg-red-500 animate-pulse" />
+              <span className="text-xs font-mono font-medium tracking-wider uppercase">
+                BACKEND CONNECTION REQUIRED (Supabase Unconfigured)
+              </span>
+            </div>
+          ) : (
+            <div className="flex items-center gap-2 bg-[#060c29]/90 border border-cyan-500/30 px-3.5 py-1.5 rounded-full shadow-sm">
+              <span className="w-2 h-2 rounded-full bg-emerald-400" />
+              <span className="text-xs font-mono font-medium tracking-wider text-cyan-200 uppercase">
+                LIVE BROADCAST STUDIO • READY
+              </span>
+            </div>
+          )}
 
           <button
             type="button"

@@ -4,6 +4,8 @@ import questionsData from '@/data/questions.json';
 import fffQuestionsData from '@/data/fffQuestions.json';
 import { INITIAL_CONTESTANTS } from '@/data/initialContestants';
 import { audioManager } from './audioManager';
+import { RealtimeManager } from '@/lib/supabase/realtime';
+import { isSupabaseConfigured } from '@/lib/supabase/client';
 
 export interface GameEventPayload {
   type: string;
@@ -18,27 +20,49 @@ const STORAGE_KEY_STATE = 'kbc_game_state';
 const STORAGE_KEY_CONTESTANTS = 'kbc_contestants_state';
 const CHANNEL_NAME = 'kbc_broadcast_network';
 
+export function isProductionBackendMissing(): boolean {
+  return process.env.NODE_ENV === 'production' && !isSupabaseConfigured();
+}
+
 export class SyncEngine {
-  private channel: BroadcastChannel | null = null;
+  private localChannel: BroadcastChannel | null = null;
+  private realtimeManager: RealtimeManager | null = null;
   private listeners: Set<(state: GameState, contestants: Contestant[]) => void> = new Set();
   private state: GameState;
   private contestants: Contestant[];
   private roomPin: string = '7860';
   private fffStartTime: number = 0;
   private timerInterval: NodeJS.Timeout | null = null;
+  private hostToken: string = '7860';
 
   constructor() {
     this.state = this.getInitialState();
     this.contestants = [...INITIAL_CONTESTANTS];
 
     if (typeof window !== 'undefined') {
+      // 1. Initialize Browser Local Channel (Fallback & Intra-browser speed)
       try {
-        this.channel = new BroadcastChannel(CHANNEL_NAME);
-        this.channel.onmessage = (event: MessageEvent<GameEventPayload>) => {
+        this.localChannel = new BroadcastChannel(CHANNEL_NAME);
+        this.localChannel.onmessage = (event: MessageEvent<GameEventPayload>) => {
           this.handleIncomingEvent(event.data);
         };
       } catch (e) {
         console.warn('BroadcastChannel not supported in this environment', e);
+      }
+
+      // 2. Initialize Supabase Realtime (Cross-device cloud multiplayer)
+      if (isSupabaseConfigured()) {
+        try {
+          this.realtimeManager = new RealtimeManager(this.roomPin);
+          this.realtimeManager.init((event) => {
+            this.handleIncomingEvent(event);
+          });
+          console.log('[SyncEngine] Supabase Realtime active for multiplayer');
+        } catch (e) {
+          console.warn('[SyncEngine] Supabase Realtime init failed, using local fallback', e);
+        }
+      } else {
+        console.log('[SyncEngine] Running in Local Fallback mode (Supabase not configured)');
       }
 
       // Check localStorage for saved session
@@ -137,9 +161,16 @@ export class SyncEngine {
       data,
     };
 
-    if (this.channel) {
-      this.channel.postMessage(payload);
+    // 1. Post to local BroadcastChannel (intra-browser instant)
+    if (this.localChannel) {
+      this.localChannel.postMessage(payload);
     }
+
+    // 2. Post to Supabase Realtime (cross-device multiplayer)
+    if (this.realtimeManager) {
+      this.realtimeManager.broadcast(payload);
+    }
+
     this.saveToStorage();
     this.notify();
   }
@@ -154,21 +185,19 @@ export class SyncEngine {
         if (payload.data.contestants) {
           this.contestants = payload.data.contestants as Contestant[];
         }
-        if (!this.state.timer_active) {
-          this.stopTimer();
-        }
-        break;
-      }
 
-      case 'TIMER_TICK': {
-        const sec = payload.data.timer_seconds as number;
-        if (typeof sec === 'number') {
-          this.state.timer_seconds = sec;
-          if (payload.data.timer_end_timestamp) {
-            this.state.timer_end_timestamp = payload.data.timer_end_timestamp as number;
+        // Synchronize deadline and run local timer without spamming ticks
+        if (this.state.timer_active && this.state.timer_end_timestamp) {
+          const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+          if (remaining > 0) {
+            this.startTimer(remaining);
+          } else {
+            this.stopTimer();
+            this.state.timer_seconds = 0;
+            this.state.timer_active = false;
           }
-          this.saveToStorage();
-          this.notify();
+        } else if (!this.state.timer_active) {
+          this.stopTimer();
         }
         break;
       }
@@ -176,22 +205,14 @@ export class SyncEngine {
       case 'FFF_SUBMIT': {
         const submission = payload.data as unknown as FFFSubmission;
         if (this.state.phase !== 'FFF_ACTIVE' && this.state.phase !== 'FFF_LOCKED') {
-          console.warn('[FFF] Received submission outside FFF phase');
           return;
         }
 
-        const currentFFF = (fffQuestionsData as FFFQuestion[])[this.state.current_fff_index] || (fffQuestionsData as FFFQuestion[])[0];
-        const isCorrect = JSON.stringify(submission.submitted_order) === JSON.stringify(currentFFF.correct_order);
-
-        // Update contestant record if not already recorded (atomic single submission rule)
         const idx = this.contestants.findIndex((c) => c.id === submission.player_id);
         if (idx !== -1 && !this.contestants[idx].last_fff_result) {
           this.contestants[idx] = {
             ...this.contestants[idx],
-            last_fff_result: {
-              ...submission,
-              is_correct: isCorrect,
-            },
+            last_fff_result: submission,
           };
           this.saveToStorage();
           this.notify();
@@ -205,8 +226,6 @@ export class SyncEngine {
           this.state.selected_option = payload.data.option as OptionKey;
           this.state.phase = 'ANSWER_SELECTED';
           audioManager.play('answer_select');
-        } else {
-          console.warn('[Security] Unauthorized ANSWER_SELECT from non-host rejected');
         }
         break;
       }
@@ -220,8 +239,6 @@ export class SyncEngine {
           audioManager.stop('suspense_loop');
           audioManager.stop('clock_tick');
           audioManager.play('answer_lock');
-        } else {
-          console.warn('[Security] Unauthorized ANSWER_LOCK from non-host rejected');
         }
         break;
       }
@@ -256,7 +273,9 @@ export class SyncEngine {
     this.stopTimer();
     this.state.timer_seconds = seconds;
     this.state.timer_active = true;
-    this.state.timer_end_timestamp = Date.now() + seconds * 1000;
+    if (!this.state.timer_end_timestamp) {
+      this.state.timer_end_timestamp = Date.now() + seconds * 1000;
+    }
 
     this.timerInterval = setInterval(() => {
       if (!this.state.timer_active) {
@@ -292,10 +311,6 @@ export class SyncEngine {
       } else {
         this.saveToStorage();
         this.notify();
-        this.broadcast('TIMER_TICK', {
-          timer_seconds: this.state.timer_seconds,
-          timer_end_timestamp: this.state.timer_end_timestamp,
-        });
       }
     }, 1000);
   }
@@ -310,7 +325,9 @@ export class SyncEngine {
   public hostStartFFF() {
     this.state.phase = 'FFF_ACTIVE';
     this.fffStartTime = Date.now();
-    this.startTimer(30);
+    const duration = 30;
+    this.state.timer_end_timestamp = Date.now() + duration * 1000;
+    this.startTimer(duration);
 
     // Reset previous FFF results for active group
     this.contestants = this.contestants.map((c) => {
@@ -323,6 +340,13 @@ export class SyncEngine {
     audioManager.play('fff_start');
     audioManager.play('clock_tick');
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+
+    // Call server route in background if available
+    fetch('/api/fff/start', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-host-token': this.hostToken },
+      body: JSON.stringify({ room_pin: this.roomPin, fff_index: this.state.current_fff_index, group_number: this.state.current_group }),
+    }).catch(() => {});
   }
 
   public hostLockFFF() {
@@ -358,7 +382,6 @@ export class SyncEngine {
       this.state.active_contestant_id = winnerId;
       audioManager.play('fff_winner');
     } else {
-      // No correct submissions, restore eligible status
       this.contestants = this.contestants.map((c) => {
         if (c.group === this.state.current_group && c.status === 'IN_FFF') {
           return { ...c, status: 'ELIGIBLE_FOR_FFF' };
@@ -401,6 +424,7 @@ export class SyncEngine {
     this.state.is_revealed = false;
     this.state.host_revealed_result = false;
     this.state.eliminated_options = [];
+    this.state.timer_end_timestamp = Date.now() + 45000;
     this.startTimer(45);
 
     audioManager.stopAllBGM();
@@ -416,7 +440,9 @@ export class SyncEngine {
   public hostToggleTimer() {
     this.state.timer_active = !this.state.timer_active;
     if (this.state.timer_active) {
-      this.startTimer(this.state.timer_seconds > 0 ? this.state.timer_seconds : 45);
+      const remaining = this.state.timer_seconds > 0 ? this.state.timer_seconds : 45;
+      this.state.timer_end_timestamp = Date.now() + remaining * 1000;
+      this.startTimer(remaining);
       audioManager.play('clock_tick');
     } else {
       this.stopTimer();
@@ -426,11 +452,10 @@ export class SyncEngine {
   }
 
   public hostResetTimer(seconds: number = 45) {
+    this.state.timer_seconds = seconds;
+    this.state.timer_end_timestamp = Date.now() + seconds * 1000;
     if (this.state.timer_active) {
       this.startTimer(seconds);
-    } else {
-      this.state.timer_seconds = seconds;
-      this.state.timer_end_timestamp = Date.now() + seconds * 1000;
     }
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
   }
@@ -450,7 +475,6 @@ export class SyncEngine {
 
     if (isCorrect) {
       audioManager.play('correct_answer');
-      // Update contestant score
       const prizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
       const winAmount = prizeAmounts[this.state.current_question_index] || 1000;
       this.updateActiveContestantScore(winAmount, true);
@@ -493,7 +517,6 @@ export class SyncEngine {
       this.state.current_question_index += 1;
       this.hostShowQuestion();
     } else {
-      // Hot seat completed! Mark contestant COMPLETED
       this.state.phase = 'ROUND_COMPLETE';
       audioManager.stopAllBGM();
       audioManager.play('prize_milestone');
@@ -505,7 +528,6 @@ export class SyncEngine {
         return c;
       });
 
-      // Check if all group members are completed
       const remainingInGroup = this.contestants.filter(
         (c) => c.group === this.state.current_group && c.status !== 'COMPLETED'
       );
@@ -513,7 +535,6 @@ export class SyncEngine {
       if (remainingInGroup.length === 0) {
         if (this.state.current_group < 4) {
           this.state.current_group = (this.state.current_group + 1) as 1 | 2 | 3 | 4;
-          // Set new group eligible
           this.contestants = this.contestants.map((c) => {
             if (c.group === this.state.current_group) {
               return { ...c, status: 'ELIGIBLE_FOR_FFF' };
@@ -521,7 +542,6 @@ export class SyncEngine {
             return c;
           });
         } else {
-          // All 4 groups finished!
           this.state.phase = 'FINAL_RESULTS';
           audioManager.play('final_winner');
         }
@@ -531,8 +551,6 @@ export class SyncEngine {
     }
   }
 
-  // --- Two Lifelines ---
-
   public hostTrigger5050() {
     const currentQ = this.getCurrentQuestion();
     if (!currentQ || this.state.eliminated_options.length > 0) return;
@@ -541,13 +559,11 @@ export class SyncEngine {
       (opt) => opt !== currentQ.correct_option
     );
 
-    // Shuffle and pick 2 to eliminate
     const shuffled = incorrectOptions.sort(() => 0.5 - Math.random());
     const toEliminate = shuffled.slice(0, 2);
 
     this.state.eliminated_options = toEliminate;
 
-    // Mark lifeline used on active contestant
     if (this.state.active_contestant_id) {
       this.contestants = this.contestants.map((c) => {
         if (c.id === this.state.active_contestant_id) {
@@ -568,7 +584,6 @@ export class SyncEngine {
     const currentQ = this.getCurrentQuestion();
     if (!currentQ) return;
 
-    // Mark lifeline used
     if (this.state.active_contestant_id) {
       this.contestants = this.contestants.map((c) => {
         if (c.id === this.state.active_contestant_id) {
@@ -596,7 +611,6 @@ export class SyncEngine {
     audioManager.play('phone_dialing');
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
 
-    // Transition to ringing after 1.5s
     setTimeout(() => {
       if (this.state.call_friend.active) {
         this.state.call_friend.phase = 'RINGING';
@@ -605,7 +619,6 @@ export class SyncEngine {
       }
     }, 1500);
 
-    // Transition to connected after 4.5s
     setTimeout(() => {
       if (this.state.call_friend.active) {
         audioManager.stop('phone_ring');
@@ -688,6 +701,14 @@ export class SyncEngine {
 
     this.saveToStorage();
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+
+    // Inform backend if route available
+    fetch('/api/room/action', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'x-host-token': this.hostToken },
+      body: JSON.stringify({ action: 'UPDATE_CONTESTANT_NAME', payload: { contestant_id: contestantId, name: trimmed } }),
+    }).catch(() => {});
+
     return true;
   }
 
@@ -723,7 +744,6 @@ export class SyncEngine {
 
   // --- Guest Actions (Strict Permission Enforced) ---
 
-  // In Hot Seat, guests are strictly VIEW-ONLY. Host selects and confirms all answers.
   public guestSelectOption(option: OptionKey, playerId: string) {
     console.warn(`[Security] Unauthorized answer selection attempt by guest ${playerId} for option ${option} blocked.`);
     return false;
@@ -751,8 +771,8 @@ export class SyncEngine {
       return false;
     }
 
-    // Deadline validation (30s countdown + 1.2s network grace period)
-    if (this.state.timer_end_timestamp && Date.now() > this.state.timer_end_timestamp + 1200) {
+    // Deadline validation (30s countdown + 1.5s network grace period)
+    if (this.state.timer_end_timestamp && Date.now() > this.state.timer_end_timestamp + 1500) {
       console.warn(`[FFF] Submission rejected: received after countdown deadline`);
       return false;
     }
@@ -780,6 +800,18 @@ export class SyncEngine {
 
     audioManager.play('answer_lock');
     this.broadcast('FFF_SUBMIT', submission as unknown as Record<string, unknown>, 'GUEST', playerId);
+
+    // Call server route in background
+    fetch('/api/fff/submit', {
+      method: 'POST',
+      headers: {
+        'Content-Type': 'application/json',
+        'x-contestant-id': playerId,
+        'x-room-pin': this.roomPin,
+      },
+      body: JSON.stringify({ order }),
+    }).catch(() => {});
+
     return true;
   }
 

@@ -6,7 +6,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-01',
     name: 'Arjun Sharma',
-    access_code: 'KBC-101',
+    access_code: 'KB-KA54-ZYAZ',
     group: 1,
     assigned_set: 1,
     status: 'ELIGIBLE_FOR_FFF',
@@ -18,7 +18,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-02',
     name: 'Priya Mukherjee',
-    access_code: 'KBC-102',
+    access_code: 'KB-S3KR-V4QN',
     group: 1,
     assigned_set: 2,
     status: 'ELIGIBLE_FOR_FFF',
@@ -30,7 +30,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-03',
     name: 'Rohan Deshmukh',
-    access_code: 'KBC-103',
+    access_code: 'KB-HZKK-BR8H',
     group: 1,
     assigned_set: 3,
     status: 'ELIGIBLE_FOR_FFF',
@@ -42,7 +42,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-04',
     name: 'Ananya Iyer',
-    access_code: 'KBC-104',
+    access_code: 'KB-YZYH-V3DY',
     group: 1,
     assigned_set: 4,
     status: 'ELIGIBLE_FOR_FFF',
@@ -54,7 +54,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-05',
     name: 'Vikramaditya Verma',
-    access_code: 'KBC-105',
+    access_code: 'KB-92PE-YTPJ',
     group: 1,
     assigned_set: 5,
     status: 'ELIGIBLE_FOR_FFF',
@@ -66,7 +66,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-06',
     name: 'Deepika Nair',
-    access_code: 'KBC-106',
+    access_code: 'KB-RE9S-BACX',
     group: 1,
     assigned_set: 6,
     status: 'ELIGIBLE_FOR_FFF',
@@ -80,7 +80,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-07',
     name: 'Kabir Patel',
-    access_code: 'KBC-201',
+    access_code: 'KB-PJY3-4ZLL',
     group: 2,
     assigned_set: 7,
     status: 'WAITING_GROUP',
@@ -92,7 +92,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-08',
     name: 'Sneha Reddy',
-    access_code: 'KBC-202',
+    access_code: 'KB-2LEB-EMKW',
     group: 2,
     assigned_set: 8,
     status: 'WAITING_GROUP',
@@ -104,7 +104,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-09',
     name: 'Farhan Akhtar Qureshi',
-    access_code: 'KBC-203',
+    access_code: 'KB-KXW4-KT2D',
     group: 2,
     assigned_set: 9,
     status: 'WAITING_GROUP',
@@ -116,7 +116,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-10',
     name: 'Meera Chawla',
-    access_code: 'KBC-204',
+    access_code: 'KB-V87T-NBA5',
     group: 2,
     assigned_set: 10,
     status: 'WAITING_GROUP',
@@ -128,7 +128,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-11',
     name: 'Siddharth Sengupta',
-    access_code: 'KBC-205',
+    access_code: 'KB-UBBM-2JZ3',
     group: 2,
     assigned_set: 11,
     status: 'WAITING_GROUP',
@@ -140,7 +140,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-12',
     name: 'Kavita Menon',
-    access_code: 'KBC-206',
+    access_code: 'KB-X9U6-Q5VM',
     group: 2,
     assigned_set: 12,
     status: 'WAITING_GROUP',
@@ -154,7 +154,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-13',
     name: 'Manish Rawat',
-    access_code: 'KBC-301',
+    access_code: 'KB-S4S9-DPQC',
     group: 3,
     assigned_set: 13,
     status: 'WAITING_GROUP',
@@ -166,7 +166,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-14',
     name: 'Tanvi Agarwal',
-    access_code: 'KBC-302',
+    access_code: 'KB-7TYU-JUJP',
     group: 3,
     assigned_set: 14,
     status: 'WAITING_GROUP',
@@ -178,7 +178,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-15',
     name: 'Aditya Chauhan',
-    access_code: 'KBC-303',
+    access_code: 'KB-3F63-AY6F',
     group: 3,
     assigned_set: 15,
     status: 'WAITING_GROUP',
@@ -190,7 +190,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-16',
     name: 'Ritu Bhattacharya',
-    access_code: 'KBC-304',
+    access_code: 'KB-VJF3-AK5W',
     group: 3,
     assigned_set: 16,
     status: 'WAITING_GROUP',
@@ -228,7 +228,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-19',
     name: 'Devendra Rathore',
-    access_code: 'KBC-401',
+    access_code: 'KB-TBPN-RPQC',
     group: 4,
     assigned_set: 19,
     status: 'WAITING_GROUP',
@@ -240,7 +240,7 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
   {
     id: 'GUEST-20',
     name: 'Zoya Khan',
-    access_code: 'KBC-402',
+    access_code: 'KB-EMSM-7GMW',
     group: 4,
     assigned_set: 20,
     status: 'WAITING_GROUP',
