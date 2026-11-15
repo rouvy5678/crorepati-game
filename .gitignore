@@ -1,0 +1,25 @@
+# Dependencies and build output
+node_modules/
+.next/
+out/
+build/
+coverage/
+public/screenshots/
+
+# Local configuration and credentials
+.env
+.env.*
+!.env.example
+
+# Private source assets and local agent configuration
+/private/
+/.agents/
+/.codex/
+
+# Local Python artifacts
+__pycache__/
+*.py[cod]
+
+# Raw audio research/downloads kept outside the deployed app
+/scripts/funny_raw/
+/scripts/raw_songs_extra/

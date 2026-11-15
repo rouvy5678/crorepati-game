@@ -1,0 +1,572 @@
+[
+  {
+    "id": "FFF01",
+    "question": "Arrange these Indian historical monuments from North to South geographically:",
+    "items": {
+      "A": "Charminar (Hyderabad)",
+      "B": "Qutub Minar (Delhi)",
+      "C": "Meenakshi Temple (Madurai)",
+      "D": "Taj Mahal (Agra)"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Delhi (28.5°N) -> Agra (27.2°N) -> Hyderabad (17.4°N) -> Madurai (9.9°N)",
+    "source_url": "https://en.wikipedia.org/wiki/Geography_of_India",
+    "verified": true
+  },
+  {
+    "id": "FFF02",
+    "question": "Arrange these Mughal Emperors in chronological order of their reign:",
+    "items": {
+      "A": "Shah Jahan",
+      "B": "Akbar",
+      "C": "Babur",
+      "D": "Jahangir"
+    },
+    "correct_order": [
+      "C",
+      "B",
+      "D",
+      "A"
+    ],
+    "explanation": "Babur (1526-1530) -> Akbar (1556-1605) -> Jahangir (1605-1627) -> Shah Jahan (1628-1658)",
+    "source_url": "https://en.wikipedia.org/wiki/Mughal_emperors",
+    "verified": true
+  },
+  {
+    "id": "FFF03",
+    "question": "Arrange these planets of our solar system in order of increasing distance from the Sun:",
+    "items": {
+      "A": "Mars",
+      "B": "Venus",
+      "C": "Jupiter",
+      "D": "Earth"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Venus -> Earth -> Mars -> Jupiter",
+    "source_url": "https://en.wikipedia.org/wiki/Solar_System",
+    "verified": true
+  },
+  {
+    "id": "FFF04",
+    "question": "Arrange these Indian Presidents in chronological order of their tenure:",
+    "items": {
+      "A": "Dr. A.P.J. Abdul Kalam",
+      "B": "Dr. Rajendra Prasad",
+      "C": "Pratibha Patil",
+      "D": "Dr. S. Radhakrishnan"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Rajendra Prasad (1950) -> Radhakrishnan (1962) -> Abdul Kalam (2002) -> Pratibha Patil (2007)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_presidents_of_India",
+    "verified": true
+  },
+  {
+    "id": "FFF05",
+    "question": "Arrange these units of computer storage in ascending order of size:",
+    "items": {
+      "A": "Gigabyte (GB)",
+      "B": "Kilobyte (KB)",
+      "C": "Terabyte (TB)",
+      "D": "Megabyte (MB)"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Kilobyte (10^3) -> Megabyte (10^6) -> Gigabyte (10^9) -> Terabyte (10^12)",
+    "source_url": "https://en.wikipedia.org/wiki/Byte",
+    "verified": true
+  },
+  {
+    "id": "FFF06",
+    "question": "Arrange these historical Indian events in chronological order from earliest to latest:",
+    "items": {
+      "A": "Quit India Movement",
+      "B": "Jallianwala Bagh Massacre",
+      "C": "Dandi March",
+      "D": "First War of Independence"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "explanation": "1857 Revolt -> 1919 Jallianwala Bagh -> 1930 Dandi March -> 1942 Quit India Movement",
+    "source_url": "https://en.wikipedia.org/wiki/Indian_independence_movement",
+    "verified": true
+  },
+  {
+    "id": "FFF07",
+    "question": "Arrange these mathematical fractions in ascending order of their numerical value:",
+    "items": {
+      "A": "1/2",
+      "B": "1/8",
+      "C": "3/4",
+      "D": "1/4"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "1/8 (0.125) -> 1/4 (0.25) -> 1/2 (0.50) -> 3/4 (0.75)",
+    "source_url": "https://en.wikipedia.org/wiki/Fraction",
+    "verified": true
+  },
+  {
+    "id": "FFF08",
+    "question": "Arrange these Indian cities from West to East based on their geographical longitudes:",
+    "items": {
+      "A": "Kolkata",
+      "B": "Mumbai",
+      "C": "Varanasi",
+      "D": "Ahmedabad"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "explanation": "Ahmedabad (72.5°E) -> Mumbai (72.8°E) -> Varanasi (82.9°E) -> Kolkata (88.3°E)",
+    "source_url": "https://en.wikipedia.org/wiki/Geography_of_India",
+    "verified": true
+  },
+  {
+    "id": "FFF09",
+    "question": "Arrange these biological classification ranks from broadest to most specific:",
+    "items": {
+      "A": "Species",
+      "B": "Kingdom",
+      "C": "Order",
+      "D": "Class"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "Kingdom -> Class -> Order -> Species",
+    "source_url": "https://en.wikipedia.org/wiki/Taxonomic_rank",
+    "verified": true
+  },
+  {
+    "id": "FFF10",
+    "question": "Arrange these cricket formats by standard overs per innings in ascending order:",
+    "items": {
+      "A": "ODI (One Day International)",
+      "B": "The Hundred",
+      "C": "T20 International",
+      "D": "Hong Kong Sixes (5 overs)"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "explanation": "Hong Kong Sixes (5 overs) -> The Hundred (16.4 overs / 100 balls) -> T20 (20 overs) -> ODI (50 overs)",
+    "source_url": "https://en.wikipedia.org/wiki/Forms_of_cricket",
+    "verified": true
+  },
+  {
+    "id": "FFF11",
+    "question": "Arrange these layers of the Earth's atmosphere starting from closest to the ground moving outward:",
+    "items": {
+      "A": "Mesosphere",
+      "B": "Troposphere",
+      "C": "Thermosphere",
+      "D": "Stratosphere"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Troposphere -> Stratosphere -> Mesosphere -> Thermosphere",
+    "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+    "verified": true
+  },
+  {
+    "id": "FFF12",
+    "question": "Arrange these Indian states in ascending order of their geographical area:",
+    "items": {
+      "A": "Rajasthan",
+      "B": "Goa",
+      "C": "Sikkim",
+      "D": "Kerala"
+    },
+    "correct_order": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "explanation": "Goa (3,702 sq km) -> Sikkim (7,096 sq km) -> Kerala (38,863 sq km) -> Rajasthan (342,239 sq km)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_area",
+    "verified": true
+  },
+  {
+    "id": "FFF13",
+    "question": "Arrange these global technology companies by the year of their original founding (earliest first):",
+    "items": {
+      "A": "Google",
+      "B": "Apple",
+      "C": "Facebook / Meta",
+      "D": "Microsoft"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "explanation": "Microsoft (1975) -> Apple (1976) -> Google (1998) -> Facebook (2004)",
+    "source_url": "https://en.wikipedia.org/wiki/Big_Tech",
+    "verified": true
+  },
+  {
+    "id": "FFF14",
+    "question": "Arrange these Olympic Games host cities in chronological order:",
+    "items": {
+      "A": "Tokyo",
+      "B": "London",
+      "C": "Paris",
+      "D": "Beijing"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "A",
+      "C"
+    ],
+    "explanation": "Beijing (2008) -> London (2012) -> Tokyo (2020/2021) -> Paris (2024)",
+    "source_url": "https://en.wikipedia.org/wiki/Olympic_Games",
+    "verified": true
+  },
+  {
+    "id": "FFF15",
+    "question": "Arrange these Indian classical musical octaves (Swara) in standard ascending pitch order:",
+    "items": {
+      "A": "Ga (Gandhara)",
+      "B": "Sa (Shadja)",
+      "C": "Pa (Panchama)",
+      "D": "Re (Rishabha)"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Sa -> Re -> Ga -> Ma -> Pa -> Dha -> Ni",
+    "source_url": "https://en.wikipedia.org/wiki/Swara",
+    "verified": true
+  },
+  {
+    "id": "FFF16",
+    "question": "Arrange these standard paper sizes in ascending order of surface area:",
+    "items": {
+      "A": "A3",
+      "B": "A5",
+      "C": "A2",
+      "D": "A4"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "A5 (half of A4) -> A4 -> A3 (double A4) -> A2 (four times A4)",
+    "source_url": "https://en.wikipedia.org/wiki/Paper_size",
+    "verified": true
+  },
+  {
+    "id": "FFF17",
+    "question": "Arrange these prominent stages in a human butterfly life cycle in chronological order:",
+    "items": {
+      "A": "Caterpillar (Larva)",
+      "B": "Egg",
+      "C": "Adult Butterfly",
+      "D": "Chrysalis (Pupa)"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "D",
+      "C"
+    ],
+    "explanation": "Egg -> Larva (Caterpillar) -> Pupa (Chrysalis) -> Adult (Imago)",
+    "source_url": "https://en.wikipedia.org/wiki/Lepidoptera",
+    "verified": true
+  },
+  {
+    "id": "FFF18",
+    "question": "Arrange these Indian rivers from North to South based on their source or basin coordinates:",
+    "items": {
+      "A": "Godavari",
+      "B": "Indus",
+      "C": "Kaveri (Cauvery)",
+      "D": "Narmada"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Indus (Himalayas) -> Narmada (Central India) -> Godavari (Maharashtra/Telangana) -> Kaveri (Karnataka/Tamil Nadu)",
+    "source_url": "https://en.wikipedia.org/wiki/Rivers_of_India",
+    "verified": true
+  },
+  {
+    "id": "FFF19",
+    "question": "Arrange these currency denominations of the Indian Rupee in ascending value:",
+    "items": {
+      "A": "₹500",
+      "B": "₹20",
+      "C": "₹200",
+      "D": "₹50"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "₹20 -> ₹50 -> ₹200 -> ₹500",
+    "source_url": "https://en.wikipedia.org/wiki/Indian_rupee",
+    "verified": true
+  },
+  {
+    "id": "FFF20",
+    "question": "Arrange these prominent international treaties in chronological order from earliest to latest:",
+    "items": {
+      "A": "Treaty of Versailles",
+      "B": "Geneva Conventions (Modern)",
+      "C": "Treaty of Paris (American Revolution)",
+      "D": "Kyoto Protocol"
+    },
+    "correct_order": [
+      "C",
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "Treaty of Paris (1783) -> Treaty of Versailles (1919) -> Geneva Conventions (1949) -> Kyoto Protocol (1997)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+    "verified": true
+  },
+  {
+    "id": "FFF21",
+    "question": "Arrange these geometric polygons by the number of sides in ascending order:",
+    "items": {
+      "A": "Octagon",
+      "B": "Pentagon",
+      "C": "Triangle",
+      "D": "Hexagon"
+    },
+    "correct_order": [
+      "C",
+      "B",
+      "D",
+      "A"
+    ],
+    "explanation": "Triangle (3) -> Pentagon (5) -> Hexagon (6) -> Octagon (8)",
+    "source_url": "https://en.wikipedia.org/wiki/Polygon",
+    "verified": true
+  },
+  {
+    "id": "FFF22",
+    "question": "Arrange these historic battles of Indian history in chronological order:",
+    "items": {
+      "A": "Battle of Haldighati",
+      "B": "First Battle of Tarain",
+      "C": "Battle of Buxar",
+      "D": "Battle of Khanwa"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Tarain (1191) -> Khanwa (1527) -> Haldighati (1576) -> Buxar (1764)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_battles_involving_India",
+    "verified": true
+  },
+  {
+    "id": "FFF23",
+    "question": "Arrange these speed units from slowest to fastest in terms of km/h equivalent:",
+    "items": {
+      "A": "100 km/h",
+      "B": "Mach 1 (Speed of Sound at sea level)",
+      "C": "10 meters per second (36 km/h)",
+      "D": "Speed of Light in vacuum"
+    },
+    "correct_order": [
+      "C",
+      "A",
+      "B",
+      "D"
+    ],
+    "explanation": "36 km/h -> 100 km/h -> Mach 1 (~1,235 km/h) -> Speed of light (~1.08 billion km/h)",
+    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(speed)",
+    "verified": true
+  },
+  {
+    "id": "FFF24",
+    "question": "Arrange these cricket fielding positions from closest to furthest relative to the pitch/batsman:",
+    "items": {
+      "A": "Long-on (Boundary)",
+      "B": "Silly point (Bat-pad)",
+      "C": "Deep mid-wicket",
+      "D": "Short leg"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "Silly point (<2m) -> Short leg (2-4m) -> Deep mid-wicket (~50m) -> Long-on boundary (~70m)",
+    "source_url": "https://en.wikipedia.org/wiki/Fielding_(cricket)",
+    "verified": true
+  },
+  {
+    "id": "FFF25",
+    "question": "Arrange these Indian Space Research Organisation (ISRO) missions in order of launch:",
+    "items": {
+      "A": "Chandrayaan-1",
+      "B": "Aryabhata",
+      "C": "Chandrayaan-3",
+      "D": "Mangalyaan (MOM)"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "D",
+      "C"
+    ],
+    "explanation": "Aryabhata (1975) -> Chandrayaan-1 (2008) -> Mangalyaan (2013) -> Chandrayaan-3 (2023)",
+    "source_url": "https://en.wikipedia.org/wiki/List_of_ISRO_missions",
+    "verified": true
+  },
+  {
+    "id": "FFF26",
+    "question": "Arrange these chemical elements in ascending order of their Atomic Number:",
+    "items": {
+      "A": "Carbon",
+      "B": "Hydrogen",
+      "C": "Oxygen",
+      "D": "Helium"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "Hydrogen (1) -> Helium (2) -> Carbon (6) -> Oxygen (8)",
+    "source_url": "https://en.wikipedia.org/wiki/Atomic_number",
+    "verified": true
+  },
+  {
+    "id": "FFF27",
+    "question": "Arrange these standard time units in increasing order of duration:",
+    "items": {
+      "A": "Fortnight",
+      "B": "Decade",
+      "C": "Millennium",
+      "D": "Leap Year"
+    },
+    "correct_order": [
+      "A",
+      "D",
+      "B",
+      "C"
+    ],
+    "explanation": "Fortnight (14 days) -> Leap Year (366 days) -> Decade (10 years) -> Millennium (1000 years)",
+    "source_url": "https://en.wikipedia.org/wiki/Unit_of_time",
+    "verified": true
+  },
+  {
+    "id": "FFF28",
+    "question": "Arrange these oceans of the world by surface area from smallest to largest:",
+    "items": {
+      "A": "Indian Ocean",
+      "B": "Arctic Ocean",
+      "C": "Pacific Ocean",
+      "D": "Atlantic Ocean"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "D",
+      "C"
+    ],
+    "explanation": "Arctic (14M km²) -> Indian (70M km²) -> Atlantic (85M km²) -> Pacific (168M km²)",
+    "source_url": "https://en.wikipedia.org/wiki/Ocean",
+    "verified": true
+  },
+  {
+    "id": "FFF29",
+    "question": "Arrange these ancient Indian literary and religious texts in chronological order of their compilation:",
+    "items": {
+      "A": "Manusmriti",
+      "B": "Rigveda",
+      "C": "Arthashastra",
+      "D": "Upanishads (Early Principal)"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "Rigveda (c. 1500 BCE) -> Early Upanishads (c. 800-500 BCE) -> Arthashastra (c. 300 BCE) -> Manusmriti (c. 200 CE)",
+    "source_url": "https://en.wikipedia.org/wiki/Sanskrit_literature",
+    "verified": true
+  },
+  {
+    "id": "FFF30",
+    "question": "Arrange these temperature states from coldest to hottest in degrees Celsius:",
+    "items": {
+      "A": "Freezing point of water",
+      "B": "Absolute Zero",
+      "C": "Human body normal temperature",
+      "D": "Boiling point of water"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "Absolute Zero (-273.15°C) -> Freezing of water (0°C) -> Human body (~37°C) -> Boiling of water (100°C)",
+    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
+    "verified": true
+  }
+]

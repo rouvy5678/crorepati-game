@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground-rgb: 248, 250, 252;
+  --background-start-rgb: 2, 5, 20;
+  --background-end-rgb: 6, 15, 51;
+}
+
+body {
+  color: rgb(var(--foreground-rgb));
+  background: #020514;
+  overflow-x: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  font-feature-settings: 'cv02', 'cv03', 'cv04', 'cv11';
+}
+
+/* Tabular Numerals for Rock-Solid Countdowns & Scores (Zero Jitter) */
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+  -moz-font-feature-settings: "tnum";
+  -webkit-font-feature-settings: "tnum";
+  font-feature-settings: "tnum";
+}
+
+/* ================= PREMIUM BROADCAST TYPOGRAPHY GRADIENTS ================= */
+.text-gold-gradient {
+  background: linear-gradient(180deg, #fef9ee 0%, #f3d179 45%, #d4af37 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+.text-cyan-gradient {
+  background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 45%, #00d2ff 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-fill-color: transparent;
+}
+
+/* ================= TELEVISION STUDIO LIGHT SHIMMER ================= */
+@keyframes gold-light-sweep {
+  0% {
+    transform: translateX(-150%) rotate(25deg);
+  }
+  100% {
+    transform: translateX(250%) rotate(25deg);
+  }
+}
+
+.animate-gold-sweep {
+  animation: gold-light-sweep 2.8s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+@keyframes broadcast-beacon {
+  0%, 100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.5;
+    transform: scale(0.92);
+  }
+}
+
+.animate-beacon {
+  animation: broadcast-beacon 2s ease-in-out infinite;
+}
+
+/* ================= CUSTOM BROADCAST TELEVISION SCROLLBAR ================= */
+::-webkit-scrollbar {
+  width: 5px;
+  height: 5px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(4, 9, 36, 0.9);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(212, 175, 55, 0.35);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 55, 0.7);
+}
+
+/* High-contrast focus state for accessibility */
+:focus-visible {
+  outline: 2px solid #d4af37;
+  outline-offset: 2px;
+}
+
+/* Reduced Motion Respect */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-gold-sweep, .animate-beacon {
+    animation: none !important;
+  }
+}
