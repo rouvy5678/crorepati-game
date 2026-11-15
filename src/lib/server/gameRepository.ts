@@ -5,6 +5,16 @@ import questionsData from '@/data/questions.json';
 import fffQuestionsData from '@/data/fffQuestions.json';
 import { INITIAL_CONTESTANTS } from '@/data/initialContestants';
 
+function mayUseLocalFallback(): boolean {
+  return process.env.NODE_ENV !== 'production' && !process.env.VERCEL;
+}
+
+function requireLocalFallbackAllowed(): void {
+  if (!mayUseLocalFallback()) {
+    throw new Error('Supabase is unavailable; refusing to use local demo data in production.');
+  }
+}
+
 // In-memory fallback state when Supabase environment variables are not yet provided
 let fallbackRoomState: GameState = {
   room_id: 'ROOM-ALPHA',
@@ -57,6 +67,7 @@ export class GameRepository {
   static async getRoomState(roomPin: string = '7860'): Promise<GameState> {
     const supabase = getSupabaseServerClient();
     if (!supabase) {
+      requireLocalFallbackAllowed();
       return fallbackRoomState;
     }
 
@@ -66,9 +77,8 @@ export class GameRepository {
       .eq('room_pin', roomPin)
       .single();
 
-    if (error || !data) {
-      return fallbackRoomState;
-    }
+    if (error) throw new Error(`Unable to load room state: ${error.message}`);
+    if (!data) throw new Error('The requested room does not exist.');
 
     const roomData = data as any;
     return {
@@ -98,6 +108,7 @@ export class GameRepository {
   static async getContestants(roomPin: string = '7860'): Promise<Contestant[]> {
     const supabase = getSupabaseServerClient();
     if (!supabase) {
+      requireLocalFallbackAllowed();
       return fallbackContestants;
     }
 
@@ -107,9 +118,8 @@ export class GameRepository {
       .eq('room_pin', roomPin)
       .order('id');
 
-    if (error || !data || (data as any[]).length === 0) {
-      return fallbackContestants;
-    }
+    if (error) throw new Error(`Unable to load contestants: ${error.message}`);
+    if (!data) return [];
 
     return (data as any[]).map((c: any) => ({
       id: c.id,
@@ -132,6 +142,7 @@ export class GameRepository {
   static async updateRoomState(roomPin: string, updates: Partial<GameState>): Promise<GameState> {
     const supabase = getSupabaseServerClient();
     if (!supabase) {
+      requireLocalFallbackAllowed();
       fallbackRoomState = { ...fallbackRoomState, ...updates, last_updated_at: Date.now() };
       return fallbackRoomState;
     }
@@ -155,7 +166,8 @@ export class GameRepository {
     if (updates.timer_active !== undefined) dbPayload.timer_active = updates.timer_active;
     if (updates.timer_end_timestamp !== undefined) dbPayload.timer_end_timestamp = updates.timer_end_timestamp;
 
-    await (supabase.from('game_rooms') as any).update(dbPayload).eq('room_pin', roomPin);
+    const { error } = await (supabase.from('game_rooms') as any).update(dbPayload).eq('room_pin', roomPin);
+    if (error) throw new Error(`Unable to persist room state: ${error.message}`);
     return this.getRoomState(roomPin);
   }
 
@@ -199,7 +211,7 @@ export class GameRepository {
     let roundId = `fff_round_${now}`;
 
     if (supabase) {
-      const { data } = await (supabase.from('fff_rounds') as any)
+      const { data, error } = await (supabase.from('fff_rounds') as any)
         .insert({
           room_pin: roomPin,
           fff_index: fffIndex,
@@ -213,10 +225,10 @@ export class GameRepository {
         .select('id')
         .single();
 
-      if (data) {
-        roundId = (data as any).id;
-      }
+      if (error || !data) throw new Error(`Unable to start FFF round: ${error?.message || 'No database row returned.'}`);
+      roundId = (data as any).id;
     } else {
+      requireLocalFallbackAllowed();
       fallbackActiveFFFRound = {
         id: roundId,
         room_pin: roomPin,

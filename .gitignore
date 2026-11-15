@@ -23,3 +23,12 @@ __pycache__/
 # Raw audio research/downloads kept outside the deployed app
 /scripts/funny_raw/
 /scripts/raw_songs_extra/
+
+# Vercel project metadata
+.vercel
+
+# Supabase CLI local metadata and caches
+supabase/.temp/
+
+.vercel
+.env*

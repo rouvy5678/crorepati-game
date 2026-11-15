@@ -7,6 +7,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { OpeningIntro } from '@/components/OpeningIntro';
 import { HostDashboard } from '@/components/HostDashboard';
 import { GuestLogin } from '@/components/GuestLogin';
+import { HostLogin } from '@/components/HostLogin';
 import { GuestScreen } from '@/components/GuestScreen';
 import { WinnerScreen } from '@/components/WinnerScreen';
 import { AdminQuestionManager } from '@/components/AdminQuestionManager';
@@ -30,7 +31,7 @@ import {
 } from 'lucide-react';
 
 export default function Home() {
-  const [currentView, setCurrentView] = useState<'HOME' | 'HOST' | 'GUEST_LOGIN' | 'GUEST' | 'WINNER'>('HOME');
+  const [currentView, setCurrentView] = useState<'HOME' | 'HOST_LOGIN' | 'HOST' | 'GUEST_LOGIN' | 'GUEST' | 'WINNER'>('HOME');
   const [showIntro, setShowIntro] = useState(false);
   const [currentContestant, setCurrentContestant] = useState<Contestant | null>(null);
   const [showAdmin, setShowAdmin] = useState(false);
@@ -47,14 +48,19 @@ export default function Home() {
       setShowIntro(true);
     }
 
-    // Check if player session exists in localStorage
-    const savedContestant = localStorage.getItem('kbc_guest_session');
-    if (savedContestant) {
-      try {
-        const parsed = JSON.parse(savedContestant);
-        setCurrentContestant(parsed);
-      } catch {}
-    }
+    // Restore the role and identity from the server-validated HttpOnly cookie.
+    fetch('/api/auth/session', { credentials: 'same-origin', cache: 'no-store' })
+      .then(async (response) => response.ok ? response.json() : null)
+      .then((session) => {
+        if (!session?.authenticated) return;
+        syncEngine.connectAuthenticatedRoom(session.room_pin);
+        if (session.role === 'HOST') setCurrentView('HOST');
+        if (session.role === 'GUEST' && session.contestant) {
+          setCurrentContestant(session.contestant);
+          setCurrentView('GUEST');
+        }
+      })
+      .catch(() => {});
 
     const unsub = syncEngine.subscribe((state, conts) => {
       setGameState({ ...state });
@@ -80,7 +86,7 @@ export default function Home() {
   const handleEnterHost = () => {
     audioManager.resume();
     audioManager.play('intro');
-    setCurrentView('HOST');
+    setCurrentView('HOST_LOGIN');
   };
 
   const handleEnterGuest = () => {
@@ -92,14 +98,19 @@ export default function Home() {
     }
   };
 
-  const handleGuestLoggedIn = (contestant: Contestant) => {
+  const handleHostLoggedIn = (roomPin: string) => {
+    syncEngine.connectAuthenticatedRoom(roomPin);
+    setCurrentView('HOST');
+  };
+
+  const handleGuestLoggedIn = (contestant: Contestant, roomPin: string) => {
+    syncEngine.connectAuthenticatedRoom(roomPin);
     setCurrentContestant(contestant);
-    localStorage.setItem('kbc_guest_session', JSON.stringify(contestant));
     setCurrentView('GUEST');
   };
 
   const handleGuestLogout = () => {
-    localStorage.removeItem('kbc_guest_session');
+    fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
     setCurrentContestant(null);
     setCurrentView('HOME');
   };
@@ -112,6 +123,10 @@ export default function Home() {
         {showAdmin && <AdminQuestionManager onClose={() => setShowAdmin(false)} />}
       </div>
     );
+  }
+
+  if (currentView === 'HOST_LOGIN') {
+    return <HostLogin onLogin={handleHostLoggedIn} onBack={() => setCurrentView('HOME')} />;
   }
 
   if (currentView === 'GUEST_LOGIN') {

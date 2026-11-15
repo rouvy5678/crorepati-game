@@ -23,6 +23,7 @@ export class RealtimeManager {
     try {
       this.channel = client.channel(`crorepati:room:${this.roomPin}`, {
         config: {
+          private: true,
           broadcast: {
             self: false, // Do not echo back to sender
           },
@@ -44,6 +45,8 @@ export class RealtimeManager {
         .subscribe((status) => {
           if (status === 'SUBSCRIBED') {
             console.log(`[Supabase Realtime] Connected to room:${this.roomPin}`);
+          } else if (status === 'CHANNEL_ERROR' || status === 'TIMED_OUT' || status === 'CLOSED') {
+            console.warn(`[Supabase Realtime] ${status} for room:${this.roomPin}`);
           }
         });
     } catch (e) {

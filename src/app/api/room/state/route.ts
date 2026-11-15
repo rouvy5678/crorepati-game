@@ -1,13 +1,14 @@
 // src/app/api/room/state/route.ts
 import { NextRequest, NextResponse } from 'next/server';
 import { GameRepository } from '@/lib/server/gameRepository';
-import { verifyHostRequest } from '@/lib/server/auth';
+import { getAuthenticatedSession } from '@/lib/server/auth';
 
 export async function GET(req: NextRequest) {
   try {
-    const { searchParams } = new URL(req.url);
-    const roomPin = searchParams.get('room_pin') || '7860';
-    const isHost = verifyHostRequest(req);
+    const session = await getAuthenticatedSession(req);
+    if (!session) return NextResponse.json({ success: false, error: 'Unauthorized.' }, { status: 401 });
+    const roomPin = session.roomPin;
+    const isHost = session.role === 'HOST';
 
     const [state, contestants] = await Promise.all([
       GameRepository.getRoomState(roomPin),
@@ -28,14 +29,23 @@ export async function GET(req: NextRequest) {
 
     const sanitizedContestants = isHost
       ? contestants
-      : contestants.map(({ access_code, ...rest }) => ({
+      : contestants.map(({ access_code, last_fff_result, ...rest }) => ({
           ...rest,
           access_code: 'PROTECTED',
         }));
 
+    const guestSafeState = isHost ? state : {
+      ...state,
+      call_friend: {
+        ...state.call_friend,
+        suggested_option: null,
+        advice_text: state.call_friend.active ? 'Your friend is still thinking.' : '',
+      },
+    };
+
     return NextResponse.json({
       success: true,
-      state,
+      state: guestSafeState,
       contestants: sanitizedContestants,
       question: activeQuestion,
       is_host: isHost,

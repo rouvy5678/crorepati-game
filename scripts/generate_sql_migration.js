@@ -357,12 +357,14 @@ fffQuestions.forEach((fq) => {
   seedSql += `INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  ${escapeSql(fq.id)}, ${escapeSql(fq.question)}, ${escapeSql(JSON.stringify(fq.options))}::jsonb,
+  ${escapeSql(fq.id)}, ${escapeSql(fq.question)}, ${escapeSql(JSON.stringify(fq.items || fq.options))}::jsonb,
   ${escapeSql(JSON.stringify(fq.correct_order))}::jsonb, ${escapeSql(fq.explanation)}, ${escapeSql(fq.category || 'General')}
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 `;
 });
 

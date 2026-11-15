@@ -33,7 +33,14 @@ export class SyncEngine {
   private roomPin: string = '7860';
   private fffStartTime: number = 0;
   private timerInterval: NodeJS.Timeout | null = null;
-  private hostToken: string = '7860';
+
+  public connectAuthenticatedRoom(roomPin: string) {
+    this.roomPin = roomPin;
+    this.state.room_pin = roomPin;
+    this.realtimeManager?.leave();
+    this.realtimeManager = new RealtimeManager(roomPin);
+    this.realtimeManager.init((event) => this.handleIncomingEvent(event));
+  }
 
   constructor() {
     this.state = this.getInitialState();
@@ -344,7 +351,7 @@ export class SyncEngine {
     // Call server route in background if available
     fetch('/api/fff/start', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-host-token': this.hostToken },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ room_pin: this.roomPin, fff_index: this.state.current_fff_index, group_number: this.state.current_group }),
     }).catch(() => {});
   }
@@ -705,7 +712,7 @@ export class SyncEngine {
     // Inform backend if route available
     fetch('/api/room/action', {
       method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'x-host-token': this.hostToken },
+      headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify({ action: 'UPDATE_CONTESTANT_NAME', payload: { contestant_id: contestantId, name: trimmed } }),
     }).catch(() => {});
 
@@ -806,8 +813,6 @@ export class SyncEngine {
       method: 'POST',
       headers: {
         'Content-Type': 'application/json',
-        'x-contestant-id': playerId,
-        'x-room-pin': this.roomPin,
       },
       body: JSON.stringify({ order }),
     }).catch(() => {});

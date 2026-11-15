@@ -5,8 +5,8 @@ import { verifyHostRequest } from '@/lib/server/auth';
 
 export async function POST(req: NextRequest) {
   try {
-    const isHost = verifyHostRequest(req);
-    if (!isHost) {
+    const session = await verifyHostRequest(req);
+    if (!session) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized: Host credentials required' },
         { status: 403 }
@@ -14,10 +14,13 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const roomPin = String(body.room_pin || '7860');
+    const roomPin = session.roomPin;
     const fffIndex = Number(body.fff_index || 0);
     const groupNumber = Number(body.group_number || 1);
 
+    if (session.phase !== 'FFF_ANNOUNCEMENT' && session.phase !== 'FFF_LOCKED' && session.phase !== 'LOBBY') {
+      return NextResponse.json({ success: false, error: 'FFF cannot be started in the current game phase.' }, { status: 409 });
+    }
     const result = await GameRepository.startFFFRound(roomPin, fffIndex, groupNumber);
 
     // Update room phase to FFF_ACTIVE

@@ -745,7 +745,7 @@ INSERT INTO questions (
   replay_limit, clue_style, image_file, image_full_file, image_caption, source_info, source_url, verified
 ) VALUES (
   'VIS_SET06_Q3', 6, 3, 'moderate',
-  'Indian Music & Arts', 'Identify this legendary Indian playback singer shown in the photograph:', '{"A":"Anuradha Paudwal","B":"Alka Yagnik","C":"Kavita Krishnamurthy","D":"Asha Bhosle"}'::jsonb,
+  'Indian Music & Arts', 'Identify this legendary Indian playback singer in the studio portrait:', '{"A":"Anuradha Paudwal","B":"Alka Yagnik","C":"Kavita Krishnamurthy","D":"Asha Bhosle"}'::jsonb,
   'D', 'Asha Bhosle is officially recognized by Guinness World Records as the most recorded musical artist in music history.', 'visual',
   NULL, NULL, NULL,
   2, NULL, '/assets/questions/images/full/pers_full_06.jpg',
@@ -2701,270 +2701,330 @@ INSERT INTO questions (
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF01', 'Arrange these Indian historical monuments from North to South geographically:', NULL::jsonb,
+  'FFF01', 'Arrange these Indian historical monuments from North to South geographically:', '{"A":"Charminar (Hyderabad)","B":"Qutub Minar (Delhi)","C":"Meenakshi Temple (Madurai)","D":"Taj Mahal (Agra)"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Delhi (28.5°N) -> Agra (27.2°N) -> Hyderabad (17.4°N) -> Madurai (9.9°N)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF02', 'Arrange these Mughal Emperors in chronological order of their reign:', NULL::jsonb,
+  'FFF02', 'Arrange these Mughal Emperors in chronological order of their reign:', '{"A":"Shah Jahan","B":"Akbar","C":"Babur","D":"Jahangir"}'::jsonb,
   '["C","B","D","A"]'::jsonb, 'Babur (1526-1530) -> Akbar (1556-1605) -> Jahangir (1605-1627) -> Shah Jahan (1628-1658)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF03', 'Arrange these planets of our solar system in order of increasing distance from the Sun:', NULL::jsonb,
+  'FFF03', 'Arrange these planets of our solar system in order of increasing distance from the Sun:', '{"A":"Mars","B":"Venus","C":"Jupiter","D":"Earth"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Venus -> Earth -> Mars -> Jupiter', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF04', 'Arrange these Indian Presidents in chronological order of their tenure:', NULL::jsonb,
+  'FFF04', 'Arrange these Indian Presidents in chronological order of their tenure:', '{"A":"Dr. A.P.J. Abdul Kalam","B":"Dr. Rajendra Prasad","C":"Pratibha Patil","D":"Dr. S. Radhakrishnan"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Rajendra Prasad (1950) -> Radhakrishnan (1962) -> Abdul Kalam (2002) -> Pratibha Patil (2007)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF05', 'Arrange these units of computer storage in ascending order of size:', NULL::jsonb,
+  'FFF05', 'Arrange these units of computer storage in ascending order of size:', '{"A":"Gigabyte (GB)","B":"Kilobyte (KB)","C":"Terabyte (TB)","D":"Megabyte (MB)"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Kilobyte (10^3) -> Megabyte (10^6) -> Gigabyte (10^9) -> Terabyte (10^12)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF06', 'Arrange these historical Indian events in chronological order from earliest to latest:', NULL::jsonb,
+  'FFF06', 'Arrange these historical Indian events in chronological order from earliest to latest:', '{"A":"Quit India Movement","B":"Jallianwala Bagh Massacre","C":"Dandi March","D":"First War of Independence"}'::jsonb,
   '["D","B","C","A"]'::jsonb, '1857 Revolt -> 1919 Jallianwala Bagh -> 1930 Dandi March -> 1942 Quit India Movement', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF07', 'Arrange these mathematical fractions in ascending order of their numerical value:', NULL::jsonb,
+  'FFF07', 'Arrange these mathematical fractions in ascending order of their numerical value:', '{"A":"1/2","B":"1/8","C":"3/4","D":"1/4"}'::jsonb,
   '["B","D","A","C"]'::jsonb, '1/8 (0.125) -> 1/4 (0.25) -> 1/2 (0.50) -> 3/4 (0.75)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF08', 'Arrange these Indian cities from West to East based on their geographical longitudes:', NULL::jsonb,
+  'FFF08', 'Arrange these Indian cities from West to East based on their geographical longitudes:', '{"A":"Kolkata","B":"Mumbai","C":"Varanasi","D":"Ahmedabad"}'::jsonb,
   '["D","B","C","A"]'::jsonb, 'Ahmedabad (72.5°E) -> Mumbai (72.8°E) -> Varanasi (82.9°E) -> Kolkata (88.3°E)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF09', 'Arrange these biological classification ranks from broadest to most specific:', NULL::jsonb,
+  'FFF09', 'Arrange these biological classification ranks from broadest to most specific:', '{"A":"Species","B":"Kingdom","C":"Order","D":"Class"}'::jsonb,
   '["B","D","C","A"]'::jsonb, 'Kingdom -> Class -> Order -> Species', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF10', 'Arrange these cricket formats by standard overs per innings in ascending order:', NULL::jsonb,
+  'FFF10', 'Arrange these cricket formats by standard overs per innings in ascending order:', '{"A":"ODI (One Day International)","B":"The Hundred","C":"T20 International","D":"Hong Kong Sixes (5 overs)"}'::jsonb,
   '["D","B","C","A"]'::jsonb, 'Hong Kong Sixes (5 overs) -> The Hundred (16.4 overs / 100 balls) -> T20 (20 overs) -> ODI (50 overs)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF11', 'Arrange these layers of the Earth''s atmosphere starting from closest to the ground moving outward:', NULL::jsonb,
+  'FFF11', 'Arrange these layers of the Earth''s atmosphere starting from closest to the ground moving outward:', '{"A":"Mesosphere","B":"Troposphere","C":"Thermosphere","D":"Stratosphere"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Troposphere -> Stratosphere -> Mesosphere -> Thermosphere', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF12', 'Arrange these Indian states in ascending order of their geographical area:', NULL::jsonb,
+  'FFF12', 'Arrange these Indian states in ascending order of their geographical area:', '{"A":"Rajasthan","B":"Goa","C":"Sikkim","D":"Kerala"}'::jsonb,
   '["B","C","D","A"]'::jsonb, 'Goa (3,702 sq km) -> Sikkim (7,096 sq km) -> Kerala (38,863 sq km) -> Rajasthan (342,239 sq km)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF13', 'Arrange these global technology companies by the year of their original founding (earliest first):', NULL::jsonb,
+  'FFF13', 'Arrange these global technology companies by the year of their original founding (earliest first):', '{"A":"Google","B":"Apple","C":"Facebook / Meta","D":"Microsoft"}'::jsonb,
   '["D","B","A","C"]'::jsonb, 'Microsoft (1975) -> Apple (1976) -> Google (1998) -> Facebook (2004)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF14', 'Arrange these Olympic Games host cities in chronological order:', NULL::jsonb,
+  'FFF14', 'Arrange these Olympic Games host cities in chronological order:', '{"A":"Tokyo","B":"London","C":"Paris","D":"Beijing"}'::jsonb,
   '["D","B","A","C"]'::jsonb, 'Beijing (2008) -> London (2012) -> Tokyo (2020/2021) -> Paris (2024)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF15', 'Arrange these Indian classical musical octaves (Swara) in standard ascending pitch order:', NULL::jsonb,
+  'FFF15', 'Arrange these Indian classical musical octaves (Swara) in standard ascending pitch order:', '{"A":"Ga (Gandhara)","B":"Sa (Shadja)","C":"Pa (Panchama)","D":"Re (Rishabha)"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Sa -> Re -> Ga -> Ma -> Pa -> Dha -> Ni', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF16', 'Arrange these standard paper sizes in ascending order of surface area:', NULL::jsonb,
+  'FFF16', 'Arrange these standard paper sizes in ascending order of surface area:', '{"A":"A3","B":"A5","C":"A2","D":"A4"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'A5 (half of A4) -> A4 -> A3 (double A4) -> A2 (four times A4)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF17', 'Arrange these prominent stages in a human butterfly life cycle in chronological order:', NULL::jsonb,
+  'FFF17', 'Arrange these prominent stages in a human butterfly life cycle in chronological order:', '{"A":"Caterpillar (Larva)","B":"Egg","C":"Adult Butterfly","D":"Chrysalis (Pupa)"}'::jsonb,
   '["B","A","D","C"]'::jsonb, 'Egg -> Larva (Caterpillar) -> Pupa (Chrysalis) -> Adult (Imago)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF18', 'Arrange these Indian rivers from North to South based on their source or basin coordinates:', NULL::jsonb,
+  'FFF18', 'Arrange these Indian rivers from North to South based on their source or basin coordinates:', '{"A":"Godavari","B":"Indus","C":"Kaveri (Cauvery)","D":"Narmada"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Indus (Himalayas) -> Narmada (Central India) -> Godavari (Maharashtra/Telangana) -> Kaveri (Karnataka/Tamil Nadu)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF19', 'Arrange these currency denominations of the Indian Rupee in ascending value:', NULL::jsonb,
+  'FFF19', 'Arrange these currency denominations of the Indian Rupee in ascending value:', '{"A":"₹500","B":"₹20","C":"₹200","D":"₹50"}'::jsonb,
   '["B","D","C","A"]'::jsonb, '₹20 -> ₹50 -> ₹200 -> ₹500', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF20', 'Arrange these prominent international treaties in chronological order from earliest to latest:', NULL::jsonb,
+  'FFF20', 'Arrange these prominent international treaties in chronological order from earliest to latest:', '{"A":"Treaty of Versailles","B":"Geneva Conventions (Modern)","C":"Treaty of Paris (American Revolution)","D":"Kyoto Protocol"}'::jsonb,
   '["C","A","B","D"]'::jsonb, 'Treaty of Paris (1783) -> Treaty of Versailles (1919) -> Geneva Conventions (1949) -> Kyoto Protocol (1997)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF21', 'Arrange these geometric polygons by the number of sides in ascending order:', NULL::jsonb,
+  'FFF21', 'Arrange these geometric polygons by the number of sides in ascending order:', '{"A":"Octagon","B":"Pentagon","C":"Triangle","D":"Hexagon"}'::jsonb,
   '["C","B","D","A"]'::jsonb, 'Triangle (3) -> Pentagon (5) -> Hexagon (6) -> Octagon (8)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF22', 'Arrange these historic battles of Indian history in chronological order:', NULL::jsonb,
+  'FFF22', 'Arrange these historic battles of Indian history in chronological order:', '{"A":"Battle of Haldighati","B":"First Battle of Tarain","C":"Battle of Buxar","D":"Battle of Khanwa"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Tarain (1191) -> Khanwa (1527) -> Haldighati (1576) -> Buxar (1764)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF23', 'Arrange these speed units from slowest to fastest in terms of km/h equivalent:', NULL::jsonb,
+  'FFF23', 'Arrange these speed units from slowest to fastest in terms of km/h equivalent:', '{"A":"100 km/h","B":"Mach 1 (Speed of Sound at sea level)","C":"10 meters per second (36 km/h)","D":"Speed of Light in vacuum"}'::jsonb,
   '["C","A","B","D"]'::jsonb, '36 km/h -> 100 km/h -> Mach 1 (~1,235 km/h) -> Speed of light (~1.08 billion km/h)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF24', 'Arrange these cricket fielding positions from closest to furthest relative to the pitch/batsman:', NULL::jsonb,
+  'FFF24', 'Arrange these cricket fielding positions from closest to furthest relative to the pitch/batsman:', '{"A":"Long-on (Boundary)","B":"Silly point (Bat-pad)","C":"Deep mid-wicket","D":"Short leg"}'::jsonb,
   '["B","D","C","A"]'::jsonb, 'Silly point (<2m) -> Short leg (2-4m) -> Deep mid-wicket (~50m) -> Long-on boundary (~70m)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF25', 'Arrange these Indian Space Research Organisation (ISRO) missions in order of launch:', NULL::jsonb,
+  'FFF25', 'Arrange these Indian Space Research Organisation (ISRO) missions in order of launch:', '{"A":"Chandrayaan-1","B":"Aryabhata","C":"Chandrayaan-3","D":"Mangalyaan (MOM)"}'::jsonb,
   '["B","A","D","C"]'::jsonb, 'Aryabhata (1975) -> Chandrayaan-1 (2008) -> Mangalyaan (2013) -> Chandrayaan-3 (2023)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF26', 'Arrange these chemical elements in ascending order of their Atomic Number:', NULL::jsonb,
+  'FFF26', 'Arrange these chemical elements in ascending order of their Atomic Number:', '{"A":"Carbon","B":"Hydrogen","C":"Oxygen","D":"Helium"}'::jsonb,
   '["B","D","A","C"]'::jsonb, 'Hydrogen (1) -> Helium (2) -> Carbon (6) -> Oxygen (8)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF27', 'Arrange these standard time units in increasing order of duration:', NULL::jsonb,
+  'FFF27', 'Arrange these standard time units in increasing order of duration:', '{"A":"Fortnight","B":"Decade","C":"Millennium","D":"Leap Year"}'::jsonb,
   '["A","D","B","C"]'::jsonb, 'Fortnight (14 days) -> Leap Year (366 days) -> Decade (10 years) -> Millennium (1000 years)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF28', 'Arrange these oceans of the world by surface area from smallest to largest:', NULL::jsonb,
+  'FFF28', 'Arrange these oceans of the world by surface area from smallest to largest:', '{"A":"Indian Ocean","B":"Arctic Ocean","C":"Pacific Ocean","D":"Atlantic Ocean"}'::jsonb,
   '["B","A","D","C"]'::jsonb, 'Arctic (14M km²) -> Indian (70M km²) -> Atlantic (85M km²) -> Pacific (168M km²)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF29', 'Arrange these ancient Indian literary and religious texts in chronological order of their compilation:', NULL::jsonb,
+  'FFF29', 'Arrange these ancient Indian literary and religious texts in chronological order of their compilation:', '{"A":"Manusmriti","B":"Rigveda","C":"Arthashastra","D":"Upanishads (Early Principal)"}'::jsonb,
   '["B","D","C","A"]'::jsonb, 'Rigveda (c. 1500 BCE) -> Early Upanishads (c. 800-500 BCE) -> Arthashastra (c. 300 BCE) -> Manusmriti (c. 200 CE)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;
 INSERT INTO fff_questions (
   id, question, options, correct_order, explanation, category
 ) VALUES (
-  'FFF30', 'Arrange these temperature states from coldest to hottest in degrees Celsius:', NULL::jsonb,
+  'FFF30', 'Arrange these temperature states from coldest to hottest in degrees Celsius:', '{"A":"Freezing point of water","B":"Absolute Zero","C":"Human body normal temperature","D":"Boiling point of water"}'::jsonb,
   '["B","A","C","D"]'::jsonb, 'Absolute Zero (-273.15°C) -> Freezing of water (0°C) -> Human body (~37°C) -> Boiling of water (100°C)', 'General'
 ) ON CONFLICT (id) DO UPDATE SET
   question = EXCLUDED.question,
   options = EXCLUDED.options,
-  correct_order = EXCLUDED.correct_order;
+  correct_order = EXCLUDED.correct_order,
+  explanation = EXCLUDED.explanation,
+  category = EXCLUDED.category;

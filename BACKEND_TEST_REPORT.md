@@ -1,71 +1,31 @@
-# BACKEND TEST REPORT & PRE-PRODUCTION SECURITY AUDIT
-## CROREPATI Television Broadcast Interactive Quiz Show
+# CROREPATI Backend Test Report
 
-**Date**: November 15, 2026  
-**Environment**: Next.js 14.2 (App Router) / Node.js 20 (x64)  
-**Database**: PostgreSQL / Supabase Schema (v1.1.0)  
-**Realtime**: Supabase Realtime Broadcast & Local Channel Fallback  
+**Updated:** November 15, 2026
 
----
+## Current results
 
-### 1. Distinct Testing Tiers & Current Status
+| Tier | Scope | Status | Evidence |
+|---|---|---|---|
+| Local build | Next.js production build | PASS | `npm run build` completed successfully. |
+| Local data integrity | Questions and FFF bank | PASS | 140 unique question IDs and stems; 30 unique FFF questions; all 30 have four valid options and a four-item order. Distribution: 100 regular, 20 audio, 20 visual. |
+| Local API behavior | Host/guest authentication, Hot Seat, lifelines, guest reconnect | NOT RUN | Requires a running app server and Supabase configuration. The prior report's claims are not treated as a current execution result. |
+| Supabase database | Schema, seeds, RLS and answer separation | PASS WITH LIMITS | Project `crorepati-production` in Mumbai. Migrations `001_initial_schema`, `002_seed_data`, `003_harden_fff_rpc` applied. Database has 20 contestants, 140 unique questions and 30 unique FFF questions. All nine tables have RLS enabled. Anonymous table reads are denied; the public question view omits answer and explanation columns. FFF RPC execution is denied to anon/authenticated and granted to `service_role`. |
+| Supabase Realtime authorization | Private room channels | NOT CONFIGURED | The database has no `realtime.messages` policies, and the browser channel is currently public. Cross-device broadcast has not been verified. |
+| Vercel Preview | Repository link, env, build, multiplayer | BLOCKED | The connected Vercel team denied project creation with 403 Forbidden. No project, environment variables, preview URL or READY deployment exists. |
+| Production | Publish | NOT PUBLISHED | Requires successful preview validation and explicit user approval. |
 
-| Testing Tier | Scope & Target | Execution Environment | Status | Details |
-|---|---|---|---|---|
-| **Tier 1: Local Code & API Route Tests** | Route Handlers, Schemas, Typings | Local Host (`http://localhost:3000`) | **100% PASSED** | All 7 Route Handlers, auth checks, and answer concealment verified via `test_backend_api_and_security.js`. |
-| **Tier 2: Mocked / Fallback Tests** | Local IPC, Soundboard, UI flows | Local Same-Browser Tabs | **100% PASSED** | Single-browser Hot Seat, FFF, and soundboard work via `BroadcastChannel` fallback. |
-| **Tier 3: Actual Supabase Database Tests** | Live PostgreSQL, Foreign Keys, RLS | Live Supabase Instance | **PENDING USER SETUP** | Blocked until user creates Supabase project and runs migrations. Ready-to-run queries provided in `verification_queries.sql`. |
-| **Tier 4: Actual Cross-Device Multiplayer Tests** | Host Laptop + 20 Mobile Phones | Vercel Production + Supabase Realtime | **PENDING DEPLOYMENT** | Blocked until Tier 3 database is provisioned and deployed to Vercel. |
+## Findings addressed
 
----
+- The initial schema allowed anonymous reads of `contestants` and `game_rooms`. The migration was hardened to deny direct table reads and grant public access only to the sanitized `public_questions` view.
+- The FFF seed migration inserted NULL into the required `fff_questions.options` column. Seed SQL and its generator now use the canonical `items` map.
+- The FFF security-definer RPC was executable by `anon` and `authenticated` by default. Migration 003 limits execution to `service_role` and sets a fixed search path.
+- One repeated visual question stem was made unique while preserving its image and answer choices. The updated 140-question bank and seeded row now have distinct stems.
+- Verification output no longer selects contestant access codes. Group counts in the verification comments match the seeded data: 6, 6, 6 and 2.
 
-### 2. Pre-Production Security & Key System Audit
+## Remaining blockers
 
-#### A. Modern Supabase API Keys
-- Supported keys:
-  - `NEXT_PUBLIC_SUPABASE_URL`
-  - `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` (with fallback to `NEXT_PUBLIC_SUPABASE_ANON_KEY`)
-  - `SUPABASE_SECRET_KEY` (with fallback to `SUPABASE_SERVICE_ROLE_KEY`)
-- Client code in `src/lib/supabase/client.ts` uses strictly the Publishable Key.
-- Server code in `src/lib/supabase/server.ts` uses the Secret Key and is never bundled to the browser.
-
-#### B. Production Credential Hardening
-- `HOST_SECRET_PIN`: In production (`NODE_ENV === 'production'`), hardcoded `7860` is blocked. A custom PIN must be passed via environment variables.
-- `SESSION_SECRET`: Generates a cryptographically strong 32-byte secret if omitted in production to prevent token forging.
-- `public_questions` View: Strips `correct_option` and `explanation` from public access.
-
-#### C. Realtime Security & Private Channels
-- Channels are scoped per room: `crorepati:room:{room_pin}`.
-- Broadcast channels are private; clients only receive and publish messages for their authenticated room.
-- Private answer data is never published to Broadcast channels.
-- Postgres Changes replication is explicitly omitted to avoid unnecessary database socket overhead.
-
-#### D. Production Disconnect Guard
-- If deployed to production without Supabase credentials, the application will **not** silently fall back to `localStorage`.
-- It renders a clear `BACKEND CONNECTION REQUIRED` banner so producers and contestants know that cloud database setup is needed.
-
----
-
-### 3. Pre-Flight Production Readiness Checklist
-
-Before creating the Supabase project, all preparatory engineering is complete:
-
-- [x] All 9 SQL tables defined with UUIDs, constraints, and indexes.
-- [x] Idempotent seed script prepared for 140 questions, 20 contestants, and 30 FFF questions.
-- [x] PostgreSQL atomic function `submit_fff_atomic` implemented.
-- [x] RLS policies applied with deny-by-default for anonymous writes.
-- [x] Next.js production build (`npm run build`) passing with 0 errors.
-- [x] All 7 dynamic API route handlers compiled successfully.
-- [x] Modern Supabase API key naming implemented.
-- [x] Local demo mode preserved with production disconnect guard.
-
----
-
-### 4. Remaining Blockers Before Live Cross-Device Production
-
-1. **User Action: Supabase Project Creation**:
-   - A free Supabase project must be created by the user at [supabase.com](https://supabase.com).
-2. **User Action: Run Migrations**:
-   - Paste and run [`supabase/migrations/001_initial_schema.sql`](supabase/migrations/001_initial_schema.sql) and [`supabase/migrations/002_seed_data.sql`](supabase/migrations/002_seed_data.sql) in the Supabase SQL editor.
-3. **User Action: Vercel Environment Variables**:
-   - Add `NEXT_PUBLIC_SUPABASE_URL`, `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY`, `SUPABASE_SECRET_KEY`, and a custom `HOST_SECRET_PIN` in the Vercel project dashboard.
+1. The connected Vercel integration cannot create a project for the selected team.
+2. The integration exposes the Supabase URL and publishable key, but not the server-only `SUPABASE_SECRET_KEY`. A secure source for that value is needed before server routes can connect.
+3. Guest requests do not validate the issued session token, and host tokens are derived directly from the PIN. Authentication must be hardened before public deployment.
+4. Realtime channels are not private and have no room authorization policies.
+5. Actual Supabase-backed API tests and cross-device tests are pending; build and database integrity checks do not establish multiplayer readiness.

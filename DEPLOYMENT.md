@@ -34,9 +34,12 @@ Under **Environment Variables**, add the modern Supabase keys and security confi
 | `NEXT_PUBLIC_SUPABASE_URL` | Production, Preview, Dev | Your Supabase Project URL (`https://<project-id>.supabase.co`) |
 | `NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY` | Production, Preview, Dev | Modern Supabase Publishable / Anon Public Key |
 | `SUPABASE_SECRET_KEY` | Production, Preview, Dev | Server-only Administrative Secret Key (NEVER exposed to client) |
+| `SUPABASE_JWT_SECRET` | Production, Preview, Dev | Server-only Supabase JWT signing secret used for short-lived private Realtime authorization tokens |
 | `HOST_SECRET_PIN` | Production, Preview, Dev | Strong 6+ digit PIN for Host Dashboard access (e.g. `948271`) |
 | `SESSION_SECRET` | Production, Preview, Dev | Cryptographic salt for contestant session tokens |
 | `NEXT_PUBLIC_SITE_URL` | Production | Your assigned Vercel domain (e.g. `https://crorepati.vercel.app`) |
+
+Do not set `SUPABASE_SECRET_KEY`, `SUPABASE_JWT_SECRET`, `HOST_SECRET_PIN`, or `SESSION_SECRET` under any `NEXT_PUBLIC_` name. `NEXT_PUBLIC_SITE_URL` is optional for this codebase; no runtime code reads it.
 
 Click **"Deploy"**.
 

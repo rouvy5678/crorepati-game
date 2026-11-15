@@ -6,8 +6,8 @@ import { OptionKey } from '@/types/game';
 
 export async function POST(req: NextRequest) {
   try {
-    const isHost = verifyHostRequest(req);
-    if (!isHost) {
+    const session = await verifyHostRequest(req);
+    if (!session) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized: Host credentials required' },
         { status: 403 }
@@ -15,13 +15,15 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const { action, room_pin = '7860', payload = {} } = body;
+    const { action, payload = {} } = body;
+    const room_pin = session.roomPin;
 
     let currentState = await GameRepository.getRoomState(room_pin);
     let contestants = await GameRepository.getContestants(room_pin);
 
     switch (action) {
       case 'START_GAME': {
+        if (session.phase !== 'LOBBY') return NextResponse.json({ success: false, error: 'Game can only start from the lobby.' }, { status: 409 });
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'SELECTING_CONTESTANT',
         });
@@ -36,6 +38,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'LOCK_FFF': {
+        if (session.phase !== 'FFF_ACTIVE') return NextResponse.json({ success: false, error: 'Only an active FFF round can be locked.' }, { status: 409 });
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'FFF_LOCKED',
           timer_active: false,
@@ -44,6 +47,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'REVEAL_FFF_LEADERBOARD': {
+        if (session.phase !== 'FFF_LOCKED') return NextResponse.json({ success: false, error: 'Lock the FFF round before revealing results.' }, { status: 409 });
         // Find winner among eligible correct submissions
         const eligible = contestants
           .filter((c) => c.group === currentState.current_group && c.last_fff_result?.is_correct)
@@ -61,7 +65,11 @@ export async function POST(req: NextRequest) {
       }
 
       case 'BRING_TO_HOT_SEAT': {
+        if (session.phase !== 'FFF_LEADERBOARD') return NextResponse.json({ success: false, error: 'A contestant can enter the Hot Seat only after FFF results.' }, { status: 409 });
         const contestantId = payload.contestant_id;
+        if (!contestants.some((c) => c.id === contestantId)) {
+          return NextResponse.json({ success: false, error: 'Contestant is not a member of this room.' }, { status: 400 });
+        }
         currentState = await GameRepository.updateRoomState(room_pin, {
           active_contestant_id: contestantId,
           phase: 'CONTESTANT_INTRO',
@@ -76,6 +84,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'SHOW_QUESTION': {
+        if (session.phase !== 'CONTESTANT_INTRO' && session.phase !== 'ANSWER_LOCKED') return NextResponse.json({ success: false, error: 'A question cannot be shown in the current phase.' }, { status: 409 });
         const seconds = 45;
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'QUESTION_ACTIVE',
@@ -92,6 +101,8 @@ export async function POST(req: NextRequest) {
       }
 
       case 'SELECT_OPTION': {
+        if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Answers can only be selected during an active question.' }, { status: 409 });
+        if (!['A', 'B', 'C', 'D'].includes(payload.option)) return NextResponse.json({ success: false, error: 'Invalid answer option.' }, { status: 400 });
         if (currentState.is_locked) break;
         currentState = await GameRepository.updateRoomState(room_pin, {
           selected_option: payload.option as OptionKey,
@@ -101,6 +112,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'CONFIRM_ANSWER': {
+        if (session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Select an answer before confirming it.' }, { status: 409 });
         if (!currentState.selected_option || currentState.is_locked) break;
 
         // Canonical server verification
@@ -130,6 +142,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'TRIGGER_5050': {
+        if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: '50:50 is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
           ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true)
@@ -147,6 +160,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'TRIGGER_CALL_FRIEND': {
+        if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Call a Friend is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
           ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true)
@@ -180,6 +194,7 @@ export async function POST(req: NextRequest) {
       }
 
       case 'NEXT_QUESTION': {
+        if (session.phase !== 'ANSWER_LOCKED') return NextResponse.json({ success: false, error: 'The selected answer must be locked before advancing.' }, { status: 409 });
         if (currentState.current_question_index < 6) {
           const nextIndex = currentState.current_question_index + 1;
           const seconds = 45;
