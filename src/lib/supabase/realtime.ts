@@ -11,15 +11,17 @@ export class RealtimeManager {
   private eventCallback: ((event: GameEventPayload) => void) | null = null;
   private statusCallback: ((status: RealtimeConnectionStatus) => void) | null = null;
   private currentVersion: number = 0;
+  private initGeneration = 0;
 
   constructor(roomPin: string = '7860') {
     this.roomPin = roomPin;
   }
 
-  public init(
+  public async init(
     onEvent: (event: GameEventPayload) => void,
     onStatus?: (status: RealtimeConnectionStatus) => void,
   ) {
+    const generation = ++this.initGeneration;
     this.eventCallback = onEvent;
     this.statusCallback = onStatus || null;
     const client = getSupabaseBrowserClient();
@@ -31,6 +33,21 @@ export class RealtimeManager {
     this.statusCallback?.('CONNECTING');
 
     try {
+      // Set the cookie-backed, Supabase-signed JWT before joining the private
+      // channel. Relying only on the client's initial auth callback can race
+      // with the unauthenticated client bootstrap and send the public API key.
+      const tokenResponse = await fetch('/api/auth/realtime-token', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+      if (!tokenResponse.ok) throw new Error('Realtime session is not authorized.');
+      const tokenResult = await tokenResponse.json();
+      const accessToken = typeof tokenResult.token === 'string' ? tokenResult.token : null;
+      if (!accessToken || generation !== this.initGeneration) return;
+      await client.realtime.setAuth(accessToken);
+      if (generation !== this.initGeneration) return;
+
       this.channel = client.channel(`crorepati:room:${this.roomPin}`, {
         config: {
           private: true,
@@ -67,7 +84,7 @@ export class RealtimeManager {
         });
     } catch (e) {
       this.statusCallback?.('ERROR');
-      console.warn('[Supabase Realtime] Connection error, falling back to local sync', e);
+      console.warn('[Supabase Realtime] Authenticated room connection failed.');
     }
   }
 
@@ -99,6 +116,7 @@ export class RealtimeManager {
   }
 
   public leave() {
+    this.initGeneration += 1;
     if (this.channel) {
       this.channel.unsubscribe();
       this.channel = null;

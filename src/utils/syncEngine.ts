@@ -161,18 +161,10 @@ export class SyncEngine {
         console.warn('BroadcastChannel not supported in this environment', e);
       }
 
-      // 2. Initialize Supabase Realtime (Cross-device cloud multiplayer)
-      if (isSupabaseConfigured()) {
-        try {
-          this.realtimeManager = new RealtimeManager(this.roomPin);
-          this.realtimeManager.init((event) => {
-            this.handleIncomingEvent(event);
-          });
-          console.log('[SyncEngine] Supabase Realtime active for multiplayer');
-        } catch (e) {
-          console.warn('[SyncEngine] Supabase Realtime init failed, using local fallback', e);
-        }
-      } else {
+      // Supabase Realtime is connected only after the host or guest session is
+      // authenticated. An anonymous startup channel can cache the public API
+      // key as its Realtime auth and race with the later room session.
+      if (!isSupabaseConfigured()) {
         console.log('[SyncEngine] Running in Local Fallback mode (Supabase not configured)');
       }
 
