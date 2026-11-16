@@ -35,6 +35,8 @@ export class SyncEngine {
   private contestants: Contestant[];
   private roomPin: string = '7860';
   private fffStartTime: number = 0;
+  private serverClockOffsetMs = 0;
+  private fffStartPending = false;
   private timerInterval: NodeJS.Timeout | null = null;
   private roomSyncInterval: NodeJS.Timeout | null = null;
   private roomSyncInFlight = false;
@@ -91,6 +93,7 @@ export class SyncEngine {
     const revisionAtRequest = this.localStateRevision;
     this.roomSyncInFlight = true;
     try {
+      const requestStartedAt = Date.now();
       const response = await fetch('/api/room/state', {
         method: 'GET',
         credentials: 'same-origin',
@@ -98,6 +101,10 @@ export class SyncEngine {
       });
       if (!response.ok) return;
       const result = await response.json();
+      const responseReceivedAt = Date.now();
+      if (Number.isFinite(result.server_now)) {
+        this.serverClockOffsetMs = result.server_now - (requestStartedAt + responseReceivedAt) / 2;
+      }
       const incomingState = result?.state as GameState | undefined;
       if (!result?.success || !incomingState || incomingState.room_pin !== this.roomPin) return;
       if (revisionAtRequest !== this.localStateRevision) return;
@@ -109,7 +116,7 @@ export class SyncEngine {
 
       if (timerChanged) {
         if (this.state.timer_active && this.state.timer_end_timestamp) {
-          const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+          const remaining = this.getRemainingSeconds(this.state.timer_end_timestamp);
           if (remaining > 0) this.startTimer(remaining);
           else {
             this.stopTimer();
@@ -226,7 +233,7 @@ export class SyncEngine {
       }
 
       if (this.state.timer_active && this.state.timer_end_timestamp) {
-        const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+        const remaining = this.getRemainingSeconds(this.state.timer_end_timestamp);
         if (remaining > 0) {
           this.startTimer(remaining);
         } else {
@@ -253,6 +260,14 @@ export class SyncEngine {
 
   private notify() {
     this.listeners.forEach((cb) => cb(this.state, this.contestants));
+  }
+
+  private getServerNow() {
+    return Date.now() + this.serverClockOffsetMs;
+  }
+
+  private getRemainingSeconds(deadline: number) {
+    return Math.max(0, Math.ceil((deadline - this.getServerNow()) / 1000));
   }
 
   private broadcast(type: string, data: Record<string, unknown>, sender_role: 'HOST' | 'GUEST' = 'HOST', sender_id?: string) {
@@ -328,6 +343,12 @@ export class SyncEngine {
     switch (payload.type) {
       case 'STATE_SYNC': {
         const incomingState = payload.data.state as GameState;
+        if (Number.isFinite(payload.data.server_now)) {
+          this.serverClockOffsetMs = Number(payload.data.server_now) - Date.now();
+        }
+        if (Number.isFinite(payload.data.server_start_time)) {
+          this.fffStartTime = Number(payload.data.server_start_time);
+        }
         this.state = { ...incomingState, last_updated_at: payload.timestamp };
         if (payload.data.contestants) {
           const incomingContestants = payload.data.contestants as Contestant[];
@@ -348,7 +369,7 @@ export class SyncEngine {
 
         // Synchronize deadline and run local timer without spamming ticks
         if (this.state.timer_active && this.state.timer_end_timestamp) {
-          const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+          const remaining = this.getRemainingSeconds(this.state.timer_end_timestamp);
           if (remaining > 0) {
             this.startTimer(remaining);
           } else {
@@ -438,7 +459,7 @@ export class SyncEngine {
     this.state.timer_seconds = seconds;
     this.state.timer_active = true;
     if (!this.state.timer_end_timestamp) {
-      this.state.timer_end_timestamp = Date.now() + seconds * 1000;
+      this.state.timer_end_timestamp = this.getServerNow() + seconds * 1000;
     }
 
     this.timerInterval = setInterval(() => {
@@ -448,7 +469,7 @@ export class SyncEngine {
       }
 
       if (this.state.timer_end_timestamp) {
-        const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+        const remaining = this.getRemainingSeconds(this.state.timer_end_timestamp);
         this.state.timer_seconds = remaining;
       } else {
         this.state.timer_seconds = Math.max(0, this.state.timer_seconds - 1);
@@ -461,7 +482,11 @@ export class SyncEngine {
         audioManager.stop('clock_tick');
 
         if (this.state.phase === 'FFF_ACTIVE') {
-          this.hostLockFFF();
+          if (this.authenticatedRole !== 'GUEST') this.hostLockFFF();
+          else {
+            this.saveToStorage();
+            this.notify();
+          }
         } else if (this.state.phase === 'QUESTION_ACTIVE' && !this.state.is_locked) {
           if (this.state.selected_option) {
             this.state.is_locked = true;
@@ -486,12 +511,44 @@ export class SyncEngine {
     }
   }
 
-  public hostStartFFF() {
+  public async hostStartFFF() {
+    if (this.fffStartPending) return;
+    this.fffStartPending = true;
+    const requestStartedAt = Date.now();
+    let serverStartTime: number;
+    let serverDeadline: number;
+    let serverNow: number;
+    try {
+      const response = await fetch('/api/fff/start', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ room_pin: this.roomPin, fff_index: this.state.current_fff_index, group_number: this.state.current_group }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success ||
+          !Number.isFinite(result.server_start_time) || !Number.isFinite(result.server_deadline) ||
+          !Number.isFinite(result.server_now)) {
+        console.warn('[FFF] Server did not start the round; local countdown was not started.');
+        this.fffStartPending = false;
+        return;
+      }
+      const responseReceivedAt = Date.now();
+      serverStartTime = result.server_start_time;
+      serverDeadline = result.server_deadline;
+      serverNow = result.server_now;
+      this.serverClockOffsetMs = serverNow - (requestStartedAt + responseReceivedAt) / 2;
+    } catch {
+      console.warn('[FFF] Server could not start the round; local countdown was not started.');
+      this.fffStartPending = false;
+      return;
+    }
+    this.fffStartPending = false;
+
     this.state.phase = 'FFF_ACTIVE';
-    this.fffStartTime = Date.now();
-    const duration = 30;
-    this.state.timer_end_timestamp = Date.now() + duration * 1000;
-    this.startTimer(duration);
+    this.fffStartTime = serverStartTime;
+    this.state.timer_end_timestamp = serverDeadline;
+    this.state.timer_active = true;
+    this.startTimer(this.getRemainingSeconds(serverDeadline));
 
     // Reset previous FFF results for active group
     this.contestants = this.contestants.map((c) => {
@@ -503,14 +560,12 @@ export class SyncEngine {
 
     audioManager.play('fff_start');
     audioManager.play('clock_tick');
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
-
-    // Call server route in background if available
-    fetch('/api/fff/start', {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ room_pin: this.roomPin, fff_index: this.state.current_fff_index, group_number: this.state.current_group }),
-    }).catch(() => {});
+    this.broadcast('STATE_SYNC', {
+      state: this.state,
+      contestants: this.contestants,
+      server_now: serverNow,
+      server_start_time: serverStartTime,
+    });
   }
 
   public hostLockFFF() {
@@ -940,12 +995,12 @@ export class SyncEngine {
     }
 
     // Deadline validation (30s countdown + 1.5s network grace period)
-    if (this.state.timer_end_timestamp && Date.now() > this.state.timer_end_timestamp + 1500) {
+    if (this.state.timer_end_timestamp && this.getServerNow() > this.state.timer_end_timestamp + 1500) {
       console.warn(`[FFF] Submission rejected: received after countdown deadline`);
       return false;
     }
 
-    const elapsed = Math.max(10, Date.now() - (this.fffStartTime || Date.now()));
+    const elapsed = Math.max(10, this.getServerNow() - (this.fffStartTime || this.getServerNow()));
     const currentFFF = (fffQuestionsData as FFFQuestion[])[this.state.current_fff_index] || (fffQuestionsData as FFFQuestion[])[0];
     const isCorrect = JSON.stringify(order) === JSON.stringify(currentFFF.correct_order);
 

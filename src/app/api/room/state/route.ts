@@ -59,6 +59,7 @@ export async function GET(req: NextRequest) {
       contestants: sanitizedContestants,
       question: activeQuestion,
       is_host: isHost,
+      server_now: Date.now(),
     });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });

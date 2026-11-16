@@ -38,6 +38,7 @@ export async function POST(req: NextRequest) {
       round_id: result.roundId,
       server_start_time: result.serverStartTime,
       server_deadline: result.serverDeadline,
+      server_now: Date.now(),
       question: result.question,
     });
   } catch (err: any) {
