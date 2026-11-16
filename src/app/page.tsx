@@ -111,15 +111,27 @@ export default function Home() {
 
   const handleGuestLogout = () => {
     fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' }).catch(() => {});
+    syncEngine.disconnectAuthenticatedRoom();
     setCurrentContestant(null);
     setCurrentView('HOME');
+  };
+
+  const handleHostLogout = async () => {
+    try {
+      await fetch('/api/auth/logout', { method: 'POST', credentials: 'same-origin' });
+    } catch {
+      // Clear the local authenticated view even if the network is unavailable.
+    } finally {
+      syncEngine.disconnectAuthenticatedRoom();
+      setCurrentView('HOME');
+    }
   };
 
   // Render Subviews
   if (currentView === 'HOST') {
     return (
       <div className="relative">
-        <HostDashboard />
+        <HostDashboard onLogout={handleHostLogout} />
         {showAdmin && <AdminQuestionManager onClose={() => setShowAdmin(false)} />}
       </div>
     );

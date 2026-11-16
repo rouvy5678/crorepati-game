@@ -53,6 +53,14 @@ export class SyncEngine {
     }
   }
 
+  public disconnectAuthenticatedRoom() {
+    if (this.roomSyncInterval) clearInterval(this.roomSyncInterval);
+    this.roomSyncInterval = null;
+    this.authenticatedRole = null;
+    this.realtimeManager?.leave();
+    this.realtimeManager = null;
+  }
+
   private async syncRoomFromServer() {
     if (this.roomSyncInFlight || !this.authenticatedRole) return;
     this.roomSyncInFlight = true;

@@ -36,9 +36,14 @@ import {
   Music,
   Smile,
   Image as ImageIcon,
+  LogOut,
 } from 'lucide-react';
 
-export const HostDashboard: React.FC = () => {
+interface HostDashboardProps {
+  onLogout: () => void;
+}
+
+export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   const [gameState, setGameState] = useState<GameState>(syncEngine.getState());
   const [contestants, setContestants] = useState<Contestant[]>(syncEngine.getContestants());
   const [showAdmin, setShowAdmin] = useState<boolean>(false);
@@ -131,6 +136,15 @@ export const HostDashboard: React.FC = () => {
             title="Open Question Bank Administration"
           >
             <Database className="w-3 h-3 text-indigo-300" /> Question Bank Admin
+          </button>
+
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex items-center gap-1 bg-red-950/80 hover:bg-red-900 border border-red-400/60 text-red-200 px-2.5 py-1 rounded-lg font-medium transition text-[10px]"
+            title="End the host session on this device"
+          >
+            <LogOut className="w-3 h-3" /> Sign out
           </button>
 
           <button
