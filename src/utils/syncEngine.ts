@@ -357,6 +357,10 @@ export class SyncEngine {
   }
 
   public hostTriggerFFFAnnouncement() {
+    // Select the next FFF question when the host begins a new round, so the
+    // announcement preview and the timed round always show the same question.
+    const questionCount = (fffQuestionsData as FFFQuestion[]).length;
+    this.state.current_fff_index = (this.state.current_fff_index + 1) % questionCount;
     this.state.phase = 'FFF_ANNOUNCEMENT';
     audioManager.stopAllBGM();
     audioManager.play('question_reveal');
@@ -417,7 +421,6 @@ export class SyncEngine {
   }
 
   public hostStartFFF() {
-    this.state.current_fff_index = (this.state.current_fff_index + 1) % (fffQuestionsData as FFFQuestion[]).length;
     this.state.phase = 'FFF_ACTIVE';
     this.fffStartTime = Date.now();
     const duration = 30;
