@@ -417,6 +417,7 @@ export class SyncEngine {
   }
 
   public hostStartFFF() {
+    this.state.current_fff_index = (this.state.current_fff_index + 1) % (fffQuestionsData as FFFQuestion[]).length;
     this.state.phase = 'FFF_ACTIVE';
     this.fffStartTime = Date.now();
     const duration = 30;
@@ -734,7 +735,9 @@ export class SyncEngine {
     // Invalidate any server hydration started before the reset click.
     this.localStateRevision += 1;
     this.stopTimer();
+    const questionCycle = this.state.current_fff_index;
     this.state = this.getInitialState();
+    this.state.current_fff_index = questionCycle;
     this.contestants = [...INITIAL_CONTESTANTS];
     audioManager.stopAll();
     this.saveToStorage();
@@ -929,10 +932,12 @@ export class SyncEngine {
     if (!active) return null;
     const setNum = active.assigned_set;
     const qNum = this.state.current_question_index + 1;
-    const found = (questionsData as Question[]).find(
+    const candidates = (questionsData as Question[]).filter(
       (q) => q.guest_set === setNum && q.question_number === qNum
     );
-    return found || null;
+    if (!candidates.length) return null;
+    const cycle = Math.abs(this.state.current_fff_index + setNum + qNum) % candidates.length;
+    return candidates[cycle];
   }
 
   public getCurrentFFFQuestion(): FFFQuestion {

@@ -118,7 +118,7 @@ export async function POST(req: NextRequest) {
         // Canonical server verification
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true)
+          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
 
         const isCorrect = !!fullQ && currentState.selected_option === fullQ.correct_option;
@@ -145,7 +145,7 @@ export async function POST(req: NextRequest) {
         if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: '50:50 is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true)
+          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
 
         if (fullQ && currentState.eliminated_options.length === 0) {
@@ -163,7 +163,7 @@ export async function POST(req: NextRequest) {
         if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Call a Friend is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true)
+          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
 
         currentState = await GameRepository.updateRoomState(room_pin, {
@@ -235,7 +235,6 @@ export async function POST(req: NextRequest) {
           current_group: 1,
           active_contestant_id: null,
           current_question_index: 0,
-          current_fff_index: 0,
           selected_option: null,
           is_locked: false,
           is_revealed: false,

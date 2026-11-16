@@ -135,6 +135,13 @@ export const FFFStage: React.FC<FFFStageProps> = ({
           }`}>
             {question.question}
           </p>
+          {question.question_hi && (
+            <p className={`font-medium text-amber-100/90 leading-snug mt-1 ${
+              isHostPreview ? 'text-[9px] md:text-[11px]' : 'text-sm md:text-lg'
+            }`} lang="hi">
+              {question.question_hi}
+            </p>
+          )}
         </div>
       </div>
 

@@ -161,6 +161,13 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                 questionText={question.question}
                 isHostPreview={isHostPreview}
               />
+              {question.question_hi && (
+                <p className={`w-full max-w-4xl text-center text-amber-100/90 leading-relaxed ${
+                  isHostPreview ? 'text-[10px] md:text-xs mt-0.5' : 'text-sm md:text-base mt-2'
+                }`} lang="hi">
+                  {question.question_hi}
+                </p>
+              )}
 
               {/* Host Private Answer Notice above options */}
               {isHostPreview && (

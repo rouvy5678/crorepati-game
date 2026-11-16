@@ -18,6 +18,7 @@ export interface Question {
   difficulty: DifficultyLevel;
   category: string;
   question: string;
+  question_hi?: string;
   options: {
     A: string;
     B: string;
@@ -77,6 +78,7 @@ export type AnyQuestion = RegularQuestion | AudioQuestion | VisualQuestion;
 export interface FFFQuestion {
   id: string;
   question: string;
+  question_hi?: string;
   items: {
     A: string;
     B: string;

@@ -25,7 +25,8 @@ export async function GET(req: NextRequest) {
     const question = GameRepository.getCurrentQuestion(
       active.assigned_set,
       state.current_question_index + 1,
-      isHost
+      isHost,
+      state.current_fff_index
     );
 
     return NextResponse.json({

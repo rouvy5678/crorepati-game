@@ -332,13 +332,15 @@ export class GameRepository {
   static getCurrentQuestion(
     setNum: number,
     questionNumber: number,
-    isHost: boolean = false
+    isHost: boolean = false,
+    questionCycle: number = 0
   ): any {
-    const found = (questionsData as Question[]).find(
+    const candidates = (questionsData as Question[]).filter(
       (q) => q.guest_set === setNum && q.question_number === questionNumber
     );
-
-    if (!found) return null;
+    if (!candidates.length) return null;
+    const variantIndex = Math.abs(questionCycle + setNum + questionNumber) % candidates.length;
+    const found = candidates[variantIndex];
 
     if (isHost) {
       return found; // Host gets full question with verification key
@@ -352,6 +354,7 @@ export class GameRepository {
       difficulty: found.difficulty,
       category: found.category,
       question: found.question,
+      question_hi: found.question_hi,
       options: found.options,
       type: found.type || 'regular',
       audio_category: found.audio_category,
