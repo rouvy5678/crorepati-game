@@ -31,7 +31,12 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
 
   const me = contestants.find((c) => c.id === currentContestant.id) || currentContestant;
   const isMyHotSeat = gameState.active_contestant_id === me.id;
-  const sanitizedQuestion = syncEngine.getGuestSanitizedQuestion();
+  // Keep the answer key out of the guest screen until the host explicitly reveals it.
+  // Once revealed, the same question bank entry is used so host and guest see the
+  // exact answer that was verified by the host.
+  const guestQuestion = gameState.is_revealed && gameState.host_revealed_result
+    ? syncEngine.getCurrentQuestion()
+    : syncEngine.getGuestSanitizedQuestion();
   const currentFFFQuestion = syncEngine.getCurrentFFFQuestion();
 
   // Handlers
@@ -90,7 +95,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
           gameState={gameState}
           contestants={contestants}
           activeContestant={contestants.find((c) => c.id === gameState.active_contestant_id) || null}
-          currentQuestion={sanitizedQuestion as Question} // Sanitized question (answers stripped!)
+          currentQuestion={guestQuestion as Question | null}
           currentFFFQuestion={currentFFFQuestion}
           currentGuestId={me.id}
           hasSubmittedFFF={!!me.last_fff_result}

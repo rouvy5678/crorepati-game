@@ -206,10 +206,25 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                 ))}
               </div>
 
-              {/* Guest Telemetry Banner (VIEW-ONLY - Never leaks answers) */}
+              {/* Guest sees correctness and the answer only after host reveal. */}
               {!isHostPreview && (
                 <div className="mt-3 text-center w-full max-w-4xl mx-auto">
-                  {selectedOption ? (
+                  {isRevealed && question.correct_option ? (
+                    <div className={`inline-block border-2 px-6 py-2 rounded-xl shadow-lg ${
+                      selectedOption === question.correct_option
+                        ? 'bg-emerald-950/90 border-emerald-400'
+                        : 'bg-red-950/90 border-red-400'
+                    }`} role="status" aria-live="polite">
+                      <span className={`font-black text-sm md:text-base tracking-wide block uppercase ${
+                        selectedOption === question.correct_option ? 'text-emerald-300' : 'text-red-300'
+                      }`}>
+                        {selectedOption === question.correct_option ? 'CORRECT ANSWER ✓' : 'INCORRECT ANSWER ✗'}
+                      </span>
+                      <span className="text-white text-xs md:text-sm tracking-wide mt-1 block">
+                        Correct answer: {question.correct_option} — {question.options[question.correct_option]}
+                      </span>
+                    </div>
+                  ) : selectedOption ? (
                     <div className="inline-block bg-[#081238] border-2 border-amber-400/80 px-6 py-2 rounded-xl shadow-lg">
                       <span className="text-amber-300 font-bold text-xs md:text-sm tracking-wide block uppercase">
                         ANSWER SELECTED BY HOST: OPTION {selectedOption} ({question.options[selectedOption]})

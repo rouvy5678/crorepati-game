@@ -71,9 +71,20 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       textClass = 'text-amber-100 font-medium';
     }
   }
-  // 2. Guest View: Strictly Neutral Broadcast State (NO red ✗, NO green answer leak!)
+  // 2. Guest view stays neutral until the host reveals the result.
   else {
-    if (isSelected) {
+    if (isRevealed && isCorrect) {
+      outerBorder = 'border-emerald-400 ring-2 ring-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.45)]';
+      innerBg = 'bg-gradient-to-r from-[#032e1c] via-[#043d26] to-[#032e1c]';
+      glowStyle = 'shadow-[0_0_15px_rgba(16,185,129,0.35)]';
+      badgeClass = 'bg-emerald-500 border-white text-white font-black shadow-md';
+      textClass = 'text-emerald-100 font-bold';
+    } else if (isRevealed && isSelected && !isCorrect) {
+      outerBorder = 'border-red-500 ring-2 ring-red-500/80 shadow';
+      innerBg = 'bg-[#290508]';
+      badgeClass = 'bg-red-600 border-white text-white font-bold';
+      textClass = 'text-red-100 font-medium';
+    } else if (isSelected) {
       outerBorder = 'border-amber-400 ring-2 ring-amber-400/70 shadow-[0_0_20px_rgba(245,158,11,0.5)]';
       innerBg = 'bg-gradient-to-r from-[#211804] via-[#382607] to-[#211804]';
       glowStyle = 'shadow-md';
@@ -149,8 +160,20 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
             </span>
           )}
 
-          {/* Guest Screen: Neutral Locked Badge ONLY (NEVER red cross, NEVER answer leak) */}
-          {!isHost && isSelected && (
+          {!isHost && isRevealed && isCorrect && (
+            <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-white bg-emerald-600 border border-emerald-300 px-2.5 py-0.5 rounded shadow">
+              <Check className="w-3 h-3 stroke-[3]" /> CORRECT ANSWER
+            </span>
+          )}
+
+          {!isHost && isRevealed && isSelected && !isCorrect && (
+            <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-red-100 bg-red-700 border border-red-400 px-2.5 py-0.5 rounded shadow">
+              <X className="w-3 h-3 stroke-[3]" /> YOUR ANSWER
+            </span>
+          )}
+
+          {/* Before reveal, guest sees selection status only. */}
+          {!isHost && !isRevealed && isSelected && (
             <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-slate-950 bg-amber-400 px-2.5 py-0.5 rounded shadow">
               <Lock className="w-3 h-3 stroke-[3]" /> {isLocked ? 'ANSWER LOCKED BY HOST' : 'SELECTED BY HOST'}
             </span>
