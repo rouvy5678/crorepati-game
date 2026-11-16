@@ -37,6 +37,8 @@ export class SyncEngine {
   private roomSyncInFlight = false;
   private authenticatedRole: 'HOST' | 'GUEST' | null = null;
   private serverStateWrite: Promise<void> = Promise.resolve();
+  // Prevent an older in-flight server read from undoing a host action such as reset.
+  private localStateRevision = 0;
 
   public connectAuthenticatedRoom(roomPin: string, role: 'HOST' | 'GUEST') {
     this.roomPin = roomPin;
@@ -63,6 +65,7 @@ export class SyncEngine {
 
   private async syncRoomFromServer() {
     if (this.roomSyncInFlight || !this.authenticatedRole) return;
+    const revisionAtRequest = this.localStateRevision;
     this.roomSyncInFlight = true;
     try {
       const response = await fetch('/api/room/state', {
@@ -74,6 +77,7 @@ export class SyncEngine {
       const result = await response.json();
       const incomingState = result?.state as GameState | undefined;
       if (!result?.success || !incomingState || incomingState.room_pin !== this.roomPin) return;
+      if (revisionAtRequest !== this.localStateRevision) return;
 
       const timerChanged = this.state.timer_active !== incomingState.timer_active ||
         this.state.timer_end_timestamp !== incomingState.timer_end_timestamp;
@@ -188,6 +192,7 @@ export class SyncEngine {
       },
       timer_seconds: 30,
       timer_active: false,
+      timer_end_timestamp: null,
       host_revealed_result: false,
       last_updated_at: Date.now(),
     };
@@ -236,6 +241,7 @@ export class SyncEngine {
   }
 
   private broadcast(type: string, data: Record<string, unknown>, sender_role: 'HOST' | 'GUEST' = 'HOST', sender_id?: string) {
+    if (sender_role === 'HOST') this.localStateRevision += 1;
     const payload: GameEventPayload = {
       type,
       room_pin: this.roomPin,
@@ -725,6 +731,8 @@ export class SyncEngine {
   }
 
   public hostResetGame() {
+    // Invalidate any server hydration started before the reset click.
+    this.localStateRevision += 1;
     this.stopTimer();
     this.state = this.getInitialState();
     this.contestants = [...INITIAL_CONTESTANTS];

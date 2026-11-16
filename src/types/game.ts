@@ -181,7 +181,7 @@ export interface GameState {
   call_friend: CallFriendState;
   timer_seconds: number;
   timer_active: boolean;
-  timer_end_timestamp?: number;
+  timer_end_timestamp?: number | null;
   host_revealed_result: boolean;
   last_updated_at: number;
 }

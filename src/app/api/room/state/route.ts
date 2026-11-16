@@ -114,7 +114,8 @@ export async function POST(req: NextRequest) {
       timer_seconds: state.timer_seconds,
       timer_active: state.timer_active,
     };
-    if (typeof state.timer_end_timestamp === 'number' && Number.isFinite(state.timer_end_timestamp)) {
+    if (state.timer_end_timestamp === null ||
+        (typeof state.timer_end_timestamp === 'number' && Number.isFinite(state.timer_end_timestamp))) {
       updates.timer_end_timestamp = state.timer_end_timestamp;
     }
     if (state.call_friend && typeof state.call_friend === 'object') {
