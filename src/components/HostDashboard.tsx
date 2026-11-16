@@ -257,15 +257,6 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
                             <span className={`px-2 py-0.5 rounded text-[9px] uppercase font-medium ${badgeClass}`}>
                               {c.status.replace(/_/g, ' ')}
                             </span>
-                            {isCurrentGrp && c.status === 'FFF_WINNER' && (
-                              <button
-                                type="button"
-                                onClick={() => syncEngine.hostBringToHotSeat(c.id)}
-                                className="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[9px] font-bold px-2 py-0.5 rounded-md shadow transition"
-                              >
-                                Call
-                              </button>
-                            )}
                           </div>
                         </div>
                       );
@@ -428,16 +419,21 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
                     <span>Reveal FFF Winner</span>
                   </button>
                 )}
-                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && (
+                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && contestants.find((c) => c.id === gameState.active_contestant_id)?.status === 'FFF_WINNER' && (
                   <button
                     type="button"
-                    onClick={() => syncEngine.hostBringToHotSeat(gameState.active_contestant_id!)}
+                    onClick={() => syncEngine.hostInviteFFFWinner(gameState.active_contestant_id!)}
                     className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2 rounded-lg shadow transition flex items-center justify-center gap-1.5"
                   >
                     <Flame className="w-3.5 h-3.5 text-amber-900" />
-                    <span>Call Winner to Hot Seat</span>
+                    <span>Invite Winner to Hot Seat</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </button>
+                )}
+                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && contestants.find((c) => c.id === gameState.active_contestant_id)?.status === 'INVITED_TO_HOT_SEAT' && (
+                  <div className="w-full text-center text-xs text-cyan-200 border border-cyan-500/40 rounded-lg py-2">
+                    Waiting for the winner to accept the Hot Seat invitation…
+                  </div>
                 )}
               </div>
             )}

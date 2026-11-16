@@ -71,6 +71,12 @@ export const FFFStage: React.FC<FFFStageProps> = ({
   const correctSubmissions = groupContestants
     .filter((c) => c.last_fff_result?.is_correct)
     .sort((a, b) => (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0));
+  const rankedSubmissions = groupContestants
+    .filter((c) => c.last_fff_result)
+    .sort((a, b) => {
+      const correctnessOrder = Number(!!b.last_fff_result?.is_correct) - Number(!!a.last_fff_result?.is_correct);
+      return correctnessOrder || (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0);
+    });
 
   const fffWinner = correctSubmissions[0] || null;
   const isLeaderboardPhase = phase === 'FFF_LEADERBOARD';
@@ -195,9 +201,23 @@ export const FFFStage: React.FC<FFFStageProps> = ({
 
             <p className="text-[10px] md:text-xs text-gray-300 italic">
               {isHostPreview
-                ? 'Click "Call Winner to Hot Seat" on the right panel to begin the 7-question hot seat round.'
-                : 'Congratulations! You are heading to the Hot Seat with the host!'}
+                ? 'Review all submissions, then invite the fastest correct contestant. The guest must accept before Hot Seat begins.'
+                : 'The host will invite the fastest correct contestant. Wait for your invitation.'}
             </p>
+            <div className="mt-3 max-h-44 overflow-y-auto rounded-xl border border-cyan-500/30 bg-black/40 text-left">
+              <div className="sticky top-0 flex justify-between bg-[#081238] px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-cyan-200">
+                <span>Contestant submissions</span><span>Result · Time</span>
+              </div>
+              {rankedSubmissions.map((contestant, index) => (
+                <div key={contestant.id} className="flex items-center justify-between gap-3 border-t border-white/5 px-3 py-1.5 text-xs">
+                  <span className="min-w-0 truncate text-slate-100">#{index + 1} {contestant.name}</span>
+                  <span className={`shrink-0 font-mono tabular-nums ${contestant.last_fff_result?.is_correct ? 'text-emerald-300' : 'text-red-300'}`}>
+                    {contestant.last_fff_result?.is_correct ? 'CORRECT' : 'WRONG'} · {((contestant.last_fff_result?.time_taken_ms || 0) / 1000).toFixed(3)}s
+                  </span>
+                </div>
+              ))}
+              {rankedSubmissions.length === 0 && <p className="px-3 py-2 text-xs text-slate-400">No submissions were received.</p>}
+            </div>
           </motion.div>
         ) : (
           /* ORDERING TILES VIEW */

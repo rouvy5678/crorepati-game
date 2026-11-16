@@ -72,7 +72,18 @@ export const BroadcastStage: React.FC<BroadcastStageProps> = ({
             submittedOrder={submittedFFFOrder}
             onSubmit={onSubmitFFF}
           />
-        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_') || gameState.phase === 'CONTESTANT_INTRO' || gameState.phase === 'ROUND_COMPLETE') ? (
+        ) : gameState.phase === 'CONTESTANT_INTRO' ? (
+          <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
+            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/40 bg-gradient-to-b from-amber-400 to-amber-700 shadow-lg">
+              <Users className="h-10 w-10 text-slate-950" />
+            </div>
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Hot Seat invitation accepted</p>
+            <h2 className="mt-2 text-2xl font-extrabold text-amber-300">{activeContestant?.name || 'Contestant'}, welcome!</h2>
+            <p className="mt-2 max-w-md text-sm text-slate-300">
+              {isHost ? 'The contestant is ready. Start the first question when you are ready.' : 'You are in the Hot Seat. The host will show your first question shortly.'}
+            </p>
+          </div>
+        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_') || gameState.phase === 'ROUND_COMPLETE') ? (
           /* SCENARIO 2: HOT SEAT BROADCAST STAGE */
           <HotSeatStage
             question={currentQuestion}

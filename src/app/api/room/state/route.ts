@@ -42,6 +42,9 @@ export async function GET(req: NextRequest) {
       : contestants.map(({ access_code, last_fff_result, ...rest }) => ({
           ...rest,
           access_code: 'PROTECTED',
+          ...(state.phase === 'FFF_LEADERBOARD' && rest.group === state.current_group && last_fff_result
+            ? { last_fff_result }
+            : {}),
         }));
 
     const guestSafeState = isHost ? state : {

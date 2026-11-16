@@ -7,7 +7,7 @@ import { GameState, Contestant, Question, FFFQuestion, OptionKey } from '@/types
 import { syncEngine } from '@/utils/syncEngine';
 import { BroadcastStage } from './BroadcastStage';
 import { PhoneFriendModal } from './PhoneFriendModal';
-import { LogOut } from 'lucide-react';
+import { CheckCircle, LogOut } from 'lucide-react';
 
 interface GuestScreenProps {
   currentContestant: Contestant;
@@ -21,6 +21,8 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   const [gameState, setGameState] = useState<GameState>(syncEngine.getState());
   const [contestants, setContestants] = useState<Contestant[]>(syncEngine.getContestants());
   const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
+  const [acceptingHotSeat, setAcceptingHotSeat] = useState(false);
+  const [hotSeatError, setHotSeatError] = useState('');
 
   useEffect(() => {
     const unsub = syncEngine.subscribe((state, conts) => {
@@ -34,6 +36,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
 
   const me = contestants.find((c) => c.id === currentContestant.id) || currentContestant;
   const isMyHotSeat = gameState.active_contestant_id === me.id;
+  const hasHotSeatInvitation = gameState.phase === 'FFF_LEADERBOARD' && isMyHotSeat && me.status === 'INVITED_TO_HOT_SEAT';
   // Keep the answer key out of the guest screen until the host explicitly reveals it.
   // Once revealed, the same question bank entry is used so host and guest see the
   // exact answer that was verified by the host.
@@ -46,6 +49,21 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   // Note: During Hot Seat, guests are strictly VIEW-ONLY. Host selects and confirms all answers.
   const handleFFFSubmit = (order: OptionKey[]) => {
     syncEngine.guestSubmitFFF(order, me.id);
+  };
+
+  const acceptHotSeatInvitation = async () => {
+    if (acceptingHotSeat) return;
+    setAcceptingHotSeat(true);
+    setHotSeatError('');
+    try {
+      const response = await fetch('/api/fff/accept', { method: 'POST', credentials: 'same-origin' });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || 'Could not accept the invitation.');
+    } catch (error) {
+      setHotSeatError(error instanceof Error ? error.message : 'Could not accept the invitation.');
+    } finally {
+      setAcceptingHotSeat(false);
+    }
   };
 
   return (
@@ -96,6 +114,22 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
 
       {/* Main Unified Television Broadcast Stage (SAME AS HOST!) */}
       <main className="flex-1 w-full flex flex-col justify-between">
+        {hasHotSeatInvitation && (
+          <section className="mx-auto mt-4 w-[min(92%,36rem)] rounded-2xl border-2 border-amber-400 bg-[#081238] p-5 text-center shadow-[0_0_30px_rgba(245,158,11,0.3)]">
+            <h2 className="text-lg font-extrabold text-amber-300">You won Fastest Finger First!</h2>
+            <p className="mt-1 text-sm text-slate-200">The host invited you to the Hot Seat. Accept when you are ready to play.</p>
+            {hotSeatError && <p role="alert" className="mt-2 text-sm text-red-300">{hotSeatError}</p>}
+            <button
+              type="button"
+              disabled={acceptingHotSeat}
+              onClick={acceptHotSeatInvitation}
+              className="mt-4 inline-flex items-center justify-center gap-2 rounded-xl bg-amber-400 px-6 py-3 font-bold text-slate-950 disabled:opacity-60"
+            >
+              <CheckCircle className="h-5 w-5" />
+              {acceptingHotSeat ? 'Accepting…' : 'Accept Hot Seat Invitation'}
+            </button>
+          </section>
+        )}
         <BroadcastStage
           mode="GUEST_FULLSCREEN"
           gameState={gameState}

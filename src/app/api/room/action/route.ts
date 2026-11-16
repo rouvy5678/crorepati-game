@@ -56,30 +56,35 @@ export async function POST(req: NextRequest) {
 
         const winnerId = eligible.length > 0 ? eligible[0].player_id : null;
 
+        await Promise.all(contestants
+          .filter((c) => c.group === currentState.current_group)
+          .map((c) => GameRepository.updateContestantStatus(
+            room_pin,
+            c.id,
+            c.id === winnerId ? 'FFF_WINNER' : 'ELIGIBLE_FOR_FFF',
+          )));
+
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'FFF_LEADERBOARD',
           active_contestant_id: winnerId,
           timer_active: false,
         });
+        contestants = await GameRepository.getContestants(room_pin);
         break;
       }
 
-      case 'BRING_TO_HOT_SEAT': {
-        if (session.phase !== 'FFF_LEADERBOARD') return NextResponse.json({ success: false, error: 'A contestant can enter the Hot Seat only after FFF results.' }, { status: 409 });
+      case 'INVITE_FFF_WINNER': {
         const contestantId = payload.contestant_id;
-        if (!contestants.some((c) => c.id === contestantId)) {
-          return NextResponse.json({ success: false, error: 'Contestant is not a member of this room.' }, { status: 400 });
+        if (session.phase !== 'FFF_LEADERBOARD' || !contestantId || contestantId !== currentState.active_contestant_id) {
+          return NextResponse.json({ success: false, error: 'Only the revealed FFF winner can be invited.' }, { status: 409 });
         }
-        currentState = await GameRepository.updateRoomState(room_pin, {
-          active_contestant_id: contestantId,
-          phase: 'CONTESTANT_INTRO',
-          current_question_index: 0,
-          selected_option: null,
-          is_locked: false,
-          is_revealed: false,
-          eliminated_options: [],
-          host_revealed_result: false,
-        });
+        const winner = contestants.find((c) => c.id === contestantId && c.group === currentState.current_group);
+        if (!winner || winner.status !== 'FFF_WINNER' || !winner.last_fff_result?.is_correct) {
+          return NextResponse.json({ success: false, error: 'The fastest correct contestant is not available to invite.' }, { status: 409 });
+        }
+        const updated = await GameRepository.updateContestantStatus(room_pin, contestantId, 'INVITED_TO_HOT_SEAT');
+        if (!updated) return NextResponse.json({ success: false, error: 'Unable to invite the FFF winner.' }, { status: 500 });
+        contestants = await GameRepository.getContestants(room_pin);
         break;
       }
 

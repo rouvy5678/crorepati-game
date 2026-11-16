@@ -59,9 +59,7 @@ export class SyncEngine {
 
     if (this.roomSyncInterval) clearInterval(this.roomSyncInterval);
     void this.syncRoomFromServer();
-    if (role === 'GUEST') {
-      this.roomSyncInterval = setInterval(() => void this.syncRoomFromServer(), 1500);
-    }
+    this.roomSyncInterval = setInterval(() => void this.syncRoomFromServer(), 1500);
   }
 
   public disconnectAuthenticatedRoom() {
@@ -316,10 +314,14 @@ export class SyncEngine {
           },
         }
       : state;
+    const revealFFFResults = state?.phase === 'FFF_LEADERBOARD';
     const safeContestants = Array.isArray(contestants)
-      ? contestants.map(({ access_code: _accessCode, last_fff_result: _lastFFFResult, ...contestant }) => ({
+      ? contestants.map(({ access_code: _accessCode, last_fff_result, ...contestant }) => ({
           ...contestant,
           access_code: 'PROTECTED',
+          ...(revealFFFResults && contestant.group === state?.current_group && last_fff_result
+            ? { last_fff_result }
+            : {}),
         }))
       : contestants;
 
@@ -577,63 +579,40 @@ export class SyncEngine {
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
   }
 
-  public hostRevealFFFLeaderboard() {
-    this.stopTimer();
-    this.state.phase = 'FFF_LEADERBOARD';
-
-    // Find the winner: correct order + lowest time_taken_ms
-    const eligibleSubmissions = this.contestants
-      .filter((c) => c.group === this.state.current_group && c.last_fff_result?.is_correct)
-      .map((c) => c.last_fff_result!)
-      .sort((a, b) => a.time_taken_ms - b.time_taken_ms);
-
-    if (eligibleSubmissions.length > 0) {
-      const winnerId = eligibleSubmissions[0].player_id;
-      this.contestants = this.contestants.map((c) => {
-        if (c.id === winnerId) {
-          return { ...c, status: 'FFF_WINNER' };
-        }
-        if (c.group === this.state.current_group && c.status === 'IN_FFF') {
-          return { ...c, status: 'ELIGIBLE_FOR_FFF' };
-        }
-        return c;
+  public async hostRevealFFFLeaderboard() {
+    try {
+      const response = await fetch('/api/room/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'REVEAL_FFF_LEADERBOARD' }),
       });
-      this.state.active_contestant_id = winnerId;
-      audioManager.play('fff_winner');
-    } else {
-      this.contestants = this.contestants.map((c) => {
-        if (c.group === this.state.current_group && c.status === 'IN_FFF') {
-          return { ...c, status: 'ELIGIBLE_FOR_FFF' };
-        }
-        return c;
-      });
-      audioManager.play('wrong_answer');
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Unable to reveal FFF results.');
+      this.stopTimer();
+      this.state = result.state as GameState;
+      this.contestants = result.contestants as Contestant[];
+      audioManager.play(this.state.active_contestant_id ? 'fff_winner' : 'wrong_answer');
+      this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+    } catch {
+      console.warn('[FFF] Server could not reveal the results.');
     }
-
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
   }
 
-  public hostBringToHotSeat(contestantId: string) {
-    this.stopTimer();
-    this.state.active_contestant_id = contestantId;
-    this.state.phase = 'CONTESTANT_INTRO';
-    this.state.current_question_index = 0;
-    this.state.selected_option = null;
-    this.state.is_locked = false;
-    this.state.is_revealed = false;
-    this.state.eliminated_options = [];
-    this.state.host_revealed_result = false;
-
-    this.contestants = this.contestants.map((c) => {
-      if (c.id === contestantId) {
-        return { ...c, status: 'ON_HOT_SEAT' };
-      }
-      return c;
-    });
-
-    audioManager.stopAllBGM();
-    audioManager.play('contestant_entry');
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+  public async hostInviteFFFWinner(contestantId: string) {
+    try {
+      const response = await fetch('/api/room/action', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'INVITE_FFF_WINNER', payload: { contestant_id: contestantId } }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error('Unable to invite the FFF winner.');
+      this.state = result.state as GameState;
+      this.contestants = result.contestants as Contestant[];
+      this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+    } catch {
+      console.warn('[FFF] The winner invitation could not be sent.');
+    }
   }
 
   public hostShowQuestion() {

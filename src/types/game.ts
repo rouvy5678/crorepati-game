@@ -96,6 +96,7 @@ export type ContestantStatus =
   | 'ELIGIBLE_FOR_FFF'
   | 'IN_FFF'
   | 'FFF_WINNER'
+  | 'INVITED_TO_HOT_SEAT'
   | 'ON_HOT_SEAT'
   | 'COMPLETED'
   | 'ELIMINATED';
