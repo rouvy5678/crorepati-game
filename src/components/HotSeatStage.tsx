@@ -200,7 +200,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                     isHost={isHostPreview}
                     isHostPreview={isHostPreview}
                     isEliminated={eliminatedOptions.includes(optKey)}
-                    disabled={isLocked || phase !== 'QUESTION_ACTIVE'}
+                    disabled={isLocked || (phase !== 'QUESTION_ACTIVE' && !(isHostPreview && phase === 'ANSWER_SELECTED'))}
                     onClick={() => onSelectOption && onSelectOption(optKey)}
                   />
                 ))}

@@ -615,24 +615,20 @@ export class SyncEngine {
     }
   }
 
-  public hostShowQuestion() {
-    this.state.phase = 'QUESTION_ACTIVE';
-    this.state.selected_option = null;
-    this.state.is_locked = false;
-    this.state.is_revealed = false;
-    this.state.host_revealed_result = false;
-    this.state.eliminated_options = [];
-    this.state.timer_end_timestamp = Date.now() + 45000;
-    this.startTimer(45);
-
-    audioManager.stopAllBGM();
-    audioManager.play('question_reveal');
-    setTimeout(() => {
-      audioManager.play('suspense_loop');
-      audioManager.play('clock_tick');
-    }, 800);
-
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+  public async hostShowQuestion() {
+    try {
+      await this.runHostRoomAction('SHOW_QUESTION', { question_index: this.state.current_question_index });
+      audioManager.stopAllBGM();
+      audioManager.play('question_reveal');
+      setTimeout(() => {
+        if (this.state.phase === 'QUESTION_ACTIVE') {
+          audioManager.play('suspense_loop');
+          audioManager.play('clock_tick');
+        }
+      }, 800);
+    } catch {
+      console.warn('[Hot Seat] The server could not show the question.');
+    }
   }
 
   public hostToggleTimer() {
@@ -659,55 +655,7 @@ export class SyncEngine {
   }
 
   public hostRevealAnswer() {
-    this.stopTimer();
-    this.state.phase = 'ANSWER_REVEAL';
-    this.state.is_revealed = true;
-    this.state.host_revealed_result = true;
-    this.state.timer_active = false;
-
-    audioManager.stop('suspense_loop');
-    audioManager.stop('clock_tick');
-
-    const currentQ = this.getCurrentQuestion();
-    const isCorrect = this.state.selected_option === currentQ?.correct_option;
-
-    if (isCorrect) {
-      audioManager.play('correct_answer');
-      const prizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
-      const winAmount = prizeAmounts[this.state.current_question_index] || 1000;
-      this.updateActiveContestantScore(winAmount, true);
-    } else {
-      audioManager.play('wrong_answer');
-      this.updateActiveContestantScore(0, false);
-    }
-
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
-  }
-
-  private updateActiveContestantScore(amount: number, isCorrect: boolean) {
-    if (!this.state.active_contestant_id) return;
-    const currentQ = this.getCurrentQuestion();
-
-    this.contestants = this.contestants.map((c) => {
-      if (c.id === this.state.active_contestant_id) {
-        return {
-          ...c,
-          score: isCorrect ? Math.max(c.score, amount) : c.score,
-          questions_completed: c.questions_completed + 1,
-          answers_history: [
-            ...c.answers_history,
-            {
-              question_id: currentQ?.id || '',
-              question_number: this.state.current_question_index + 1,
-              submitted_option: this.state.selected_option || 'A',
-              is_correct: isCorrect,
-              time_taken_ms: 0,
-            },
-          ],
-        };
-      }
-      return c;
-    });
+    return this.hostConfirmAnswer();
   }
 
   public hostNextQuestion() {
@@ -849,42 +797,56 @@ export class SyncEngine {
 
   // --- Host Hot Seat Actions ---
 
-  public hostSelectOption(option: OptionKey) {
-    if (this.state.is_locked) return;
-    this.state.selected_option = option;
-    this.state.phase = 'ANSWER_SELECTED';
-    audioManager.play('answer_select');
-    this.broadcast('ANSWER_SELECT', { option }, 'HOST');
-  }
-
-  public hostConfirmAnswer() {
-    if (!this.state.selected_option || this.state.is_locked) return;
-    this.stopTimer();
-    this.state.is_locked = true;
-    this.state.phase = 'ANSWER_LOCKED';
-    this.state.is_revealed = true;
-    this.state.host_revealed_result = true;
-    this.state.timer_active = false;
-
-    audioManager.stop('suspense_loop');
-    audioManager.stop('clock_tick');
-    audioManager.play('answer_lock');
-
-    // Canonical server-side answer verification
-    const currentQ = this.getCurrentQuestion();
-    const isCorrect = !!currentQ && this.state.selected_option === currentQ.correct_option;
-
-    if (isCorrect) {
-      audioManager.play('correct_answer');
-      const prizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
-      const winAmount = prizeAmounts[this.state.current_question_index] || 1000;
-      this.updateActiveContestantScore(winAmount, true);
-    } else {
-      audioManager.play('wrong_answer');
-      this.updateActiveContestantScore(0, false);
+  private async runHostRoomAction(action: string, payload: Record<string, unknown> = {}) {
+    const requestStartedAt = Date.now();
+    const response = await fetch('/api/room/action', {
+      method: 'POST',
+      credentials: 'same-origin',
+      headers: { 'Content-Type': 'application/json' },
+      cache: 'no-store',
+      body: JSON.stringify({ action, payload }),
+    });
+    const result = await response.json();
+    if (!response.ok || !result.success) {
+      throw new Error(result.error || `Host action failed: ${action}`);
     }
 
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+    const responseReceivedAt = Date.now();
+    if (Number.isFinite(result.server_now)) {
+      this.serverClockOffsetMs = result.server_now - (requestStartedAt + responseReceivedAt) / 2;
+    }
+    this.state = result.state as GameState;
+    this.contestants = result.contestants as Contestant[];
+    if (!this.state.timer_active) this.stopTimer();
+    else if (this.state.timer_end_timestamp && !this.timerInterval) {
+      this.startTimer(this.getRemainingSeconds(this.state.timer_end_timestamp));
+    }
+    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants, server_now: result.server_now });
+    return result;
+  }
+
+  public async hostSelectOption(option: OptionKey) {
+    if (this.state.is_locked || !['A', 'B', 'C', 'D'].includes(option)) return;
+    try {
+      await this.runHostRoomAction('SELECT_OPTION', { option });
+      audioManager.play('answer_select');
+    } catch {
+      console.warn('[Hot Seat] Host answer selection was not saved.');
+    }
+  }
+
+  public async hostConfirmAnswer() {
+    if (!this.state.selected_option || this.state.is_locked) return;
+    this.stopTimer();
+    try {
+      const result = await this.runHostRoomAction('CONFIRM_ANSWER');
+      audioManager.stop('suspense_loop');
+      audioManager.stop('clock_tick');
+      audioManager.play('answer_lock');
+      audioManager.play(result.answer_result ? 'correct_answer' : 'wrong_answer');
+    } catch {
+      console.warn('[Hot Seat] The host answer could not be confirmed.');
+    }
   }
 
   // --- Contestant Name Management ---

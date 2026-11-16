@@ -20,6 +20,7 @@ export async function POST(req: NextRequest) {
 
     let currentState = await GameRepository.getRoomState(room_pin);
     let contestants = await GameRepository.getContestants(room_pin);
+    let answerResult: boolean | null = null;
 
     switch (action) {
       case 'START_GAME': {
@@ -90,9 +91,17 @@ export async function POST(req: NextRequest) {
 
       case 'SHOW_QUESTION': {
         if (session.phase !== 'CONTESTANT_INTRO' && session.phase !== 'ANSWER_LOCKED') return NextResponse.json({ success: false, error: 'A question cannot be shown in the current phase.' }, { status: 409 });
+        const requestedQuestionIndex = Number(payload.question_index ?? currentState.current_question_index);
+        const expectedQuestionIndex = session.phase === 'CONTESTANT_INTRO'
+          ? 0
+          : currentState.current_question_index + 1;
+        if (!Number.isInteger(requestedQuestionIndex) || requestedQuestionIndex !== expectedQuestionIndex || requestedQuestionIndex > 6) {
+          return NextResponse.json({ success: false, error: 'Question progression is out of sequence.' }, { status: 409 });
+        }
         const seconds = 45;
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'QUESTION_ACTIVE',
+          current_question_index: requestedQuestionIndex,
           selected_option: null,
           is_locked: false,
           is_revealed: false,
@@ -127,6 +136,7 @@ export async function POST(req: NextRequest) {
           : null;
 
         const isCorrect = !!fullQ && currentState.selected_option === fullQ.correct_option;
+        answerResult = isCorrect;
         const prizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
         const winAmount = prizeAmounts[currentState.current_question_index] || 1000;
 
@@ -139,9 +149,26 @@ export async function POST(req: NextRequest) {
         });
 
         // Update contestant score if correct
-        if (activeContestant && isCorrect) {
-          activeContestant.score = Math.max(activeContestant.score, winAmount);
-          activeContestant.questions_completed += 1;
+        if (activeContestant) {
+          const history = [
+            ...(activeContestant.answers_history || []),
+            {
+              question_id: fullQ?.id || '',
+              question_number: currentState.current_question_index + 1,
+              submitted_option: currentState.selected_option!,
+              is_correct: isCorrect,
+              time_taken_ms: 0,
+            },
+          ];
+          const saved = await GameRepository.updateContestantAnswerProgress(
+            room_pin,
+            activeContestant.id,
+            isCorrect ? Math.max(activeContestant.score, winAmount) : activeContestant.score,
+            activeContestant.questions_completed + 1,
+            history,
+          );
+          if (!saved) return NextResponse.json({ success: false, error: 'Answer was revealed but contestant progress could not be saved.' }, { status: 500 });
+          contestants = await GameRepository.getContestants(room_pin);
         }
         break;
       }
@@ -259,6 +286,8 @@ export async function POST(req: NextRequest) {
       success: true,
       state: currentState,
       contestants,
+      ...(answerResult !== null ? { answer_result: answerResult } : {}),
+      server_now: Date.now(),
     });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });

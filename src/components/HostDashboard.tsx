@@ -333,8 +333,8 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
               currentFFFQuestion={currentFFFQuestion}
               hasSubmittedFFF={false}
               timeTakenMs={0}
-              onSelectOption={() => {}}
-              onLockAnswer={() => {}}
+              onSelectOption={(option) => syncEngine.hostSelectOption(option)}
+              onLockAnswer={() => syncEngine.hostConfirmAnswer()}
               onSubmitFFF={() => {}}
               onTrigger5050={() => syncEngine.hostTrigger5050()}
               onTriggerCallFriend={() => syncEngine.hostTriggerCallFriend()}

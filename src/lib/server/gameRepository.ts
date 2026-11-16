@@ -214,6 +214,29 @@ export class GameRepository {
     return !error;
   }
 
+  static async updateContestantAnswerProgress(
+    roomPin: string,
+    contestantId: string,
+    score: number,
+    questionsCompleted: number,
+    answersHistory: Contestant['answers_history']
+  ): Promise<boolean> {
+    const supabase = getSupabaseServerClient();
+    if (!supabase) {
+      requireLocalFallbackAllowed();
+      const idx = fallbackContestants.findIndex((c) => c.id === contestantId);
+      if (idx === -1) return false;
+      fallbackContestants[idx] = { ...fallbackContestants[idx], score, questions_completed: questionsCompleted, answers_history: answersHistory };
+      return true;
+    }
+
+    const { error } = await (supabase.from('contestants') as any)
+      .update({ score, questions_completed: questionsCompleted, answers_history: answersHistory, updated_at: new Date().toISOString() })
+      .eq('id', contestantId)
+      .eq('room_pin', roomPin);
+    return !error;
+  }
+
   /**
    * Start FFF round on server with authoritative server timestamps
    */
