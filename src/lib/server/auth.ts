@@ -68,12 +68,19 @@ export async function createAppSession(input: {
   const contestantId = input.role === 'GUEST' ? input.contestantId : null;
   if (input.role === 'GUEST' && !contestantId) throw new Error('Guest identity is required.');
 
-  const now = new Date().toISOString();
-  let revokeQuery = db.from('app_sessions').update({ revoked_at: now })
-    .eq('role', input.role).eq('room_pin', input.roomPin).is('revoked_at', null);
-  revokeQuery = contestantId ? revokeQuery.eq('contestant_id', contestantId) : revokeQuery.is('contestant_id', null);
-  const { error: revokeError } = await revokeQuery;
-  if (revokeError) throw new Error('Unable to rotate the previous session.');
+  // Host devices must have independent sessions so a host login on one screen
+  // does not revoke the host session on another. Guest sessions remain
+  // single-session per contestant to prevent a reused access code from
+  // silently keeping an older guest device authenticated.
+  if (input.role === 'GUEST') {
+    const now = new Date().toISOString();
+    const { error: revokeError } = await db.from('app_sessions').update({ revoked_at: now })
+      .eq('role', input.role)
+      .eq('room_pin', input.roomPin)
+      .eq('contestant_id', contestantId)
+      .is('revoked_at', null);
+    if (revokeError) throw new Error('Unable to rotate the previous session.');
+  }
 
   const insert = db.from('app_sessions').insert({
     id: sessionId,
