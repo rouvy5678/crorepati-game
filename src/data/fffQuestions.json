@@ -38,6 +38,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-01",
+    "question": "Arrange these Indian states from North to South",
+    "question_hi": "इन राज्यों को उत्तर से दक्षिण क्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Kerala",
+      "B": "Madhya Pradesh",
+      "C": "Punjab",
+      "D": "Maharashtra"
+    },
+    "correct_order": [
+      "C",
+      "B",
+      "D",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF03",
     "question": "Arrange these planets of our solar system in order of increasing distance from the Sun:",
     "items": {
@@ -55,6 +75,26 @@
     "explanation": "Venus -> Earth -> Mars -> Jupiter",
     "source_url": "https://en.wikipedia.org/wiki/Solar_System",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-02",
+    "question": "Arrange these Bollywood actors by debut decade (earliest first)",
+    "question_hi": "इन अभिनेताओं को डेब्यू दशक के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Ranbir Kapoor",
+      "B": "Amitabh Bachchan",
+      "C": "Shah Rukh Khan",
+      "D": "Raj Kapoor"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF04",
@@ -95,6 +135,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-03",
+    "question": "Arrange these Cricket World Cup years chronologically",
+    "question_hi": "इन विश्व कप वर्षों को कालानुक्रम में व्यवस्थित करें",
+    "items": {
+      "A": "2011",
+      "B": "1983",
+      "C": "2019",
+      "D": "2007"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF06",
     "question": "Arrange these historical Indian events in chronological order from earliest to latest:",
     "items": {
@@ -112,6 +172,26 @@
     "explanation": "1857 Revolt -> 1919 Jallianwala Bagh -> 1930 Dandi March -> 1942 Quit India Movement",
     "source_url": "https://en.wikipedia.org/wiki/Indian_independence_movement",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-04",
+    "question": "Arrange these Indian rivers from longest to shortest",
+    "question_hi": "इन नदियों को सबसे लंबी से छोटी क्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Yamuna",
+      "B": "Ganga",
+      "C": "Godavari",
+      "D": "Kaveri"
+    },
+    "correct_order": [
+      "B",
+      "C",
+      "A",
+      "D"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF07",
@@ -152,6 +232,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-05",
+    "question": "Arrange these festivals in the order they occur in a year",
+    "question_hi": "इन त्योहारों को वर्ष में होने के क्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Diwali",
+      "B": "Holi",
+      "C": "Independence Day",
+      "D": "Republic Day"
+    },
+    "correct_order": [
+      "D",
+      "B",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF09",
     "question": "Arrange these biological classification ranks from broadest to most specific:",
     "items": {
@@ -169,6 +269,26 @@
     "explanation": "Kingdom -> Class -> Order -> Species",
     "source_url": "https://en.wikipedia.org/wiki/Taxonomic_rank",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-06",
+    "question": "Arrange these movies by release year (oldest first)",
+    "question_hi": "इन फिल्मों को रिलीज़ वर्ष के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "3 Idiots",
+      "B": "Sholay",
+      "C": "Dangal",
+      "D": "Lagaan"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF10",
@@ -209,6 +329,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-07",
+    "question": "Arrange these sports by team size (ascending)",
+    "question_hi": "इन खेलों को टीम के खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Volleyball (6)",
+      "B": "Basketball (5)",
+      "C": "Kabaddi (7)",
+      "D": "Cricket (11)"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF12",
     "question": "Arrange these Indian states in ascending order of their geographical area:",
     "items": {
@@ -226,6 +366,26 @@
     "explanation": "Goa (3,702 sq km) -> Sikkim (7,096 sq km) -> Kerala (38,863 sq km) -> Rajasthan (342,239 sq km)",
     "source_url": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_area",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-08",
+    "question": "Arrange these Indian PMs in the order they first took office",
+    "question_hi": "इन प्रधानमंत्रियों को पदभार ग्रहण के क्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Narendra Modi",
+      "B": "Jawaharlal Nehru",
+      "C": "Indira Gandhi",
+      "D": "Atal Bihari Vajpayee"
+    },
+    "correct_order": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF13",
@@ -266,6 +426,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-09",
+    "question": "Arrange these planets by distance from the Sun (closest first)",
+    "question_hi": "इन ग्रहों को सूर्य से दूरी के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Mars",
+      "B": "Mercury",
+      "C": "Earth",
+      "D": "Venus"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF15",
     "question": "Arrange these Indian classical musical octaves (Swara) in standard ascending pitch order:",
     "items": {
@@ -283,6 +463,26 @@
     "explanation": "Sa -> Re -> Ga -> Ma -> Pa -> Dha -> Ni",
     "source_url": "https://en.wikipedia.org/wiki/Swara",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-10",
+    "question": "Arrange these Indian cities from West to East",
+    "question_hi": "इन शहरों को पश्चिम से पूर्व क्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Kolkata",
+      "B": "Mumbai",
+      "C": "Delhi",
+      "D": "Ahmedabad"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF16",
@@ -323,6 +523,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-11",
+    "question": "Arrange these freedom fighters by year of birth (earliest first)",
+    "question_hi": "इन स्वतंत्रता सेनानियों को जन्म वर्ष के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Bhagat Singh",
+      "B": "Mahatma Gandhi",
+      "C": "Subhas Chandra Bose",
+      "D": "Chandra Shekhar Azad"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF18",
     "question": "Arrange these Indian rivers from North to South based on their source or basin coordinates:",
     "items": {
@@ -340,6 +560,26 @@
     "explanation": "Indus (Himalayas) -> Narmada (Central India) -> Godavari (Maharashtra/Telangana) -> Kaveri (Karnataka/Tamil Nadu)",
     "source_url": "https://en.wikipedia.org/wiki/Rivers_of_India",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-12",
+    "question": "Arrange these Mughal emperors in chronological order",
+    "question_hi": "इन मुगल बादशाहों को कालानुक्रम में व्यवस्थित करें",
+    "items": {
+      "A": "Akbar",
+      "B": "Babur",
+      "C": "Shah Jahan",
+      "D": "Humayun"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF19",
@@ -380,6 +620,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-13",
+    "question": "Arrange these Indian classical dances by origin state (North to South)",
+    "question_hi": "इन शास्त्रीय नृत्यों को उत्पत्ति राज्य के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Kathakali",
+      "B": "Kathak",
+      "C": "Bharatanatyam",
+      "D": "Odissi"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "C",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF21",
     "question": "Arrange these geometric polygons by the number of sides in ascending order:",
     "items": {
@@ -397,6 +657,26 @@
     "explanation": "Triangle (3) -> Pentagon (5) -> Hexagon (6) -> Octagon (8)",
     "source_url": "https://en.wikipedia.org/wiki/Polygon",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-14",
+    "question": "Arrange these Olympic sports by number of players (ascending)",
+    "question_hi": "इन ओलंपिक खेलों को खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Tennis (singles)",
+      "B": "Basketball",
+      "C": "Hockey",
+      "D": "Football"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF22",
@@ -437,6 +717,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-15",
+    "question": "Arrange these Indian states by area (largest first)",
+    "question_hi": "इन राज्यों को क्षेत्रफल के अनुसार व्यवस्थित करें (सबसे बड़ा पहले)",
+    "items": {
+      "A": "Madhya Pradesh",
+      "B": "Rajasthan",
+      "C": "Maharashtra",
+      "D": "Uttar Pradesh"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF24",
     "question": "Arrange these cricket fielding positions from closest to furthest relative to the pitch/batsman:",
     "items": {
@@ -454,6 +754,26 @@
     "explanation": "Silly point (<2m) -> Short leg (2-4m) -> Deep mid-wicket (~50m) -> Long-on boundary (~70m)",
     "source_url": "https://en.wikipedia.org/wiki/Fielding_(cricket)",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-16",
+    "question": "Arrange these elements by atomic number (ascending)",
+    "question_hi": "इन तत्वों को परमाणु क्रमांक के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Oxygen",
+      "B": "Hydrogen",
+      "C": "Carbon",
+      "D": "Nitrogen"
+    },
+    "correct_order": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF25",
@@ -494,6 +814,26 @@
     "verified": true
   },
   {
+    "id": "EXT-FFF-17",
+    "question": "Arrange these Indian languages by number of speakers (most first)",
+    "question_hi": "इन भाषाओं को बोलने वालों की संख्या के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Tamil",
+      "B": "Hindi",
+      "C": "Bengali",
+      "D": "Telugu"
+    },
+    "correct_order": [
+      "B",
+      "C",
+      "D",
+      "A"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
+  },
+  {
     "id": "FFF27",
     "question": "Arrange these standard time units in increasing order of duration:",
     "items": {
@@ -511,6 +851,26 @@
     "explanation": "Fortnight (14 days) -> Leap Year (366 days) -> Decade (10 years) -> Millennium (1000 years)",
     "source_url": "https://en.wikipedia.org/wiki/Unit_of_time",
     "verified": true
+  },
+  {
+    "id": "EXT-FFF-18",
+    "question": "Arrange these Indian monuments by construction year (oldest first)",
+    "question_hi": "इन स्मारकों को निर्माण वर्ष के अनुसार व्यवस्थित करें",
+    "items": {
+      "A": "Taj Mahal",
+      "B": "Qutub Minar",
+      "C": "India Gate",
+      "D": "Red Fort"
+    },
+    "correct_order": [
+      "B",
+      "D",
+      "A",
+      "C"
+    ],
+    "explanation": "",
+    "source_url": "",
+    "verified": false
   },
   {
     "id": "FFF28",
@@ -551,385 +911,6 @@
     "verified": true
   },
   {
-    "id": "FFF30",
-    "question": "Arrange these temperature states from coldest to hottest in degrees Celsius:",
-    "items": {
-      "A": "Freezing point of water",
-      "B": "Absolute Zero",
-      "C": "Human body normal temperature",
-      "D": "Boiling point of water"
-    },
-    "correct_order": [
-      "B",
-      "A",
-      "C",
-      "D"
-    ],
-    "explanation": "Absolute Zero (-273.15°C) -> Freezing of water (0°C) -> Human body (~37°C) -> Boiling of water (100°C)",
-    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
-    "verified": true
-  },
-  {
-    "id": "EXT-FFF-01",
-    "question": "Arrange these Indian states from North to South",
-    "question_hi": "इन राज्यों को उत्तर से दक्षिण क्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Kerala",
-      "B": "Madhya Pradesh",
-      "C": "Punjab",
-      "D": "Maharashtra"
-    },
-    "correct_order": [
-      "C",
-      "B",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-02",
-    "question": "Arrange these Bollywood actors by debut decade (earliest first)",
-    "question_hi": "इन अभिनेताओं को डेब्यू दशक के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Ranbir Kapoor",
-      "B": "Amitabh Bachchan",
-      "C": "Shah Rukh Khan",
-      "D": "Raj Kapoor"
-    },
-    "correct_order": [
-      "D",
-      "B",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-03",
-    "question": "Arrange these Cricket World Cup years chronologically",
-    "question_hi": "इन विश्व कप वर्षों को कालानुक्रम में व्यवस्थित करें",
-    "items": {
-      "A": "2011",
-      "B": "1983",
-      "C": "2019",
-      "D": "2007"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-04",
-    "question": "Arrange these Indian rivers from longest to shortest",
-    "question_hi": "इन नदियों को सबसे लंबी से छोटी क्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Yamuna",
-      "B": "Ganga",
-      "C": "Godavari",
-      "D": "Kaveri"
-    },
-    "correct_order": [
-      "B",
-      "C",
-      "A",
-      "D"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-05",
-    "question": "Arrange these festivals in the order they occur in a year",
-    "question_hi": "इन त्योहारों को वर्ष में होने के क्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Diwali",
-      "B": "Holi",
-      "C": "Independence Day",
-      "D": "Republic Day"
-    },
-    "correct_order": [
-      "D",
-      "B",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-06",
-    "question": "Arrange these movies by release year (oldest first)",
-    "question_hi": "इन फिल्मों को रिलीज़ वर्ष के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "3 Idiots",
-      "B": "Sholay",
-      "C": "Dangal",
-      "D": "Lagaan"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-07",
-    "question": "Arrange these sports by team size (ascending)",
-    "question_hi": "इन खेलों को टीम के खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Volleyball (6)",
-      "B": "Basketball (5)",
-      "C": "Kabaddi (7)",
-      "D": "Cricket (11)"
-    },
-    "correct_order": [
-      "B",
-      "A",
-      "C",
-      "D"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-08",
-    "question": "Arrange these Indian PMs in the order they first took office",
-    "question_hi": "इन प्रधानमंत्रियों को पदभार ग्रहण के क्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Narendra Modi",
-      "B": "Jawaharlal Nehru",
-      "C": "Indira Gandhi",
-      "D": "Atal Bihari Vajpayee"
-    },
-    "correct_order": [
-      "B",
-      "C",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-09",
-    "question": "Arrange these planets by distance from the Sun (closest first)",
-    "question_hi": "इन ग्रहों को सूर्य से दूरी के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Mars",
-      "B": "Mercury",
-      "C": "Earth",
-      "D": "Venus"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-10",
-    "question": "Arrange these Indian cities from West to East",
-    "question_hi": "इन शहरों को पश्चिम से पूर्व क्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Kolkata",
-      "B": "Mumbai",
-      "C": "Delhi",
-      "D": "Ahmedabad"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-11",
-    "question": "Arrange these freedom fighters by year of birth (earliest first)",
-    "question_hi": "इन स्वतंत्रता सेनानियों को जन्म वर्ष के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Bhagat Singh",
-      "B": "Mahatma Gandhi",
-      "C": "Subhas Chandra Bose",
-      "D": "Chandra Shekhar Azad"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-12",
-    "question": "Arrange these Mughal emperors in chronological order",
-    "question_hi": "इन मुगल बादशाहों को कालानुक्रम में व्यवस्थित करें",
-    "items": {
-      "A": "Akbar",
-      "B": "Babur",
-      "C": "Shah Jahan",
-      "D": "Humayun"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-13",
-    "question": "Arrange these Indian classical dances by origin state (North to South)",
-    "question_hi": "इन शास्त्रीय नृत्यों को उत्पत्ति राज्य के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Kathakali",
-      "B": "Kathak",
-      "C": "Bharatanatyam",
-      "D": "Odissi"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "C",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-14",
-    "question": "Arrange these Olympic sports by number of players (ascending)",
-    "question_hi": "इन ओलंपिक खेलों को खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Tennis (singles)",
-      "B": "Basketball",
-      "C": "Hockey",
-      "D": "Football"
-    },
-    "correct_order": [
-      "A",
-      "B",
-      "C",
-      "D"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-15",
-    "question": "Arrange these Indian states by area (largest first)",
-    "question_hi": "इन राज्यों को क्षेत्रफल के अनुसार व्यवस्थित करें (सबसे बड़ा पहले)",
-    "items": {
-      "A": "Madhya Pradesh",
-      "B": "Rajasthan",
-      "C": "Maharashtra",
-      "D": "Uttar Pradesh"
-    },
-    "correct_order": [
-      "B",
-      "A",
-      "C",
-      "D"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-16",
-    "question": "Arrange these elements by atomic number (ascending)",
-    "question_hi": "इन तत्वों को परमाणु क्रमांक के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Oxygen",
-      "B": "Hydrogen",
-      "C": "Carbon",
-      "D": "Nitrogen"
-    },
-    "correct_order": [
-      "B",
-      "C",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-17",
-    "question": "Arrange these Indian languages by number of speakers (most first)",
-    "question_hi": "इन भाषाओं को बोलने वालों की संख्या के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Tamil",
-      "B": "Hindi",
-      "C": "Bengali",
-      "D": "Telugu"
-    },
-    "correct_order": [
-      "B",
-      "C",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "EXT-FFF-18",
-    "question": "Arrange these Indian monuments by construction year (oldest first)",
-    "question_hi": "इन स्मारकों को निर्माण वर्ष के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Taj Mahal",
-      "B": "Qutub Minar",
-      "C": "India Gate",
-      "D": "Red Fort"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
     "id": "EXT-FFF-19",
     "question": "Arrange these Indian seasons in the order they occur",
     "question_hi": "इन ऋतुओं को होने के क्रम में व्यवस्थित करें",
@@ -948,6 +929,25 @@
     "explanation": "",
     "source_url": "",
     "verified": false
+  },
+  {
+    "id": "FFF30",
+    "question": "Arrange these temperature states from coldest to hottest in degrees Celsius:",
+    "items": {
+      "A": "Freezing point of water",
+      "B": "Absolute Zero",
+      "C": "Human body normal temperature",
+      "D": "Boiling point of water"
+    },
+    "correct_order": [
+      "B",
+      "A",
+      "C",
+      "D"
+    ],
+    "explanation": "Absolute Zero (-273.15°C) -> Freezing of water (0°C) -> Human body (~37°C) -> Boiling of water (100°C)",
+    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
+    "verified": true
   },
   {
     "id": "EXT-FFF-20",
