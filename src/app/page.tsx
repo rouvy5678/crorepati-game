@@ -53,7 +53,7 @@ export default function Home() {
       .then(async (response) => response.ok ? response.json() : null)
       .then((session) => {
         if (!session?.authenticated) return;
-        syncEngine.connectAuthenticatedRoom(session.room_pin);
+        syncEngine.connectAuthenticatedRoom(session.room_pin, session.role);
         if (session.role === 'HOST') setCurrentView('HOST');
         if (session.role === 'GUEST' && session.contestant) {
           setCurrentContestant(session.contestant);
@@ -99,12 +99,12 @@ export default function Home() {
   };
 
   const handleHostLoggedIn = (roomPin: string) => {
-    syncEngine.connectAuthenticatedRoom(roomPin);
+    syncEngine.connectAuthenticatedRoom(roomPin, 'HOST');
     setCurrentView('HOST');
   };
 
   const handleGuestLoggedIn = (contestant: Contestant, roomPin: string) => {
-    syncEngine.connectAuthenticatedRoom(roomPin);
+    syncEngine.connectAuthenticatedRoom(roomPin, 'GUEST');
     setCurrentContestant(contestant);
     setCurrentView('GUEST');
   };

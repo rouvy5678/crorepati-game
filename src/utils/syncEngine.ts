@@ -33,13 +33,82 @@ export class SyncEngine {
   private roomPin: string = '7860';
   private fffStartTime: number = 0;
   private timerInterval: NodeJS.Timeout | null = null;
+  private roomSyncInterval: NodeJS.Timeout | null = null;
+  private roomSyncInFlight = false;
+  private authenticatedRole: 'HOST' | 'GUEST' | null = null;
+  private serverStateWrite: Promise<void> = Promise.resolve();
 
-  public connectAuthenticatedRoom(roomPin: string) {
+  public connectAuthenticatedRoom(roomPin: string, role: 'HOST' | 'GUEST') {
     this.roomPin = roomPin;
     this.state.room_pin = roomPin;
+    this.authenticatedRole = role;
     this.realtimeManager?.leave();
     this.realtimeManager = new RealtimeManager(roomPin);
     this.realtimeManager.init((event) => this.handleIncomingEvent(event));
+
+    if (this.roomSyncInterval) clearInterval(this.roomSyncInterval);
+    void this.syncRoomFromServer();
+    if (role === 'GUEST') {
+      this.roomSyncInterval = setInterval(() => void this.syncRoomFromServer(), 1500);
+    }
+  }
+
+  private async syncRoomFromServer() {
+    if (this.roomSyncInFlight || !this.authenticatedRole) return;
+    this.roomSyncInFlight = true;
+    try {
+      const response = await fetch('/api/room/state', {
+        method: 'GET',
+        credentials: 'same-origin',
+        cache: 'no-store',
+      });
+      if (!response.ok) return;
+      const result = await response.json();
+      const incomingState = result?.state as GameState | undefined;
+      if (!result?.success || !incomingState || incomingState.room_pin !== this.roomPin) return;
+
+      const timerChanged = this.state.timer_active !== incomingState.timer_active ||
+        this.state.timer_end_timestamp !== incomingState.timer_end_timestamp;
+      this.state = { ...incomingState, last_updated_at: Date.now() };
+      if (Array.isArray(result.contestants)) this.contestants = result.contestants as Contestant[];
+
+      if (timerChanged) {
+        if (this.state.timer_active && this.state.timer_end_timestamp) {
+          const remaining = Math.max(0, Math.ceil((this.state.timer_end_timestamp - Date.now()) / 1000));
+          if (remaining > 0) this.startTimer(remaining);
+          else {
+            this.stopTimer();
+            this.state.timer_seconds = 0;
+            this.state.timer_active = false;
+          }
+        } else {
+          this.stopTimer();
+        }
+      }
+
+      this.saveToStorage();
+      this.notify();
+    } catch {
+      // Realtime remains the fast path; the next poll retries server hydration.
+    } finally {
+      this.roomSyncInFlight = false;
+    }
+  }
+
+  private persistRoomToServer() {
+    const snapshot = { ...this.state, room_pin: this.roomPin };
+    this.serverStateWrite = this.serverStateWrite
+      .then(async () => {
+        const response = await fetch('/api/room/state', {
+          method: 'POST',
+          credentials: 'same-origin',
+          headers: { 'Content-Type': 'application/json' },
+          cache: 'no-store',
+          body: JSON.stringify({ state: snapshot }),
+        });
+        if (!response.ok) console.warn('[SyncEngine] Room state persistence failed.');
+      })
+      .catch(() => console.warn('[SyncEngine] Room state persistence failed.'));
   }
 
   constructor() {
@@ -176,6 +245,10 @@ export class SyncEngine {
     // 2. Post to Supabase Realtime (cross-device multiplayer)
     if (this.realtimeManager) {
       this.realtimeManager.broadcast(payload);
+    }
+
+    if (this.authenticatedRole === 'HOST' && sender_role === 'HOST') {
+      this.persistRoomToServer();
     }
 
     this.saveToStorage();

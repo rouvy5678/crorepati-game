@@ -27,19 +27,11 @@ body {
 
 /* ================= PREMIUM BROADCAST TYPOGRAPHY GRADIENTS ================= */
 .text-gold-gradient {
-  background: linear-gradient(180deg, #fef9ee 0%, #f3d179 45%, #d4af37 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+  color: #d4af37;
 }
 
 .text-cyan-gradient {
-  background: linear-gradient(180deg, #ffffff 0%, #7dd3fc 45%, #00d2ff 100%);
-  -webkit-background-clip: text;
-  -webkit-text-fill-color: transparent;
-  background-clip: text;
-  text-fill-color: transparent;
+  color: #00d2ff;
 }
 
 /* ================= TELEVISION STUDIO LIGHT SHIMMER ================= */
