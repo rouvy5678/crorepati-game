@@ -157,7 +157,7 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
                 QUESTION BANK ADMINISTRATION CONSOLE
               </h2>
               <p className="text-xs text-gray-400">
-                Manage 140 Verified Main Questions & 30 Fastest Finger First Sequences
+                Manage {questions.length} Hot Seat Questions & {initialFFF.length} Fastest Finger First Sequences
               </p>
             </div>
           </div>
@@ -242,10 +242,10 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
                 onChange={(e) => setSelectedType(e.target.value)}
                 className="bg-[#050a21] border border-cyan-400/30 rounded-lg px-2 py-1 text-cyan-200 font-semibold"
               >
-                <option value="all">All Types (140)</option>
-                <option value="regular">Regular GK (100)</option>
-                <option value="visual">Visual Indian Culture (20)</option>
-                <option value="audio">Audio Identification (20)</option>
+                <option value="all">All Types ({questions.length})</option>
+                <option value="regular">Regular GK ({questions.filter((q) => (q.type || 'regular') === 'regular').length})</option>
+                <option value="visual">Visual Indian Culture ({questions.filter((q) => q.type === 'visual').length})</option>
+                <option value="audio">Audio Identification ({questions.filter((q) => q.type === 'audio').length})</option>
               </select>
             </div>
 
