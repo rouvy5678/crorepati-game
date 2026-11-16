@@ -49,6 +49,7 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   const [showAdmin, setShowAdmin] = useState<boolean>(false);
   const [showContestantManager, setShowContestantManager] = useState<boolean>(false);
   const [hostAudioPlaying, setHostAudioPlaying] = useState<boolean>(false);
+  const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
   const hostAudioRef = React.useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -58,6 +59,8 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
     });
     return unsub;
   }, []);
+
+  useEffect(() => syncEngine.subscribeRealtimeStatus(setRealtimeStatus), []);
 
   const activeContestant = contestants.find((c) => c.id === gameState.active_contestant_id) || null;
   const currentQuestion = syncEngine.getCurrentQuestion();
@@ -101,7 +104,9 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
               CROREPATI — PRODUCTION CONTROL
             </h1>
             <p className="text-[10px] text-cyan-300 font-mono tracking-wider flex items-center gap-1.5">
-              <Radio className="w-3 h-3 text-emerald-400" /> BROADCAST REALTIME • ROOM PIN: <span className="tabular-nums font-bold text-amber-400">{gameState.room_pin}</span>
+              <Radio className={`w-3 h-3 ${realtimeStatus === 'CONNECTED' ? 'text-emerald-400' : 'text-amber-400'}`} />
+              {realtimeStatus === 'CONNECTED' ? 'REALTIME LIVE' : realtimeStatus === 'CONNECTING' ? 'CONNECTING REALTIME' : 'REALTIME ERROR'}
+              {' • ROOM PIN: '}<span className="tabular-nums font-bold text-amber-400">{gameState.room_pin}</span>
             </p>
           </div>
         </div>

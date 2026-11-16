@@ -5,6 +5,7 @@ import fffQuestionsData from '@/data/fffQuestions.json';
 import { INITIAL_CONTESTANTS } from '@/data/initialContestants';
 import { audioManager } from './audioManager';
 import { RealtimeManager } from '@/lib/supabase/realtime';
+import type { RealtimeConnectionStatus } from '@/lib/supabase/realtime';
 import { isSupabaseConfigured } from '@/lib/supabase/client';
 
 export interface GameEventPayload {
@@ -28,6 +29,8 @@ export class SyncEngine {
   private localChannel: BroadcastChannel | null = null;
   private realtimeManager: RealtimeManager | null = null;
   private listeners: Set<(state: GameState, contestants: Contestant[]) => void> = new Set();
+  private realtimeStatusListeners: Set<(status: RealtimeConnectionStatus) => void> = new Set();
+  private realtimeStatus: RealtimeConnectionStatus = 'CONNECTING';
   private state: GameState;
   private contestants: Contestant[];
   private roomPin: string = '7860';
@@ -46,7 +49,11 @@ export class SyncEngine {
     this.authenticatedRole = role;
     this.realtimeManager?.leave();
     this.realtimeManager = new RealtimeManager(roomPin);
-    this.realtimeManager.init((event) => this.handleIncomingEvent(event));
+    this.setRealtimeStatus('CONNECTING');
+    this.realtimeManager.init(
+      (event) => this.handleIncomingEvent(event),
+      (status) => this.setRealtimeStatus(status),
+    );
 
     if (this.roomSyncInterval) clearInterval(this.roomSyncInterval);
     void this.syncRoomFromServer();
@@ -61,6 +68,22 @@ export class SyncEngine {
     this.authenticatedRole = null;
     this.realtimeManager?.leave();
     this.realtimeManager = null;
+    this.setRealtimeStatus('OFFLINE');
+  }
+
+  public getRealtimeStatus(): RealtimeConnectionStatus {
+    return this.realtimeStatus;
+  }
+
+  public subscribeRealtimeStatus(cb: (status: RealtimeConnectionStatus) => void): () => void {
+    this.realtimeStatusListeners.add(cb);
+    cb(this.realtimeStatus);
+    return () => this.realtimeStatusListeners.delete(cb);
+  }
+
+  private setRealtimeStatus(status: RealtimeConnectionStatus) {
+    this.realtimeStatus = status;
+    this.realtimeStatusListeners.forEach((listener) => listener(status));
   }
 
   private async syncRoomFromServer() {
@@ -248,17 +271,19 @@ export class SyncEngine {
       sender_role,
       sender_id,
       timestamp: Date.now(),
-      data,
+      data: sender_role === 'HOST' ? { ...data, version: this.localStateRevision } : data,
     };
+
+    const guestSafePayload = this.sanitizeHostPayload(payload);
 
     // 1. Post to local BroadcastChannel (intra-browser instant)
     if (this.localChannel) {
-      this.localChannel.postMessage(payload);
+      this.localChannel.postMessage(guestSafePayload);
     }
 
     // 2. Post to Supabase Realtime (cross-device multiplayer)
     if (this.realtimeManager) {
-      this.realtimeManager.broadcast(payload);
+      this.realtimeManager.broadcast(guestSafePayload);
     }
 
     if (this.authenticatedRole === 'HOST' && sender_role === 'HOST') {
@@ -269,15 +294,64 @@ export class SyncEngine {
     this.notify();
   }
 
+  private sanitizeHostPayload(payload: GameEventPayload): GameEventPayload {
+    if (payload.sender_role !== 'HOST' || payload.type !== 'STATE_SYNC') return payload;
+
+    const state = payload.data.state as GameState | undefined;
+    const contestants = payload.data.contestants as Contestant[] | undefined;
+    const safeState = state
+      ? {
+          ...state,
+          call_friend: {
+            ...state.call_friend,
+            suggested_option: null as unknown as OptionKey,
+            advice_text: state.call_friend.active ? 'Your friend is still thinking.' : '',
+          },
+        }
+      : state;
+    const safeContestants = Array.isArray(contestants)
+      ? contestants.map(({ access_code: _accessCode, last_fff_result: _lastFFFResult, ...contestant }) => ({
+          ...contestant,
+          access_code: 'PROTECTED',
+        }))
+      : contestants;
+
+    return {
+      ...payload,
+      data: {
+        ...payload.data,
+        ...(safeState ? { state: safeState } : {}),
+        ...(safeContestants ? { contestants: safeContestants } : {}),
+      },
+    };
+  }
+
   private handleIncomingEvent(payload: GameEventPayload) {
     if (payload.room_pin !== this.roomPin) return;
+    const eventVersion = Number(payload.data?.version);
+    if (payload.sender_role === 'HOST' && Number.isFinite(eventVersion)) {
+      this.localStateRevision = Math.max(this.localStateRevision, eventVersion);
+    }
 
     switch (payload.type) {
       case 'STATE_SYNC': {
         const incomingState = payload.data.state as GameState;
         this.state = { ...incomingState, last_updated_at: payload.timestamp };
         if (payload.data.contestants) {
-          this.contestants = payload.data.contestants as Contestant[];
+          const incomingContestants = payload.data.contestants as Contestant[];
+          const clearPreviousFFFResults = incomingState.phase === 'FFF_ACTIVE';
+          this.contestants = incomingContestants.map((incoming) => {
+            const current = this.contestants.find((contestant) => contestant.id === incoming.id);
+            return {
+              ...incoming,
+              access_code: incoming.access_code === 'PROTECTED' && current?.access_code
+                ? current.access_code
+                : incoming.access_code,
+              last_fff_result: clearPreviousFFFResults
+                ? incoming.last_fff_result
+                : incoming.last_fff_result || current?.last_fff_result,
+            };
+          });
         }
 
         // Synchronize deadline and run local timer without spamming ticks

@@ -20,6 +20,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
 }) => {
   const [gameState, setGameState] = useState<GameState>(syncEngine.getState());
   const [contestants, setContestants] = useState<Contestant[]>(syncEngine.getContestants());
+  const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
 
   useEffect(() => {
     const unsub = syncEngine.subscribe((state, conts) => {
@@ -28,6 +29,8 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
     });
     return unsub;
   }, []);
+
+  useEffect(() => syncEngine.subscribeRealtimeStatus(setRealtimeStatus), []);
 
   const me = contestants.find((c) => c.id === currentContestant.id) || currentContestant;
   const isMyHotSeat = gameState.active_contestant_id === me.id;
@@ -68,6 +71,9 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
         </div>
 
         <div className="flex items-center gap-3 text-xs">
+          <span className={`hidden sm:inline font-mono text-[9px] ${realtimeStatus === 'CONNECTED' ? 'text-emerald-300' : 'text-amber-300'}`}>
+            {realtimeStatus === 'CONNECTED' ? 'REALTIME LIVE' : realtimeStatus === 'CONNECTING' ? 'CONNECTING' : 'SERVER SYNC'}
+          </span>
           <div className="text-right">
             <span className="font-bold text-white block">
               {me.name} <span className="text-gray-400 font-mono text-[10px]">({me.access_code})</span>
