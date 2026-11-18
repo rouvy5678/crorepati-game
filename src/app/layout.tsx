@@ -3,7 +3,7 @@ import './globals.css';
 
 export const metadata: Metadata = {
   title: 'Crorepati — Interactive Television Quiz Show',
-  description: 'A complete television game-show platform with synchronized Host & Guest interfaces, Fastest Finger First, 20 contestants, and verified question sets.',
+  description: 'A television game-show platform with a host-controlled Hot Seat, 20 contestants, verified questions, and two lifelines.',
 };
 
 export default function RootLayout({
