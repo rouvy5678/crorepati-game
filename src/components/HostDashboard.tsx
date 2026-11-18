@@ -49,6 +49,7 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   const [showAdmin, setShowAdmin] = useState<boolean>(false);
   const [showContestantManager, setShowContestantManager] = useState<boolean>(false);
   const [hostAudioPlaying, setHostAudioPlaying] = useState<boolean>(false);
+  const [nextContestantId, setNextContestantId] = useState('');
   const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
   const hostAudioRef = React.useRef<HTMLAudioElement | null>(null);
 
@@ -355,8 +356,20 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
               </span>
             </div>
 
+            {/* Select a contestant directly for the Hot Seat. */}
+            {(gameState.phase === 'LOBBY' || gameState.phase === 'ROUND_COMPLETE') && (
+              <div className="space-y-2 bg-[#081238] p-2.5 rounded-xl border border-amber-500/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">Next Contestant</span>
+                <select value={nextContestantId} onChange={(event) => setNextContestantId(event.target.value)} className="w-full rounded-lg bg-[#04081c] border border-cyan-500/40 px-2 py-2 text-xs text-white">
+                  <option value="">Choose a contestant…</option>
+                  {contestants.filter((c) => c.status !== 'COMPLETED' && c.status !== 'ELIMINATED').map((c) => <option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}
+                </select>
+                <button type="button" disabled={!nextContestantId} onClick={() => syncEngine.hostStartGame(nextContestantId)} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs py-2">Start Hot Seat</button>
+              </div>
+            )}
+
             {/* FFF Controls (When in FFF mode) */}
-            {gameState.phase.startsWith('FFF_') && currentFFFQuestion && (
+            {false && gameState.phase.startsWith('FFF_') && currentFFFQuestion && (
               <div className="space-y-1.5 bg-[#081238] p-2.5 rounded-xl border border-amber-500/30">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">
@@ -575,14 +588,6 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
               </div>
             )}
 
-            {/* Launch FFF Emergency Button */}
-            <button
-              type="button"
-              onClick={() => syncEngine.hostTriggerFFFAnnouncement()}
-              className="w-full bg-[#04081c] hover:bg-[#081238] border border-blue-500/30 text-blue-300 text-[10px] font-medium py-1 rounded-lg transition"
-            >
-              Start Fresh FFF Round
-            </button>
           </div>
 
           {/* ================= 3. HOST PRIVATE ANSWER VERIFICATION BOX ================= */}

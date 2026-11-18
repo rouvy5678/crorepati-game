@@ -24,9 +24,16 @@ export async function POST(req: NextRequest) {
 
     switch (action) {
       case 'START_GAME': {
-        if (session.phase !== 'LOBBY') return NextResponse.json({ success: false, error: 'Game can only start from the lobby.' }, { status: 409 });
+        if (!['LOBBY', 'ROUND_COMPLETE'].includes(currentState.phase)) return NextResponse.json({ success: false, error: 'A contestant can only be selected between rounds.' }, { status: 409 });
+        const contestantId = String(payload.contestant_id || '');
+        const contestant = contestants.find((c) => c.id === contestantId && c.status !== 'COMPLETED' && c.status !== 'ELIMINATED');
+        if (!contestant) return NextResponse.json({ success: false, error: 'Choose an available contestant.' }, { status: 400 });
+        await GameRepository.updateContestantStatus(room_pin, contestant.id, 'ON_HOT_SEAT');
+        contestants = await GameRepository.getContestants(room_pin);
         currentState = await GameRepository.updateRoomState(room_pin, {
-          phase: 'SELECTING_CONTESTANT',
+          phase: 'CONTESTANT_INTRO', active_contestant_id: contestant.id,
+          current_question_index: 0, selected_option: null, is_locked: false,
+          is_revealed: false, host_revealed_result: false, eliminated_options: [],
         });
         break;
       }

@@ -121,17 +121,17 @@ export const BroadcastStage: React.FC<BroadcastStageProps> = ({
               KAUN BANEGA CROREPATI
             </h2>
             <p className="text-xs md:text-sm text-cyan-300 font-mono tracking-wider uppercase mb-4">
-              STAGE ILLUMINATION READY • TOURNAMENT GROUP {gameState.current_group} OF 4
+              STAGE ILLUMINATION READY • HOT SEAT CONTESTANT SELECTION
             </p>
 
             <div className="bg-[#04081c] border border-amber-500/40 rounded-xl px-6 py-3 text-xs text-slate-300 max-w-md shadow">
               {isHost ? (
                 <span>
-                  Host Control Active: Click <strong>&quot;Launch Group {gameState.current_group} FFF Round&quot;</strong> on the right panel to commence.
+                  Host Control Active: Choose a contestant and start the Hot Seat from the right panel.
                 </span>
               ) : (
                 <span>
-                  Welcome, Contestant. Please take your position for Group {gameState.current_group} Fastest Finger First.
+                  Welcome to the show. The host will select the next Hot Seat contestant shortly.
                 </span>
               )}
             </div>

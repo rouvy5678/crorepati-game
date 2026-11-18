@@ -439,10 +439,13 @@ export class SyncEngine {
     this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
   }
 
-  public hostStartGame() {
-    this.state.phase = 'SELECTING_CONTESTANT';
-    audioManager.play('intro');
-    this.broadcast('STATE_SYNC', { state: this.state, contestants: this.contestants });
+  public async hostStartGame(contestantId: string) {
+    try {
+      await this.runHostRoomAction('START_GAME', { contestant_id: contestantId });
+      audioManager.play('intro');
+    } catch {
+      console.warn('[Hot Seat] Could not start the selected contestant round.');
+    }
   }
 
   public hostTriggerFFFAnnouncement() {

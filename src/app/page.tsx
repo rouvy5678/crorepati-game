@@ -15,7 +15,6 @@ import { Contestant, GameState } from '@/types/game';
 import { syncEngine, isProductionBackendMissing } from '@/utils/syncEngine';
 import { audioManager } from '@/utils/audioManager';
 import questionBank from '@/data/questions.json';
-import fffQuestionBank from '@/data/fffQuestions.json';
 import {
   Sparkles,
   Users,
@@ -254,7 +253,7 @@ export default function Home() {
           className="flex items-center gap-1.5 bg-[#0a1438] hover:bg-[#0f1d52] border border-amber-500/40 text-amber-300 text-xs font-semibold px-3.5 py-1.5 rounded-lg shadow transition"
         >
           <Database className="w-3.5 h-3.5 text-amber-400" />
-          <span>Question Bank Admin ({questionBank.length} Hot Seat + {fffQuestionBank.length} FFF)</span>
+          <span>Question Bank Admin ({questionBank.length} Hot Seat Questions)</span>
         </button>
       </header>
 
@@ -281,7 +280,7 @@ export default function Home() {
           KAUN BANEGA CROREPATI
         </h1>
         <p className="text-sm md:text-base text-slate-200 max-w-2xl mx-auto leading-relaxed mb-8 font-medium">
-          The official interactive broadcast engine. 20 contestants, 4 sequential Fastest Finger First groups, {questionBank.length} Hot Seat questions, {fffQuestionBank.length} FFF sequences, two authentic lifelines, and real-time host-synchronized television gameplay.
+          The official interactive broadcast engine. 20 contestants take turns in the Hot Seat, with {questionBank.length} questions, two lifelines, and real-time host-synchronized television gameplay.
         </p>
 
         {/* ================= EXACTLY TWO PROMINENT ENTRY BUTTONS ================= */}
@@ -325,7 +324,7 @@ export default function Home() {
               JOIN AS GUEST
             </span>
             <span className="text-xs text-slate-300 mt-2 leading-relaxed">
-              Fastest Finger First ordering, live synchronized questions, locked answer status, and two lifelines
+              Hot Seat questions, live synchronized stage, locked answer status, and two lifelines
             </span>
             <span className="mt-4 flex items-center gap-1.5 text-xs font-bold text-cyan-300 group-hover:translate-x-1 transition-transform">
               Enter Guest Room <ArrowRight className="w-4 h-4 stroke-[2.5]" />
@@ -337,11 +336,11 @@ export default function Home() {
         <div className="flex flex-wrap items-center justify-center gap-2 text-xs text-slate-300">
           <span className="flex items-center gap-1.5 bg-[#050b24] border border-amber-500/25 px-3 py-1 rounded-lg">
             <Users className="w-3.5 h-3.5 text-amber-400" />
-            <span>20 Registered Guests (4 FFF Groups)</span>
+            <span>20 Registered Contestants</span>
           </span>
           <span className="flex items-center gap-1.5 bg-[#050b24] border border-cyan-500/25 px-3 py-1 rounded-lg">
             <Target className="w-3.5 h-3.5 text-cyan-400" />
-            <span>{questionBank.length} Hot Seat + {fffQuestionBank.length} FFF Questions</span>
+            <span>{questionBank.length} Hot Seat Questions</span>
           </span>
           <span className="flex items-center gap-1.5 bg-[#050b24] border border-amber-500/25 px-3 py-1 rounded-lg">
             <Shield className="w-3.5 h-3.5 text-amber-400" />
