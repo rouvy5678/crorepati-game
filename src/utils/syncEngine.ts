@@ -109,7 +109,19 @@ export class SyncEngine {
 
       const timerChanged = this.state.timer_active !== incomingState.timer_active ||
         this.state.timer_end_timestamp !== incomingState.timer_end_timestamp;
-      this.state = { ...incomingState, last_updated_at: Date.now() };
+      const nextState = { ...incomingState, last_updated_at: Date.now() };
+
+      // The persisted seconds value is only a snapshot from the last host
+      // action. While a timer is running, the deadline is authoritative; using
+      // the snapshot here makes the display jump back to its starting value on
+      // every room poll.
+      if (nextState.timer_active && nextState.timer_end_timestamp) {
+        const remaining = this.getRemainingSeconds(nextState.timer_end_timestamp);
+        nextState.timer_seconds = remaining;
+        if (remaining === 0) nextState.timer_active = false;
+      }
+
+      this.state = nextState;
       if (Array.isArray(result.contestants)) this.contestants = result.contestants as Contestant[];
 
       if (timerChanged) {
