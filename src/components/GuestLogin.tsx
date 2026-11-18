@@ -109,7 +109,7 @@ export const GuestLogin: React.FC<GuestLoginProps> = ({
                 type="text"
                 value={accessCode}
                 onChange={(e) => setAccessCode(e.target.value)}
-                placeholder="KBC-101"
+                placeholder="KB-XXXX-XXXX"
                 className="w-full bg-[#030617] border border-amber-500/40 rounded-lg px-4 py-2.5 text-cyan-300 font-mono font-bold text-base focus:outline-none focus:border-amber-400"
               />
             </div>

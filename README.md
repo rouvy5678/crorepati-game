@@ -17,7 +17,7 @@ A complete, fully functional, premium-quality interactive television quiz show w
   - Master 20-channel soundboard with independent BGM, SFX, and Master volume sliders.
 - **BUTTON 2: JOIN AS GUEST**
   - Responsive for mobile and desktop screens.
-  - Room PIN (`7860`) & Contestant Access Code login (`KBC-101` to `KBC-402`).
+  - Room PIN (`7860`) & database-verified Contestant Access Code login (use the code issued to each contestant).
   - Context-aware views: Spectator Waiting Room, Active 4-slot FFF Ordering, Hot Seat Question Mode, and Final Certificate/Summary.
   - **Strict Answer Concealment**: Neutral locked state ("YOUR ANSWER HAS BEEN LOCKED / PLEASE WAIT FOR THE HOST") preventing answer leakage.
 
@@ -91,7 +91,7 @@ Open `http://localhost:3000` in your web browser.
    - Click **Start FFF 30s Countdown**.
 2. **Browser Window 2 (Guest)**:
    - Click **JOIN AS GUEST**.
-   - Enter Room PIN `7860` and select `Arjun Sharma (GUEST-01)` or `Priya Mukherjee (GUEST-02)`.
+   - Enter Room PIN `7860` and the contestant's issued access code.
    - Arrange the 4 options into Slots 1, 2, 3, 4.
    - Click **LOCK & SUBMIT ORDER**.
 3. **In Host Dashboard**:
