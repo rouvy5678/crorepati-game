@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { GameState, Contestant, Question, FFFQuestion, OptionKey } from '@/types/game';
+import { GameState, Contestant, Question, FFFQuestion, FFFSubmission, OptionKey } from '@/types/game';
 import { syncEngine } from '@/utils/syncEngine';
 import { BroadcastStage } from './BroadcastStage';
 import { HostSoundboard } from './HostSoundboard';
@@ -46,6 +46,8 @@ interface HostDashboardProps {
 export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   const [gameState, setGameState] = useState<GameState>(syncEngine.getState());
   const [contestants, setContestants] = useState<Contestant[]>(syncEngine.getContestants());
+  const [fffSubmissions, setFffSubmissions] = useState<FFFSubmission[]>([]);
+  const [fffSubmissionsUnavailable, setFffSubmissionsUnavailable] = useState(false);
   const [showAdmin, setShowAdmin] = useState<boolean>(false);
   const [showContestantManager, setShowContestantManager] = useState<boolean>(false);
   const [hostAudioPlaying, setHostAudioPlaying] = useState<boolean>(false);
@@ -62,6 +64,55 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   }, []);
 
   useEffect(() => syncEngine.subscribeRealtimeStatus(setRealtimeStatus), []);
+
+  // Read the host-only, server-authoritative submission endpoint directly.
+  // This keeps the audit list current even if Supabase Broadcast authorization
+  // or the local realtime event stream is temporarily unavailable.
+  useEffect(() => {
+    const isFFFResultPhase = ['FFF_ACTIVE', 'FFF_LOCKED', 'FFF_LEADERBOARD'].includes(gameState.phase);
+    if (!isFFFResultPhase) {
+      setFffSubmissions([]);
+      setFffSubmissionsUnavailable(false);
+      return;
+    }
+
+    setFffSubmissions([]);
+    setFffSubmissionsUnavailable(false);
+    let cancelled = false;
+    let requestInFlight = false;
+    const loadSubmissions = async () => {
+      if (requestInFlight) return;
+      requestInFlight = true;
+      try {
+        const response = await fetch('/api/fff/submissions', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+        });
+        const result = await response.json();
+        if (cancelled) return;
+        if (!response.ok || !result?.success ||
+            result.group_number !== gameState.current_group ||
+            result.fff_index !== gameState.current_fff_index ||
+            !Array.isArray(result.submissions)) {
+          setFffSubmissionsUnavailable(true);
+          return;
+        }
+        setFffSubmissions(result.submissions as FFFSubmission[]);
+        setFffSubmissionsUnavailable(false);
+      } catch {
+        if (!cancelled) setFffSubmissionsUnavailable(true);
+      } finally {
+        requestInFlight = false;
+      }
+    };
+
+    void loadSubmissions();
+    const interval = window.setInterval(() => void loadSubmissions(), 750);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [gameState.phase, gameState.current_group, gameState.current_fff_index]);
 
   const activeContestant = contestants.find((c) => c.id === gameState.active_contestant_id) || null;
   const currentQuestion = syncEngine.getCurrentQuestion();
@@ -274,30 +325,37 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
               Live FFF Submissions (Sub-millisecond)
             </span>
             <div className="max-h-24 overflow-y-auto space-y-1 pr-1">
-              {groupContestants
-                .filter((c) => c.last_fff_result)
-                .sort((a, b) => (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0))
-                .map((c, idx) => (
+              {fffSubmissions
+                .map((submission) => ({
+                  submission,
+                  contestant: groupContestants.find((c) => c.id === submission.player_id),
+                }))
+                .filter(({ contestant }) => !!contestant)
+                .map(({ submission, contestant }, idx) => (
                   <div
-                    key={c.id}
+                    key={submission.player_id}
                     className="flex items-center justify-between text-[10px] bg-[#030617] px-2 py-1 rounded-lg border border-white/5"
                   >
                     <span className="font-medium text-slate-200 truncate">
-                      #{idx + 1} {c.name}
+                      #{idx + 1} {contestant!.name}
                     </span>
                     <div className="flex items-center gap-1 font-mono text-[9px] tabular-nums">
-                      <span className={c.last_fff_result?.is_correct ? 'text-emerald-400 font-semibold' : 'text-red-400'}>
-                        {c.last_fff_result?.is_correct ? 'CORRECT' : 'WRONG'}
+                      <span className={submission.is_correct ? 'text-emerald-400 font-semibold' : 'text-red-400'}>
+                        {submission.is_correct ? 'CORRECT' : 'WRONG'}
                       </span>
                       <span className="text-amber-300">
-                        {((c.last_fff_result?.time_taken_ms || 0) / 1000).toFixed(3)}s
+                        {(submission.time_taken_ms / 1000).toFixed(3)}s
                       </span>
                     </div>
                   </div>
                 ))}
-              {groupContestants.filter((c) => c.last_fff_result).length === 0 && (
+              {fffSubmissions.length === 0 && (
                 <p className="text-[9px] text-slate-500 italic text-center py-1">
-                  Awaiting FFF start & submissions.
+                  {fffSubmissionsUnavailable
+                    ? 'Could not sync submissions from the server. Retrying…'
+                    : gameState.phase === 'FFF_ACTIVE'
+                      ? 'Waiting for contestant submissions…'
+                      : 'No contestants submitted an answer in this round.'}
                 </p>
               )}
             </div>
