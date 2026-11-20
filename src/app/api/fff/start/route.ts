@@ -5,8 +5,8 @@ import { verifyHostRequest } from '@/lib/server/auth';
 
 export async function POST(req: NextRequest) {
   try {
-    const isHost = verifyHostRequest(req);
-    if (!isHost) {
+    const session = await verifyHostRequest(req);
+    if (!session) {
       return NextResponse.json(
         { success: false, error: 'Unauthorized: Host credentials required' },
         { status: 403 }
@@ -14,27 +14,21 @@ export async function POST(req: NextRequest) {
     }
 
     const body = await req.json();
-    const roomPin = String(body.room_pin || '7860');
+    const roomPin = session.roomPin;
     const fffIndex = Number(body.fff_index || 0);
     const groupNumber = Number(body.group_number || 1);
 
+    if (session.phase !== 'FFF_ANNOUNCEMENT') {
+      return NextResponse.json({ success: false, error: 'FFF cannot be started in the current game phase.' }, { status: 409 });
+    }
     const result = await GameRepository.startFFFRound(roomPin, fffIndex, groupNumber);
-
-    // Update room phase to FFF_ACTIVE
-    await GameRepository.updateRoomState(roomPin, {
-      phase: 'FFF_ACTIVE',
-      current_fff_index: fffIndex,
-      current_group: groupNumber as any,
-      timer_seconds: 30,
-      timer_active: true,
-      timer_end_timestamp: result.serverDeadline,
-    });
 
     return NextResponse.json({
       success: true,
       round_id: result.roundId,
       server_start_time: result.serverStartTime,
       server_deadline: result.serverDeadline,
+      server_now: Date.now(),
       question: result.question,
     });
   } catch (err: any) {

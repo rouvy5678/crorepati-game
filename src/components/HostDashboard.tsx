@@ -3,7 +3,7 @@
 
 import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
-import { GameState, Contestant, Question, FFFQuestion, OptionKey } from '@/types/game';
+import { GameState, Contestant, Question, FFFQuestion, FFFSubmission, OptionKey } from '@/types/game';
 import { syncEngine } from '@/utils/syncEngine';
 import { BroadcastStage } from './BroadcastStage';
 import { HostSoundboard } from './HostSoundboard';
@@ -36,14 +36,23 @@ import {
   Music,
   Smile,
   Image as ImageIcon,
+  LogOut,
 } from 'lucide-react';
 
-export const HostDashboard: React.FC = () => {
+interface HostDashboardProps {
+  onLogout: () => void;
+}
+
+export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
   const [gameState, setGameState] = useState<GameState>(syncEngine.getState());
   const [contestants, setContestants] = useState<Contestant[]>(syncEngine.getContestants());
+  const [fffSubmissions, setFffSubmissions] = useState<FFFSubmission[]>([]);
+  const [fffSubmissionsUnavailable, setFffSubmissionsUnavailable] = useState(false);
   const [showAdmin, setShowAdmin] = useState<boolean>(false);
   const [showContestantManager, setShowContestantManager] = useState<boolean>(false);
   const [hostAudioPlaying, setHostAudioPlaying] = useState<boolean>(false);
+  const [nextContestantId, setNextContestantId] = useState('');
+  const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
   const hostAudioRef = React.useRef<HTMLAudioElement | null>(null);
 
   useEffect(() => {
@@ -53,6 +62,57 @@ export const HostDashboard: React.FC = () => {
     });
     return unsub;
   }, []);
+
+  useEffect(() => syncEngine.subscribeRealtimeStatus(setRealtimeStatus), []);
+
+  // Read the host-only, server-authoritative submission endpoint directly.
+  // This keeps the audit list current even if Supabase Broadcast authorization
+  // or the local realtime event stream is temporarily unavailable.
+  useEffect(() => {
+    const isFFFResultPhase = ['FFF_ACTIVE', 'FFF_LOCKED', 'FFF_LEADERBOARD'].includes(gameState.phase);
+    if (!isFFFResultPhase) {
+      setFffSubmissions([]);
+      setFffSubmissionsUnavailable(false);
+      return;
+    }
+
+    setFffSubmissions([]);
+    setFffSubmissionsUnavailable(false);
+    let cancelled = false;
+    let requestInFlight = false;
+    const loadSubmissions = async () => {
+      if (requestInFlight) return;
+      requestInFlight = true;
+      try {
+        const response = await fetch('/api/fff/submissions', {
+          credentials: 'same-origin',
+          cache: 'no-store',
+        });
+        const result = await response.json();
+        if (cancelled) return;
+        if (!response.ok || !result?.success ||
+            result.group_number !== gameState.current_group ||
+            result.fff_index !== gameState.current_fff_index ||
+            !Array.isArray(result.submissions)) {
+          setFffSubmissionsUnavailable(true);
+          return;
+        }
+        setFffSubmissions(result.submissions as FFFSubmission[]);
+        setFffSubmissionsUnavailable(false);
+      } catch {
+        if (!cancelled) setFffSubmissionsUnavailable(true);
+      } finally {
+        requestInFlight = false;
+      }
+    };
+
+    void loadSubmissions();
+    const interval = window.setInterval(() => void loadSubmissions(), 750);
+    return () => {
+      cancelled = true;
+      window.clearInterval(interval);
+    };
+  }, [gameState.phase, gameState.current_group, gameState.current_fff_index]);
 
   const activeContestant = contestants.find((c) => c.id === gameState.active_contestant_id) || null;
   const currentQuestion = syncEngine.getCurrentQuestion();
@@ -96,7 +156,9 @@ export const HostDashboard: React.FC = () => {
               CROREPATI — PRODUCTION CONTROL
             </h1>
             <p className="text-[10px] text-cyan-300 font-mono tracking-wider flex items-center gap-1.5">
-              <Radio className="w-3 h-3 text-emerald-400" /> BROADCAST REALTIME • ROOM PIN: <span className="tabular-nums font-bold text-amber-400">{gameState.room_pin}</span>
+              <Radio className={`w-3 h-3 ${realtimeStatus === 'CONNECTED' ? 'text-emerald-400' : 'text-amber-400'}`} />
+              {realtimeStatus === 'CONNECTED' ? 'REALTIME LIVE' : realtimeStatus === 'CONNECTING' ? 'CONNECTING REALTIME' : 'REALTIME ERROR'}
+              {' • ROOM PIN: '}<span className="tabular-nums font-bold text-amber-400">{gameState.room_pin}</span>
             </p>
           </div>
         </div>
@@ -131,6 +193,15 @@ export const HostDashboard: React.FC = () => {
             title="Open Question Bank Administration"
           >
             <Database className="w-3 h-3 text-indigo-300" /> Question Bank Admin
+          </button>
+
+          <button
+            type="button"
+            onClick={onLogout}
+            className="flex items-center gap-1 bg-red-950/80 hover:bg-red-900 border border-red-400/60 text-red-200 px-2.5 py-1 rounded-lg font-medium transition text-[10px]"
+            title="End the host session on this device"
+          >
+            <LogOut className="w-3 h-3" /> Sign out
           </button>
 
           <button
@@ -238,15 +309,6 @@ export const HostDashboard: React.FC = () => {
                             <span className={`px-2 py-0.5 rounded text-[9px] uppercase font-medium ${badgeClass}`}>
                               {c.status.replace(/_/g, ' ')}
                             </span>
-                            {isCurrentGrp && c.status === 'FFF_WINNER' && (
-                              <button
-                                type="button"
-                                onClick={() => syncEngine.hostBringToHotSeat(c.id)}
-                                className="bg-amber-400 hover:bg-amber-300 text-slate-950 text-[9px] font-bold px-2 py-0.5 rounded-md shadow transition"
-                              >
-                                Call
-                              </button>
-                            )}
                           </div>
                         </div>
                       );
@@ -263,30 +325,37 @@ export const HostDashboard: React.FC = () => {
               Live FFF Submissions (Sub-millisecond)
             </span>
             <div className="max-h-24 overflow-y-auto space-y-1 pr-1">
-              {groupContestants
-                .filter((c) => c.last_fff_result)
-                .sort((a, b) => (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0))
-                .map((c, idx) => (
+              {fffSubmissions
+                .map((submission) => ({
+                  submission,
+                  contestant: groupContestants.find((c) => c.id === submission.player_id),
+                }))
+                .filter(({ contestant }) => !!contestant)
+                .map(({ submission, contestant }, idx) => (
                   <div
-                    key={c.id}
+                    key={submission.player_id}
                     className="flex items-center justify-between text-[10px] bg-[#030617] px-2 py-1 rounded-lg border border-white/5"
                   >
                     <span className="font-medium text-slate-200 truncate">
-                      #{idx + 1} {c.name}
+                      #{idx + 1} {contestant!.name}
                     </span>
                     <div className="flex items-center gap-1 font-mono text-[9px] tabular-nums">
-                      <span className={c.last_fff_result?.is_correct ? 'text-emerald-400 font-semibold' : 'text-red-400'}>
-                        {c.last_fff_result?.is_correct ? 'CORRECT' : 'WRONG'}
+                      <span className={submission.is_correct ? 'text-emerald-400 font-semibold' : 'text-red-400'}>
+                        {submission.is_correct ? 'CORRECT' : 'WRONG'}
                       </span>
                       <span className="text-amber-300">
-                        {((c.last_fff_result?.time_taken_ms || 0) / 1000).toFixed(3)}s
+                        {(submission.time_taken_ms / 1000).toFixed(3)}s
                       </span>
                     </div>
                   </div>
                 ))}
-              {groupContestants.filter((c) => c.last_fff_result).length === 0 && (
+              {fffSubmissions.length === 0 && (
                 <p className="text-[9px] text-slate-500 italic text-center py-1">
-                  Awaiting FFF start & submissions.
+                  {fffSubmissionsUnavailable
+                    ? 'Could not sync submissions from the server. Retrying…'
+                    : gameState.phase === 'FFF_ACTIVE'
+                      ? 'Waiting for contestant submissions…'
+                      : 'No contestants submitted an answer in this round.'}
                 </p>
               )}
             </div>
@@ -323,8 +392,8 @@ export const HostDashboard: React.FC = () => {
               currentFFFQuestion={currentFFFQuestion}
               hasSubmittedFFF={false}
               timeTakenMs={0}
-              onSelectOption={() => {}}
-              onLockAnswer={() => {}}
+              onSelectOption={(option) => syncEngine.hostSelectOption(option)}
+              onLockAnswer={() => syncEngine.hostConfirmAnswer()}
               onSubmitFFF={() => {}}
               onTrigger5050={() => syncEngine.hostTrigger5050()}
               onTriggerCallFriend={() => syncEngine.hostTriggerCallFriend()}
@@ -344,6 +413,18 @@ export const HostDashboard: React.FC = () => {
                 Group {gameState.current_group}
               </span>
             </div>
+
+            {/* Select a contestant directly for the Hot Seat. */}
+            {(gameState.phase === 'LOBBY' || gameState.phase === 'ROUND_COMPLETE') && (
+              <div className="space-y-2 bg-[#081238] p-2.5 rounded-xl border border-amber-500/30">
+                <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">Next Contestant</span>
+                <select value={nextContestantId} onChange={(event) => setNextContestantId(event.target.value)} className="w-full rounded-lg bg-[#04081c] border border-cyan-500/40 px-2 py-2 text-xs text-white">
+                  <option value="">Choose a contestant…</option>
+                  {contestants.filter((c) => c.status !== 'COMPLETED' && c.status !== 'ELIMINATED').map((c) => <option key={c.id} value={c.id}>{c.name} ({c.id})</option>)}
+                </select>
+                <button type="button" disabled={!nextContestantId} onClick={() => syncEngine.hostStartGame(nextContestantId)} className="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 disabled:opacity-40 text-white font-bold text-xs py-2">Start Hot Seat</button>
+              </div>
+            )}
 
             {/* FFF Controls (When in FFF mode) */}
             {gameState.phase.startsWith('FFF_') && currentFFFQuestion && (
@@ -409,16 +490,21 @@ export const HostDashboard: React.FC = () => {
                     <span>Reveal FFF Winner</span>
                   </button>
                 )}
-                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && (
+                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && contestants.find((c) => c.id === gameState.active_contestant_id)?.status === 'FFF_WINNER' && (
                   <button
                     type="button"
-                    onClick={() => syncEngine.hostBringToHotSeat(gameState.active_contestant_id!)}
+                    onClick={() => syncEngine.hostInviteFFFWinner(gameState.active_contestant_id!)}
                     className="w-full bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-xs py-2 rounded-lg shadow transition flex items-center justify-center gap-1.5"
                   >
                     <Flame className="w-3.5 h-3.5 text-amber-900" />
-                    <span>Call Winner to Hot Seat</span>
+                    <span>Invite Winner to Hot Seat</span>
                     <ArrowRight className="w-3.5 h-3.5 stroke-[2.5]" />
                   </button>
+                )}
+                {gameState.phase === 'FFF_LEADERBOARD' && gameState.active_contestant_id && contestants.find((c) => c.id === gameState.active_contestant_id)?.status === 'INVITED_TO_HOT_SEAT' && (
+                  <div className="w-full text-center text-xs text-cyan-200 border border-cyan-500/40 rounded-lg py-2">
+                    Waiting for the winner to accept the Hot Seat invitation…
+                  </div>
                 )}
               </div>
             )}
@@ -560,14 +646,6 @@ export const HostDashboard: React.FC = () => {
               </div>
             )}
 
-            {/* Launch FFF Emergency Button */}
-            <button
-              type="button"
-              onClick={() => syncEngine.hostTriggerFFFAnnouncement()}
-              className="w-full bg-[#04081c] hover:bg-[#081238] border border-blue-500/30 text-blue-300 text-[10px] font-medium py-1 rounded-lg transition"
-            >
-              Start Fresh FFF Round
-            </button>
           </div>
 
           {/* ================= 3. HOST PRIVATE ANSWER VERIFICATION BOX ================= */}

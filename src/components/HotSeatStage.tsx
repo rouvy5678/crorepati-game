@@ -13,11 +13,12 @@ import { PrizeLadder } from './PrizeLadder';
 import { CircularTimer } from './CircularTimer';
 import { LifelineControls } from './LifelineControls';
 import { ShieldCheck, Lock, ArrowRight } from 'lucide-react';
+import { BilingualText } from './BilingualText';
 
 interface HotSeatStageProps {
   question: Question | null;
   phase: GamePhase;
-  currentQuestionIndex: number; // 0 to 6
+  currentQuestionIndex: number; // 0 to 4
   timerSeconds: number;
   timerActive: boolean;
   selectedOption: OptionKey | null;
@@ -26,6 +27,7 @@ interface HotSeatStageProps {
   eliminatedOptions: OptionKey[];
   activeContestant: Contestant | null;
   isHostPreview?: boolean;
+  canGuestAnswer?: boolean;
   onSelectOption?: (opt: OptionKey) => void;
   onLockAnswer?: () => void;
   onTrigger5050?: () => void;
@@ -44,6 +46,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
   eliminatedOptions,
   activeContestant,
   isHostPreview = false,
+  canGuestAnswer = false,
   onSelectOption,
   onLockAnswer,
   onTrigger5050,
@@ -58,8 +61,8 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
     );
   }
 
-  const currentPrizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
-  const currentPrize = currentPrizeAmounts[currentQuestionIndex] || 1000;
+  const currentPrizeAmounts = [100000, 200000, 500000, 500000, 10000000];
+  const currentPrize = currentPrizeAmounts[currentQuestionIndex] || currentPrizeAmounts[0];
 
   return (
     <div className={`w-full h-full flex flex-col justify-between text-white select-none relative ${
@@ -86,7 +89,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
           <div>
             <div className="flex items-center gap-2">
               <span className="text-[9px] md:text-[10px] font-bold bg-amber-500/20 border border-amber-400 text-amber-300 px-1.5 py-0.2 rounded font-mono">
-                Q{currentQuestionIndex + 1} OF 7
+                Q{currentQuestionIndex + 1} OF 5
               </span>
               <h2 className="font-extrabold text-xs md:text-sm text-white tracking-wide truncate max-w-[140px] md:max-w-xs">
                 {activeContestant?.name || 'CONTESTANT'}
@@ -119,6 +122,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
             disabled={isLocked || phase !== 'QUESTION_ACTIVE'}
           />
         </div>
+
       </div>
 
       {/* Main Broadcast Center: Question Box + 4 Options Grid + Prize Ladder */}
@@ -132,6 +136,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
               question={question}
               phase={phase}
               isHostPreview={isHostPreview}
+              canGuestAnswer={canGuestAnswer}
               selectedOption={selectedOption}
               isLocked={isLocked}
               isRevealed={isRevealed}
@@ -144,6 +149,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
               question={question}
               phase={phase}
               isHostPreview={isHostPreview}
+              canGuestAnswer={canGuestAnswer}
               selectedOption={selectedOption}
               isLocked={isLocked}
               isRevealed={isRevealed}
@@ -159,9 +165,9 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                 category={question.category}
                 difficulty={question.difficulty}
                 questionText={question.question}
+                hindiQuestionText={question.question_hi}
                 isHostPreview={isHostPreview}
               />
-
               {/* Host Private Answer Notice above options */}
               {isHostPreview && (
                 <div className="w-full max-w-4xl flex items-center justify-between bg-emerald-950/95 border-2 border-emerald-400 px-3 py-1 rounded-xl text-xs font-bold mb-1 shadow-lg">
@@ -172,7 +178,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                   <span className="font-mono text-emerald-200 font-extrabold text-[11px] md:text-xs flex items-center gap-1.5">
                     <span>CORRECT:</span>
                     <strong className="text-white bg-emerald-600 px-2 py-0.5 rounded font-mono font-black">{question.correct_option}</strong>
-                    <span className="text-amber-300 font-bold truncate max-w-[200px]">({question.options[question.correct_option]})</span>
+                    <span className="text-amber-300 font-bold max-w-[200px]">(<BilingualText english={question.options[question.correct_option]} hindi={question.options_hi?.[question.correct_option]} />)</span>
                     <span className="text-emerald-400 font-black">✓</span>
                   </span>
                 </div>
@@ -185,6 +191,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                     key={optKey}
                     optionKey={optKey}
                     text={question.options[optKey]}
+                    textHindi={question.options_hi?.[optKey]}
                     index={idx}
                     isSelected={selectedOption === optKey}
                     isLocked={isLocked}
@@ -192,20 +199,36 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
                     isCorrect={optKey === question.correct_option}
                     isHost={isHostPreview}
                     isHostPreview={isHostPreview}
+                    canSelect={canGuestAnswer}
                     isEliminated={eliminatedOptions.includes(optKey)}
-                    disabled={isLocked || phase !== 'QUESTION_ACTIVE'}
+                    disabled={isLocked || (phase !== 'QUESTION_ACTIVE' && !(phase === 'ANSWER_SELECTED' && (isHostPreview || canGuestAnswer)))}
                     onClick={() => onSelectOption && onSelectOption(optKey)}
                   />
                 ))}
               </div>
 
-              {/* Guest Telemetry Banner (VIEW-ONLY - Never leaks answers) */}
+              {/* Guest sees correctness and the answer only after host reveal. */}
               {!isHostPreview && (
                 <div className="mt-3 text-center w-full max-w-4xl mx-auto">
-                  {selectedOption ? (
+                  {isRevealed && question.correct_option ? (
+                    <div className={`inline-block border-2 px-6 py-2 rounded-xl shadow-lg ${
+                      selectedOption === question.correct_option
+                        ? 'bg-emerald-950/90 border-emerald-400'
+                        : 'bg-red-950/90 border-red-400'
+                    }`} role="status" aria-live="polite">
+                      <span className={`font-black text-sm md:text-base tracking-wide block uppercase ${
+                        selectedOption === question.correct_option ? 'text-emerald-300' : 'text-red-300'
+                      }`}>
+                        {selectedOption === question.correct_option ? 'CORRECT ANSWER ✓' : 'INCORRECT ANSWER ✗'}
+                      </span>
+                      <span className="text-white text-xs md:text-sm tracking-wide mt-1 block">
+                        सही उत्तर: {question.correct_option} — {question.options_hi?.[question.correct_option] || question.options[question.correct_option]}
+                      </span>
+                    </div>
+                  ) : selectedOption ? (
                     <div className="inline-block bg-[#081238] border-2 border-amber-400/80 px-6 py-2 rounded-xl shadow-lg">
                       <span className="text-amber-300 font-bold text-xs md:text-sm tracking-wide block uppercase">
-                        ANSWER SELECTED BY HOST: OPTION {selectedOption} ({question.options[selectedOption]})
+                        {canGuestAnswer ? 'YOUR ANSWER' : 'ANSWER SELECTED BY HOST'}: OPTION {selectedOption} ({question.options[selectedOption]} / {question.options_hi?.[selectedOption] || question.options[selectedOption]})
                       </span>
                       <span className="text-slate-300 text-[10px] md:text-xs tracking-wider uppercase mt-0.5 block">
                         {isLocked ? 'ANSWER CONFIRMED BY HOST • WAITING FOR NEXT QUESTION' : 'WAITING FOR HOST TO CONFIRM & PROCEED'}
@@ -222,7 +245,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
           )}
         </div>
 
-        {/* Right Area: Vertical 7-Tier Money Ladder */}
+        {/* Right Area: Vertical 5-Tier Money Ladder */}
         <div className="hidden md:flex shrink-0">
           <PrizeLadder
             currentQuestionIndex={currentQuestionIndex}
@@ -235,7 +258,7 @@ export const HotSeatStage: React.FC<HotSeatStageProps> = ({
       <div className="pt-2 border-t border-amber-500/30 flex items-center justify-between text-xs text-gray-400 z-10">
         <div className="flex items-center gap-1.5 text-cyan-300">
           <ShieldCheck className="w-4 h-4 text-cyan-400" />
-          <span>Safe Havens: Q3 (₹5,000) & Q5 (₹20,000)</span>
+          <span>Safe Havens: Q3 (₹5,00,000) & Q5 (₹1,00,00,000)</span>
         </div>
 
         <div className="font-mono text-amber-300 font-bold">

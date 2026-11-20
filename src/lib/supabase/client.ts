@@ -31,10 +31,28 @@ export function getSupabaseBrowserClient(): SupabaseClient<Database> | null {
 
   if (!supabaseInstance) {
     supabaseInstance = createClient<Database>(url, key, {
+      auth: {
+        persistSession: false,
+        autoRefreshToken: false,
+        detectSessionInUrl: false,
+      },
       realtime: {
         params: {
           eventsPerSecond: 20,
         },
+      },
+      // The application session remains in an HttpOnly cookie. This callback
+      // obtains short-lived Supabase-signed Realtime JWTs from the server.
+      accessToken: async () => {
+        const response = await fetch('/api/auth/realtime-token', {
+          method: 'GET',
+          credentials: 'same-origin',
+          cache: 'no-store',
+        });
+        if (!response.ok) throw new Error('Realtime session is not authorized.');
+        const result = await response.json();
+        if (typeof result.token !== 'string') throw new Error('Realtime token is unavailable.');
+        return result.token;
       },
     });
   }

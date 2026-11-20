@@ -4,11 +4,10 @@
 import React, { useState } from 'react';
 import Image from 'next/image';
 import { Contestant } from '@/types/game';
-import { INITIAL_CONTESTANTS } from '@/data/initialContestants';
 import { Sparkles, Key, User, ArrowRight } from 'lucide-react';
 
 interface GuestLoginProps {
-  onLogin: (contestant: Contestant) => void;
+  onLogin: (contestant: Contestant, roomPin: string) => void;
   onBackToHome: () => void;
 }
 
@@ -17,30 +16,33 @@ export const GuestLogin: React.FC<GuestLoginProps> = ({
   onBackToHome,
 }) => {
   const [pin, setPin] = useState('7860');
-  const [accessCode, setAccessCode] = useState('KBC-101');
-  const [selectedContestantId, setSelectedContestantId] = useState('GUEST-01');
+  const [accessCode, setAccessCode] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
-  const handleLogin = (e: React.FormEvent) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
-    if (!pin.trim()) {
-      setError('Please enter a valid room PIN.');
-      return;
+    setError(null);
+    setIsSubmitting(true);
+    try {
+      const response = await fetch('/api/auth/guest-login', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        credentials: 'same-origin',
+        cache: 'no-store',
+        body: JSON.stringify({ room_pin: pin.trim(), access_code: accessCode.trim() }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success || !result.contestant) {
+        setError(result.error || 'Unable to sign in with those credentials.');
+        return;
+      }
+      onLogin(result.contestant as Contestant, result.room_pin as string);
+    } catch {
+      setError('Unable to reach the authentication service. Try again.');
+    } finally {
+      setIsSubmitting(false);
     }
-
-    // Match either by access code or selected contestant
-    const found = INITIAL_CONTESTANTS.find(
-      (c) =>
-        c.access_code.toLowerCase() === accessCode.trim().toLowerCase() ||
-        c.id === selectedContestantId
-    );
-
-    if (!found) {
-      setError('Invalid guest access code. Please choose from the 20 registered contestants.');
-      return;
-    }
-
-    onLogin(found);
   };
 
   return (
@@ -97,28 +99,6 @@ export const GuestLogin: React.FC<GuestLoginProps> = ({
             </div>
           </div>
 
-          {/* Quick Contestant Select Picker (for seamless simulation/testing) */}
-          <div>
-            <label className="block text-xs font-semibold text-slate-300 uppercase mb-1">
-              Select Your Contestant Identity (20 Registered):
-            </label>
-            <select
-              value={selectedContestantId}
-              onChange={(e) => {
-                setSelectedContestantId(e.target.value);
-                const match = INITIAL_CONTESTANTS.find((c) => c.id === e.target.value);
-                if (match) setAccessCode(match.access_code);
-              }}
-              className="w-full bg-[#030617] border border-amber-500/40 rounded-lg px-3 py-2 text-slate-200 text-sm focus:outline-none focus:border-amber-400"
-            >
-              {INITIAL_CONTESTANTS.map((c) => (
-                <option key={c.id} value={c.id} className="bg-[#030617] text-white">
-                  [{c.id}] {c.name} (Group {c.group} • Set {c.assigned_set})
-                </option>
-              ))}
-            </select>
-          </div>
-
           {/* Guest Access Code */}
           <div>
             <label className="block text-xs font-semibold text-slate-300 uppercase mb-1">
@@ -129,7 +109,7 @@ export const GuestLogin: React.FC<GuestLoginProps> = ({
                 type="text"
                 value={accessCode}
                 onChange={(e) => setAccessCode(e.target.value)}
-                placeholder="KBC-101"
+                placeholder="KB-XXXX-XXXX"
                 className="w-full bg-[#030617] border border-amber-500/40 rounded-lg px-4 py-2.5 text-cyan-300 font-mono font-bold text-base focus:outline-none focus:border-amber-400"
               />
             </div>
@@ -138,9 +118,10 @@ export const GuestLogin: React.FC<GuestLoginProps> = ({
           {/* Enter Hot Seat Button */}
           <button
             type="submit"
+            disabled={isSubmitting}
             className="w-full mt-2 bg-amber-400 hover:bg-amber-300 text-slate-950 font-bold text-sm md:text-base py-2.5 rounded-lg shadow transition flex items-center justify-center gap-2 cursor-pointer"
           >
-            <span>Enter Contestant Room</span>
+            <span>{isSubmitting ? 'Signing in…' : 'Enter Contestant Room'}</span>
             <ArrowRight className="w-4 h-4 stroke-[2.5]" />
           </button>
         </form>

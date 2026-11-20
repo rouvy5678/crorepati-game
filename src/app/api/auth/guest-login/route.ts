@@ -1,33 +1,52 @@
-// src/app/api/auth/guest-login/route.ts
 import { NextRequest, NextResponse } from 'next/server';
-import { GameRepository } from '@/lib/server/gameRepository';
-import { generateSessionToken } from '@/lib/server/auth';
+import { createAppSession, setSessionCookie } from '@/lib/server/auth';
+import { getSupabaseServerClient } from '@/lib/supabase/server';
+
+export const dynamic = 'force-dynamic';
 
 export async function POST(req: NextRequest) {
   try {
     const body = await req.json();
     const accessCode = String(body.access_code || '').trim().toUpperCase();
     const roomPin = String(body.room_pin || '7860').trim();
-
-    const contestants = await GameRepository.getContestants(roomPin);
-    const contestant = contestants.find((c) => c.access_code.toUpperCase() === accessCode);
-
-    if (!contestant) {
-      return NextResponse.json(
-        { success: false, error: 'Invalid contestant access code' },
-        { status: 401 }
-      );
+    if (!/^[A-Z0-9-]{4,32}$/.test(accessCode) || !/^[A-Z0-9-]{1,10}$/.test(roomPin)) {
+      return NextResponse.json({ success: false, error: 'Invalid room PIN or contestant access code.' }, { status: 401 });
     }
 
-    const sessionToken = generateSessionToken(contestant.id, roomPin);
+    const supabase = getSupabaseServerClient();
+    if (!supabase) return NextResponse.json({ success: false, error: 'Backend unavailable.' }, { status: 503 });
+    const { data: contestant, error } = await (supabase as any)
+      .from('contestants')
+      .select('id, room_pin, name, group_number, assigned_set, status, score, questions_completed, lifelines_used, answers_history, last_fff_result')
+      .eq('room_pin', roomPin)
+      .eq('access_code', accessCode)
+      .maybeSingle();
 
-    return NextResponse.json({
+    if (error || !contestant || contestant.status === 'ELIMINATED') {
+      return NextResponse.json({ success: false, error: 'Invalid room PIN or contestant access code.' }, { status: 401 });
+    }
+
+    const session = await createAppSession({ role: 'GUEST', roomPin, contestantId: contestant.id });
+    const response = NextResponse.json({
       success: true,
-      contestant,
-      session_token: sessionToken,
+      contestant: {
+        id: contestant.id,
+        name: contestant.name,
+        access_code: '',
+        group: contestant.group_number,
+        assigned_set: contestant.assigned_set,
+        status: contestant.status,
+        score: contestant.score,
+        questions_completed: contestant.questions_completed,
+        lifelines_used: contestant.lifelines_used,
+        answers_history: contestant.answers_history,
+        last_fff_result: contestant.last_fff_result,
+      },
       room_pin: roomPin,
-    });
-  } catch (err: any) {
-    return NextResponse.json({ success: false, error: err.message }, { status: 500 });
+    }, { headers: { 'Cache-Control': 'no-store' } });
+    setSessionCookie(response, session.cookieValue);
+    return response;
+  } catch {
+    return NextResponse.json({ success: false, error: 'Unable to authenticate contestant.' }, { status: 500 });
   }
 }
