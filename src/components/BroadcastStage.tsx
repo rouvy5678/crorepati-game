@@ -72,18 +72,7 @@ export const BroadcastStage: React.FC<BroadcastStageProps> = ({
             submittedOrder={submittedFFFOrder}
             onSubmit={onSubmitFFF}
           />
-        ) : gameState.phase === 'CONTESTANT_INTRO' ? (
-          <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white">
-            <div className="mb-4 flex h-20 w-20 items-center justify-center rounded-full border border-amber-300/40 bg-gradient-to-b from-amber-400 to-amber-700 shadow-lg">
-              <Users className="h-10 w-10 text-slate-950" />
-            </div>
-            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Hot Seat invitation accepted</p>
-            <h2 className="mt-2 text-2xl font-extrabold text-amber-300">{activeContestant?.name || 'Contestant'}, welcome!</h2>
-            <p className="mt-2 max-w-md text-sm text-slate-300">
-              {isHost ? 'The contestant is ready. Start the first question when you are ready.' : 'You are in the Hot Seat. The host will show your first question shortly.'}
-            </p>
-          </div>
-        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_') || gameState.phase === 'ROUND_COMPLETE') ? (
+        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_') || gameState.phase === 'CONTESTANT_INTRO' || gameState.phase === 'ROUND_COMPLETE') ? (
           /* SCENARIO 2: HOT SEAT BROADCAST STAGE */
           <HotSeatStage
             question={currentQuestion}
@@ -121,17 +110,17 @@ export const BroadcastStage: React.FC<BroadcastStageProps> = ({
               KAUN BANEGA CROREPATI
             </h2>
             <p className="text-xs md:text-sm text-cyan-300 font-mono tracking-wider uppercase mb-4">
-              STAGE ILLUMINATION READY • HOT SEAT CONTESTANT SELECTION
+              STAGE ILLUMINATION READY • TOURNAMENT GROUP {gameState.current_group} OF 4
             </p>
 
             <div className="bg-[#04081c] border border-amber-500/40 rounded-xl px-6 py-3 text-xs text-slate-300 max-w-md shadow">
               {isHost ? (
                 <span>
-                  Host Control Active: Choose a contestant and start the Hot Seat from the right panel.
+                  Host Control Active: Click <strong>&quot;Launch Group {gameState.current_group} FFF Round&quot;</strong> on the right panel to commence.
                 </span>
               ) : (
                 <span>
-                  Welcome to the show. The host will select the next Hot Seat contestant shortly.
+                  Welcome, Contestant. Please take your position for Group {gameState.current_group} Fastest Finger First.
                 </span>
               )}
             </div>

@@ -30,8 +30,6 @@ In your Supabase project dashboard:
 5. Click **"New Query"** again.
 6. Open and copy the complete contents of:
    [`supabase/migrations/002_seed_data.sql`](supabase/migrations/002_seed_data.sql)
-
-8. Apply [`supabase/migrations/003_harden_fff_rpc.sql`](supabase/migrations/003_harden_fff_rpc.sql) after the seed. This restricts the security-definer FFF RPC to the server role.
 7. Paste into the SQL Editor and click **"Run"**.
    - *Inserts*: Default Room `7860`, all 20 pre-configured Contestants (Groups 1–4), all 140 canonical questions, and 30 FFF pool questions.
 8. (Optional Verification) Open [`supabase/verification_queries.sql`](supabase/verification_queries.sql), run it in the SQL Editor, and confirm that all counts match:
@@ -64,14 +62,12 @@ Create a `.env.local` file for your local environment (never commit this file to
 NEXT_PUBLIC_SUPABASE_URL=https://<your-project-id>.supabase.co
 NEXT_PUBLIC_SUPABASE_PUBLISHABLE_KEY=<your-publishable-key>
 SUPABASE_SECRET_KEY=<your-secret-key>
-SUPABASE_JWT_SECRET=<project-jwt-signing-secret>
 
 # Host Security & Session Salt
 HOST_SECRET_PIN=948271
 SESSION_SECRET=<random-32-byte-hex-string>
+NEXT_PUBLIC_SITE_URL=http://localhost:3000
 ```
-
-`SUPABASE_JWT_SECRET` is server-only and is used to sign a short-lived Supabase-compatible JWT for private Realtime authorization. Never prefix it with `NEXT_PUBLIC_`. The app's own session JWT remains separate and is stored in an HttpOnly cookie.
 
 ---
 

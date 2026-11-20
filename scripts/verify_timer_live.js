@@ -18,9 +18,9 @@ async function verifyLiveTimer() {
   await page.waitForSelector('text=/PRODUCTION CONTROL STUDIO/i', { timeout: 8000 });
 
   // -----------------------------------------------------------
-  // 1. FFF TIMER (45s)
+  // 1. FFF TIMER (30s)
   // -----------------------------------------------------------
-  console.log('1. Launching FFF Countdown (45s)...');
+  console.log('1. Launching FFF Countdown (30s)...');
   await page.evaluate(() => {
     const freshBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Start Fresh FFF'));
     if (freshBtn) freshBtn.click();
@@ -28,7 +28,7 @@ async function verifyLiveTimer() {
   await new Promise(r => setTimeout(r, 400));
 
   await page.evaluate(() => {
-    const launchBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Launch 45s FFF'));
+    const launchBtn = Array.from(document.querySelectorAll('button')).find(b => b.textContent.includes('Launch 30s FFF'));
     if (launchBtn) launchBtn.click();
   });
   await new Promise(r => setTimeout(r, 500));

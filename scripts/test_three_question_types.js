@@ -47,7 +47,7 @@ const path = require('path');
   await hostPage.waitForTimeout(500);
 
   // 2. Start FFF Round and pick a winner to bring to Hot Seat
-  const startFFF = await hostPage.waitForSelector('text=Launch 45s FFF Countdown');
+  const startFFF = await hostPage.waitForSelector('text=Launch 30s FFF Countdown');
   await startFFF.click();
   await hostPage.waitForTimeout(1000);
 

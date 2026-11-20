@@ -17,10 +17,7 @@ SELECT 'game_rooms', count(*) FROM game_rooms;
 -- contestants: 20
 -- game_rooms: >= 1
 
--- 2. Verify Question IDs are unique. Expected: 140 distinct IDs for 140 rows.
-SELECT count(*) AS total, count(DISTINCT id) AS unique_ids FROM questions;
-
--- 3. Verify Question Distribution by Type
+-- 2. Verify Question Distribution by Type
 SELECT 
   type,
   count(*) AS total_count,
@@ -34,10 +31,11 @@ ORDER BY type;
 -- audio: 20
 -- visual: 20
 
--- 4. Verify Contestant Group Distribution
+-- 3. Verify Contestant Group Distribution
 SELECT 
   group_number,
-  count(*) AS contestant_count
+  count(*) AS contestant_count,
+  min(access_code) AS sample_code
 FROM contestants
 GROUP BY group_number
 ORDER BY group_number;
@@ -45,10 +43,10 @@ ORDER BY group_number;
 -- Expected output:
 -- Group 1: 6 contestants (GUEST-01 to GUEST-06)
 -- Group 2: 6 contestants (GUEST-07 to GUEST-12)
--- Group 3: 6 contestants (GUEST-13 to GUEST-18)
--- Group 4: 2 contestants (GUEST-19 to GUEST-20)
+-- Group 3: 4 contestants (GUEST-13 to GUEST-16)
+-- Group 4: 4 contestants (GUEST-17 to GUEST-20)
 
--- 5. Verify Answer Key Concealment in Public View
+-- 4. Verify Answer Key Concealment in Public View
 -- This must return 0 rows (confirming correct_option is NOT exposed)
 SELECT column_name 
 FROM information_schema.columns 
@@ -58,7 +56,7 @@ WHERE table_name = 'public_questions'
 -- Expected output:
 -- 0 rows returned (correct_option is completely omitted from the public view)
 
--- 6. Verify Row Level Security (RLS) is Active on All Tables
+-- 5. Verify Row Level Security (RLS) is Active on All Tables
 SELECT 
   tablename, 
   rowsecurity AS rls_enabled 

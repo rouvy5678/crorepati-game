@@ -45,8 +45,6 @@ export const CircularTimer: React.FC<CircularTimerProps> = ({
   return (
     <div
       className="relative flex items-center justify-center rounded-full bg-gradient-to-b from-[#090e2b] to-[#030617] border-2 border-amber-500/60 shadow-2xl"
-      role="timer"
-      aria-label={`${displaySeconds} seconds remaining`}
       style={{
         width: size,
         height: size,
@@ -76,7 +74,7 @@ export const CircularTimer: React.FC<CircularTimerProps> = ({
           fill="transparent"
           initial={false}
           animate={{ strokeDashoffset }}
-          transition={{ duration: isActive ? 0.95 : 0, ease: 'linear' }}
+          transition={{ duration: 0.95, ease: 'linear' }}
         />
       </svg>
 

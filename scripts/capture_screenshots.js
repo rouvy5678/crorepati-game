@@ -115,9 +115,9 @@ async function capture() {
     } catch {}
     await sleep(1200);
 
-    // Host launches 45s countdown
+    // Host launches 30s countdown
     try {
-      await pageHost.locator('button', { hasText: 'Launch 45s FFF Countdown' }).click({ timeout: 5000 });
+      await pageHost.locator('button', { hasText: 'Launch 30s FFF Countdown' }).click({ timeout: 5000 });
     } catch {}
     await sleep(1500);
 

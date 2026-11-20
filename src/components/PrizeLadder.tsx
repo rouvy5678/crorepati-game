@@ -7,7 +7,7 @@ import { DEFAULT_PRIZE_LADDER } from '@/data/initialContestants';
 import { ShieldCheck, CheckCircle2 } from 'lucide-react';
 
 interface PrizeLadderProps {
-  currentQuestionIndex: number; // 0 to 4
+  currentQuestionIndex: number; // 0 to 6
   compact?: boolean;
 }
 

@@ -5,7 +5,6 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { audioManager } from '@/utils/audioManager';
-import questionBank from '@/data/questions.json';
 
 interface OpeningIntroProps {
   onComplete: () => void;
@@ -189,7 +188,7 @@ export function OpeningIntro({ onComplete }: OpeningIntroProps) {
           </h1>
 
           <p className="text-xs md:text-sm font-mono tracking-widest text-slate-300 uppercase">
-            20 CONTESTANTS • {questionBank.length} HOT SEAT QUESTIONS • 2 LIFELINES
+            20 CONTESTANTS • 4 FFF GROUPS • 140 QUESTIONS • 2 LIFELINES
           </p>
         </motion.div>
 

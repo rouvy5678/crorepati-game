@@ -5,19 +5,16 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { OptionKey } from '@/types/game';
 import { Check, X, Lock } from 'lucide-react';
-import { BilingualText } from './BilingualText';
 
 interface AnswerOptionProps {
   optionKey: OptionKey;
   text: string;
-  textHindi?: string;
   index: number;
   isSelected: boolean;
   isLocked: boolean;
   isRevealed: boolean;
   isCorrect?: boolean;
   isHost?: boolean;
-  canSelect?: boolean;
   isHostPreview?: boolean;
   isEliminated?: boolean;
   disabled?: boolean;
@@ -27,14 +24,12 @@ interface AnswerOptionProps {
 export const AnswerOption: React.FC<AnswerOptionProps> = ({
   optionKey,
   text,
-  textHindi,
   index,
   isSelected,
   isLocked,
   isRevealed,
   isCorrect = false,
   isHost = false,
-  canSelect = false,
   isHostPreview = false,
   isEliminated = false,
   disabled = false,
@@ -76,20 +71,9 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       textClass = 'text-amber-100 font-medium';
     }
   }
-  // 2. Guest view stays neutral until the host reveals the result.
+  // 2. Guest View: Strictly Neutral Broadcast State (NO red ✗, NO green answer leak!)
   else {
-    if (isRevealed && isCorrect) {
-      outerBorder = 'border-emerald-400 ring-2 ring-emerald-400 shadow-[0_0_20px_rgba(16,185,129,0.45)]';
-      innerBg = 'bg-gradient-to-r from-[#032e1c] via-[#043d26] to-[#032e1c]';
-      glowStyle = 'shadow-[0_0_15px_rgba(16,185,129,0.35)]';
-      badgeClass = 'bg-emerald-500 border-white text-white font-black shadow-md';
-      textClass = 'text-emerald-100 font-bold';
-    } else if (isRevealed && isSelected && !isCorrect) {
-      outerBorder = 'border-red-500 ring-2 ring-red-500/80 shadow';
-      innerBg = 'bg-[#290508]';
-      badgeClass = 'bg-red-600 border-white text-white font-bold';
-      textClass = 'text-red-100 font-medium';
-    } else if (isSelected) {
+    if (isSelected) {
       outerBorder = 'border-amber-400 ring-2 ring-amber-400/70 shadow-[0_0_20px_rgba(245,158,11,0.5)]';
       innerBg = 'bg-gradient-to-r from-[#211804] via-[#382607] to-[#211804]';
       glowStyle = 'shadow-md';
@@ -110,13 +94,13 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       {/* Main Interactive Option Plate (Non-interactive for Guest!) */}
       <motion.button
         type="button"
-        disabled={(!isHost && !canSelect) || disabled || isLocked}
+        disabled={!isHost || disabled || isLocked}
         onClick={onClick}
-        whileHover={(isHost || canSelect) && !disabled && !isLocked ? { scale: 1.015 } : undefined}
-        whileTap={(isHost || canSelect) && !disabled && !isLocked ? { scale: 0.985 } : undefined}
+        whileHover={isHost && !disabled && !isLocked ? { scale: 1.015 } : undefined}
+        whileTap={isHost && !disabled && !isLocked ? { scale: 0.985 } : undefined}
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         className={`group relative w-full text-left rounded-xl border-2 ${outerBorder} ${innerBg} ${glowStyle} transition-all duration-200 overflow-hidden flex items-center justify-between z-10 ${
-          (isHost || canSelect) ? 'cursor-pointer' : 'cursor-default pointer-events-none'
+          isHost ? 'cursor-pointer' : 'cursor-default pointer-events-none'
         } ${isHostPreview ? 'px-2 py-1 md:py-1.5 min-h-[36px]' : 'px-3 md:px-4 py-2.5 md:py-3.5 min-h-[50px]'}`}
       >
         {/* Subtle Top Metallic Glint Line */}
@@ -134,11 +118,11 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
           </div>
 
           {/* Option Text with Diamond bullet prefix */}
-          <span className={`flex min-w-0 items-start gap-1 tracking-wide leading-snug whitespace-normal break-words ${textClass} ${
+          <span className={`tracking-wide leading-snug truncate ${textClass} ${
             isHostPreview ? 'text-[11px] md:text-xs font-semibold' : 'text-xs md:text-base'
           }`}>
-            <span className="shrink-0 text-amber-400 font-bold">❖</span>
-            <BilingualText english={text} hindi={textHindi} hindiClassName="text-[0.9em]" />
+            <span className="text-amber-400 font-bold mr-1">❖</span>
+            {text}
           </span>
         </div>
 
@@ -165,20 +149,8 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
             </span>
           )}
 
-          {!isHost && isRevealed && isCorrect && (
-            <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-white bg-emerald-600 border border-emerald-300 px-2.5 py-0.5 rounded shadow">
-              <Check className="w-3 h-3 stroke-[3]" /> CORRECT ANSWER
-            </span>
-          )}
-
-          {!isHost && isRevealed && isSelected && !isCorrect && (
-            <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-red-100 bg-red-700 border border-red-400 px-2.5 py-0.5 rounded shadow">
-              <X className="w-3 h-3 stroke-[3]" /> YOUR ANSWER
-            </span>
-          )}
-
-          {/* Before reveal, guest sees selection status only. */}
-          {!isHost && !isRevealed && isSelected && (
+          {/* Guest Screen: Neutral Locked Badge ONLY (NEVER red cross, NEVER answer leak) */}
+          {!isHost && isSelected && (
             <span className="flex items-center gap-1 text-[10px] md:text-[11px] font-black text-slate-950 bg-amber-400 px-2.5 py-0.5 rounded shadow">
               <Lock className="w-3 h-3 stroke-[3]" /> {isLocked ? 'ANSWER LOCKED BY HOST' : 'SELECTED BY HOST'}
             </span>

@@ -190,7 +190,8 @@ ALTER TABLE game_events ENABLE ROW LEVEL SECURITY;
 
 -- Deny all direct anonymous modifications by default
 -- All mutations must pass through authenticated Server Route Handlers using service_role!
--- No direct anonymous or authenticated table reads. Server routes use the service role.
+CREATE POLICY "Public can read game rooms" ON game_rooms FOR SELECT USING (true);
+CREATE POLICY "Public can read contestants" ON contestants FOR SELECT USING (true);
 
 -- SANITIZED VIEW FOR GUEST QUESTIONS: Do not expose correct_option to public queries!
 CREATE OR REPLACE VIEW public_questions AS
@@ -199,10 +200,6 @@ SELECT
   type, audio_category, audio_file, replay_limit, clue_style,
   image_file, image_full_file, image_caption, source_info, verified
 FROM questions;
-
--- The sanitized view is the only public question surface. Direct table access is denied.
-REVOKE ALL ON game_rooms, contestants, questions, fff_questions, fff_rounds, fff_submissions, game_answers, lifeline_usage, game_events FROM anon, authenticated;
-GRANT SELECT ON public_questions TO anon, authenticated;
 
 -- Server functions with SECURITY DEFINER
 -- Atomic FFF Submission Function (Authoritative Timestamp & Verification)

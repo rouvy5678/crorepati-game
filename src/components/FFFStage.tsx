@@ -6,7 +6,6 @@ import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { FFFQuestion, OptionKey, Contestant, GamePhase } from '@/types/game';
 import { ChevronUp, ChevronDown, CheckCircle, Clock, Trophy, Send, Sparkles } from 'lucide-react';
-import { BilingualText } from './BilingualText';
 
 interface FFFStageProps {
   question: FFFQuestion;
@@ -19,8 +18,7 @@ interface FFFStageProps {
   hasSubmitted?: boolean;
   timeTakenMs?: number;
   submittedOrder?: OptionKey[];
-  onSubmit?: (order: OptionKey[]) => void | Promise<unknown>;
-  submitError?: string;
+  onSubmit?: (order: OptionKey[]) => void;
 }
 
 export const FFFStage: React.FC<FFFStageProps> = ({
@@ -35,11 +33,9 @@ export const FFFStage: React.FC<FFFStageProps> = ({
   timeTakenMs = 0,
   submittedOrder = [],
   onSubmit,
-  submitError = '',
 }) => {
   // Initialize randomized order for contestant
   const [arrangedOrder, setArrangedOrder] = useState<OptionKey[]>(['B', 'D', 'A', 'C']);
-  const [submitting, setSubmitting] = useState(false);
 
   useEffect(() => {
     // If not submitted, ensure a non-trivial initial shuffle
@@ -64,12 +60,10 @@ export const FFFStage: React.FC<FFFStageProps> = ({
   };
 
   const handleSubmit = () => {
-    if (phase !== 'FFF_ACTIVE' || hasSubmitted || submitting || timerSeconds <= 0) return;
-    if (!onSubmit) return;
-    setSubmitting(true);
-    Promise.resolve(onSubmit(arrangedOrder)).then((accepted) => {
-      if (accepted === false) setSubmitting(false);
-    }).catch(() => setSubmitting(false));
+    if (phase !== 'FFF_ACTIVE' || hasSubmitted || timerSeconds <= 0) return;
+    if (onSubmit) {
+      onSubmit(arrangedOrder);
+    }
   };
 
   // Determine FFF Winner from contestants
@@ -77,12 +71,6 @@ export const FFFStage: React.FC<FFFStageProps> = ({
   const correctSubmissions = groupContestants
     .filter((c) => c.last_fff_result?.is_correct)
     .sort((a, b) => (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0));
-  const rankedSubmissions = groupContestants
-    .filter((c) => c.last_fff_result)
-    .sort((a, b) => {
-      const correctnessOrder = Number(!!b.last_fff_result?.is_correct) - Number(!!a.last_fff_result?.is_correct);
-      return correctnessOrder || (a.last_fff_result?.time_taken_ms || 0) - (b.last_fff_result?.time_taken_ms || 0);
-    });
 
   const fffWinner = correctSubmissions[0] || null;
   const isLeaderboardPhase = phase === 'FFF_LEADERBOARD';
@@ -118,15 +106,13 @@ export const FFFStage: React.FC<FFFStageProps> = ({
           </div>
         </div>
 
-        {/* 45s Countdown Display */}
+        {/* 30s Countdown Display */}
         <div className={`flex items-center gap-1.5 bg-[#050b26] border-2 px-3 py-1 rounded-xl shadow-lg transition-colors ${
           timerSeconds <= 5 ? 'border-red-500 shadow-[0_0_20px_rgba(239,68,68,0.5)]' : 'border-amber-400 shadow-[0_0_20px_rgba(245,158,11,0.4)]'
         }`}>
           <Clock className={`w-4 h-4 ${timerSeconds <= 5 ? 'text-red-400 animate-pulse' : 'text-amber-400'}`} />
           <span className={`font-mono text-base md:text-lg font-extrabold ${timerSeconds <= 5 ? 'text-red-400' : 'text-amber-300'}`}>
-            {phase === 'FFF_ACTIVE'
-              ? `${Math.max(0, timerSeconds) < 10 ? `0${Math.max(0, timerSeconds)}` : Math.max(0, timerSeconds)}s`
-              : phase === 'FFF_LEADERBOARD' ? 'RESULTS' : 'READY'}
+            {Math.max(0, timerSeconds) < 10 ? `0${Math.max(0, timerSeconds)}` : Math.max(0, timerSeconds)}s
           </span>
         </div>
       </div>
@@ -139,42 +125,22 @@ export const FFFStage: React.FC<FFFStageProps> = ({
         <div className={`relative z-10 max-w-4xl mx-auto bg-gradient-to-b from-[#0f1d47] via-[#091130] to-[#04081c] border-2 border-amber-400 rounded-xl text-center shadow-[0_0_35px_rgba(37,99,235,0.5)] ${
           isHostPreview ? 'px-3 py-1' : 'px-6 py-3.5 md:py-5'
         }`}>
-          <div className="flex items-center justify-center gap-2 mb-1">
-            <span className={`inline-block bg-blue-950 border border-amber-500/40 text-amber-300 font-bold rounded-full uppercase ${
-              isHostPreview ? 'text-[8px] px-2 py-0.2' : 'text-xs px-3 py-0.5'
-            }`}>
-              ❖ Ordering Challenge
-            </span>
-          </div>
+          <span className={`inline-block bg-blue-950 border border-amber-500/40 text-amber-300 font-bold rounded-full uppercase ${
+            isHostPreview ? 'text-[8px] px-2 py-0.2 mb-0.5' : 'text-xs px-3 py-0.5 mb-2'
+          }`}>
+            ❖ Ordering Challenge
+          </span>
           <p className={`font-bold text-white tracking-wide leading-snug ${
             isHostPreview ? 'text-xs md:text-sm' : 'text-lg md:text-2xl'
           }`}>
-            <BilingualText english={question.question} hindi={question.question_hi} />
+            {question.question}
           </p>
         </div>
       </div>
 
       {/* Main Interactive Stage Body */}
       <div className="flex-1 max-w-4xl mx-auto w-full my-auto flex flex-col justify-center">
-        {isLeaderboardPhase && !fffWinner ? (
-          <div className="mx-auto w-full max-w-2xl rounded-2xl border-2 border-amber-400/70 bg-[#07102d] p-6 text-center shadow-xl">
-            <h3 className="text-xl font-extrabold text-amber-300">FFF Round Results</h3>
-            <p className="mt-2 text-sm text-slate-200">No correct submissions were received in this round.</p>
-            <p className="mt-1 text-xs text-slate-400">The host can start a fresh round to get the next question.</p>
-            {rankedSubmissions.length > 0 && (
-              <div className="mt-4 space-y-1 text-left">
-                {rankedSubmissions.map((contestant) => (
-                  <div key={contestant.id} className="flex justify-between border-t border-white/10 px-2 py-1.5 text-xs">
-                    <span>{contestant.name}</span>
-                    <span className={contestant.last_fff_result?.is_correct ? 'text-emerald-300' : 'text-red-300'}>
-                      {contestant.last_fff_result?.is_correct ? 'CORRECT' : 'WRONG'} · {((contestant.last_fff_result?.time_taken_ms || 0) / 1000).toFixed(3)}s
-                    </span>
-                  </div>
-                ))}
-              </div>
-            )}
-          </div>
-        ) : isLeaderboardPhase && fffWinner ? (
+        {isLeaderboardPhase && fffWinner ? (
           /* WINNER ANNOUNCEMENT CELEBRATION STAGE */
           <motion.div
             initial={{ scale: 0.85, opacity: 0 }}
@@ -214,7 +180,7 @@ export const FFFStage: React.FC<FFFStageProps> = ({
                   >
                     <span className="text-[9px] text-gray-400 block">Step {idx + 1}</span>
                     <span className="text-amber-400 text-xs font-extrabold mr-1">{optKey}:</span>
-                    <BilingualText english={question.items[optKey]} hindi={question.items_hi?.[optKey]} className="text-[11px]" hindiClassName="text-[10px]" />
+                    <span className="truncate block text-[11px]">{question.items[optKey]}</span>
                   </div>
                 ))}
               </div>
@@ -222,23 +188,9 @@ export const FFFStage: React.FC<FFFStageProps> = ({
 
             <p className="text-[10px] md:text-xs text-gray-300 italic">
               {isHostPreview
-                ? 'Review all submissions, then invite the fastest correct contestant. The guest must accept before Hot Seat begins.'
-                : 'The host will invite the fastest correct contestant. Wait for your invitation.'}
+                ? 'Click "Call Winner to Hot Seat" on the right panel to begin the 7-question hot seat round.'
+                : 'Congratulations! You are heading to the Hot Seat with the host!'}
             </p>
-            <div className="mt-3 max-h-44 overflow-y-auto rounded-xl border border-cyan-500/30 bg-black/40 text-left">
-              <div className="sticky top-0 flex justify-between bg-[#081238] px-3 py-2 text-[10px] font-bold uppercase tracking-wide text-cyan-200">
-                <span>Contestant submissions</span><span>Result · Time</span>
-              </div>
-              {rankedSubmissions.map((contestant, index) => (
-                <div key={contestant.id} className="flex items-center justify-between gap-3 border-t border-white/5 px-3 py-1.5 text-xs">
-                  <span className="min-w-0 truncate text-slate-100">#{index + 1} {contestant.name}</span>
-                  <span className={`shrink-0 font-mono tabular-nums ${contestant.last_fff_result?.is_correct ? 'text-emerald-300' : 'text-red-300'}`}>
-                    {contestant.last_fff_result?.is_correct ? 'CORRECT' : 'WRONG'} · {((contestant.last_fff_result?.time_taken_ms || 0) / 1000).toFixed(3)}s
-                  </span>
-                </div>
-              ))}
-              {rankedSubmissions.length === 0 && <p className="px-3 py-2 text-xs text-slate-400">No submissions were received.</p>}
-            </div>
           </motion.div>
         ) : (
           /* ORDERING TILES VIEW */
@@ -255,7 +207,7 @@ export const FFFStage: React.FC<FFFStageProps> = ({
                     <span key={key} className="inline-flex items-center gap-1 bg-emerald-900 border border-emerald-400 px-1.5 py-0.2 rounded text-[10px] md:text-[11px]">
                       <span className="text-amber-300 font-extrabold">{i + 1}.</span>
                       <span className="text-white font-black bg-emerald-600 px-1 rounded">{key}</span>
-                      <BilingualText english={question.items[key]} hindi={question.items_hi?.[key]} className="max-w-[80px] text-emerald-100 text-[9px] md:text-[10px] font-semibold" hindiClassName="text-[8px]" />
+                      <span className="text-emerald-100 text-[9px] md:text-[10px] font-semibold truncate max-w-[80px]">{question.items[key]}</span>
                     </span>
                   ))}
                   <span className="text-emerald-400 font-black ml-1 text-sm">✓</span>
@@ -311,10 +263,10 @@ export const FFFStage: React.FC<FFFStageProps> = ({
                     </div>
 
                     {/* Item Text */}
-                    <span className={`min-w-0 font-semibold text-gray-100 whitespace-normal break-words ${
+                    <span className={`font-semibold text-gray-100 truncate ${
                       isHostPreview ? 'text-[11px] md:text-xs' : 'text-xs md:text-sm'
                     }`}>
-                      <BilingualText english={itemText} hindi={question.items_hi?.[optKey]} hindiClassName="text-[0.9em]" />
+                      {itemText}
                     </span>
                   </div>
 
@@ -371,20 +323,20 @@ export const FFFStage: React.FC<FFFStageProps> = ({
         {!isHostPreview && !hasSubmitted && phase === 'FFF_ACTIVE' ? (
           <div className="w-full flex items-center justify-between">
             <span className="text-xs text-slate-400">
-              {submitError || (timerSeconds <= 0 ? 'Time expired. Submissions closed.' : 'Arrange items 1 to 4 above, then submit immediately.')}
+              {timerSeconds <= 0 ? 'Time expired. Submissions closed.' : 'Arrange items 1 to 4 above, then submit immediately.'}
             </span>
             <button
               type="button"
-              disabled={timerSeconds <= 0 || submitting}
+              disabled={timerSeconds <= 0}
               onClick={handleSubmit}
               className={`${
                 timerSeconds <= 0
                   ? 'bg-slate-700 text-slate-400 cursor-not-allowed opacity-50'
-                  : submitting ? 'bg-emerald-800 text-emerald-100 cursor-wait' : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer'
+                  : 'bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold cursor-pointer'
               } text-sm px-6 py-2 rounded-lg shadow transition flex items-center gap-2`}
             >
               <Send className="w-4 h-4 stroke-[2.5]" />
-              <span>{timerSeconds <= 0 ? 'TIME EXPIRED' : submitting ? 'SAVING ORDER…' : 'LOCK & SUBMIT ORDER'}</span>
+              <span>{timerSeconds <= 0 ? 'TIME EXPIRED' : 'LOCK & SUBMIT ORDER'}</span>
             </button>
           </div>
         ) : !isHostPreview && hasSubmitted ? (

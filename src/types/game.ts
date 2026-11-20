@@ -10,7 +10,6 @@ export type DifficultyLevel =
   | 'expert';
 
 export type OptionKey = 'A' | 'B' | 'C' | 'D';
-export type QuestionLanguage = 'en' | 'hi';
 
 export interface Question {
   id: string;
@@ -19,13 +18,6 @@ export interface Question {
   difficulty: DifficultyLevel;
   category: string;
   question: string;
-  question_hi?: string;
-  options_hi?: {
-    A: string;
-    B: string;
-    C: string;
-    D: string;
-  };
   options: {
     A: string;
     B: string;
@@ -62,7 +54,7 @@ export interface RegularQuestion extends Question {
 export interface AudioQuestion extends Question {
   type: 'audio';
   audio_category?: 'indian_song' | 'funny_audio' | 'indian_song_instrumental';
-  audio_file: string;        // URL-encoded path to a song clip under /assets/questions/audio/song/
+  audio_file: string;        // path like /assets/questions/audio/song/song_clue_01.mp3
   audio_description?: string; // what the audio represents (private, host-only)
   replay_limit?: number;      // default 2
   clue_style?: string;
@@ -85,14 +77,7 @@ export type AnyQuestion = RegularQuestion | AudioQuestion | VisualQuestion;
 export interface FFFQuestion {
   id: string;
   question: string;
-  question_hi?: string;
   items: {
-    A: string;
-    B: string;
-    C: string;
-    D: string;
-  };
-  items_hi?: {
     A: string;
     B: string;
     C: string;
@@ -109,7 +94,6 @@ export type ContestantStatus =
   | 'ELIGIBLE_FOR_FFF'
   | 'IN_FFF'
   | 'FFF_WINNER'
-  | 'INVITED_TO_HOT_SEAT'
   | 'ON_HOT_SEAT'
   | 'COMPLETED'
   | 'ELIMINATED';
@@ -188,7 +172,7 @@ export interface GameState {
   phase: GamePhase;
   current_group: 1 | 2 | 3 | 4;
   active_contestant_id: string | null;
-  current_question_index: number; // 0 to 4 (Question 1 to 5)
+  current_question_index: number; // 0 to 6 (Question 1 to 7)
   current_fff_index: number; // Index into FFF question pool
   selected_option: OptionKey | null;
   is_locked: boolean;
@@ -197,7 +181,7 @@ export interface GameState {
   call_friend: CallFriendState;
   timer_seconds: number;
   timer_active: boolean;
-  timer_end_timestamp?: number | null;
+  timer_end_timestamp?: number;
   host_revealed_result: boolean;
   last_updated_at: number;
 }

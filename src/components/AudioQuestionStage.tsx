@@ -4,7 +4,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { OptionKey, GamePhase, Question } from '@/types/game';
 import { AnswerOption } from './AnswerOption';
-import { BilingualText } from './BilingualText';
 import {
   Play,
   Pause,
@@ -24,7 +23,6 @@ interface AudioQuestionStageProps {
   question: Question;
   phase: GamePhase;
   isHostPreview?: boolean;
-  canGuestAnswer?: boolean;
   selectedOption: OptionKey | null;
   isLocked: boolean;
   isRevealed: boolean;
@@ -37,7 +35,6 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
   question,
   phase,
   isHostPreview = false,
-  canGuestAnswer = false,
   selectedOption,
   isLocked,
   isRevealed,
@@ -46,7 +43,7 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
   onLockAnswer,
 }) => {
   const isSong = question.audio_category !== 'funny_audio';
-  const audioFile = question.audio_file ? encodeURI(question.audio_file) : '/assets/audio/questions/aud_q01.ogg';
+  const audioFile = question.audio_file || '/assets/audio/questions/aud_q01.ogg';
   const maxReplays = question.replay_limit || 2;
 
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -161,7 +158,7 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
             isHostPreview ? 'text-xs md:text-sm' : 'text-base md:text-xl'
           }`}
         >
-          <BilingualText english={question.question} hindi={question.question_hi} />
+          {question.question}
         </p>
       </div>
 
@@ -305,7 +302,7 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
           <span className="font-mono text-emerald-200 font-extrabold text-[11px] md:text-xs flex items-center gap-1.5">
             <span>CORRECT:</span>
             <strong className="text-white bg-emerald-600 px-2 py-0.5 rounded font-mono font-black">{question.correct_option}</strong>
-            <span className="text-amber-300 font-bold max-w-[200px]">(<BilingualText english={question.options[question.correct_option]} hindi={question.options_hi?.[question.correct_option]} />)</span>
+            <span className="text-amber-300 font-bold truncate max-w-[200px]">({question.options[question.correct_option]})</span>
             <span className="text-emerald-400 font-black">✓</span>
           </span>
         </div>
@@ -322,7 +319,6 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
             key={optKey}
             optionKey={optKey}
             text={question.options[optKey]}
-            textHindi={question.options_hi?.[optKey]}
             index={idx}
             isSelected={selectedOption === optKey}
             isLocked={isLocked}
@@ -330,9 +326,8 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
             isCorrect={optKey === question.correct_option}
             isHost={isHostPreview}
             isHostPreview={isHostPreview}
-            canSelect={canGuestAnswer}
             isEliminated={eliminatedOptions.includes(optKey)}
-            disabled={isLocked || (phase !== 'QUESTION_ACTIVE' && !(canGuestAnswer && phase === 'ANSWER_SELECTED'))}
+            disabled={isLocked || phase !== 'QUESTION_ACTIVE'}
             onClick={() => onSelectOption && onSelectOption(optKey)}
           />
         ))}
@@ -344,7 +339,7 @@ export const AudioQuestionStage: React.FC<AudioQuestionStageProps> = ({
           {selectedOption ? (
             <div className="inline-block bg-[#081238] border-2 border-amber-400/80 px-6 py-2 rounded-xl shadow-lg">
               <span className="text-amber-300 font-bold text-xs md:text-sm tracking-wide block uppercase">
-                ANSWER SELECTED BY HOST: OPTION {selectedOption} ({question.options[selectedOption]} / {question.options_hi?.[selectedOption] || question.options[selectedOption]})
+                ANSWER SELECTED BY HOST: OPTION {selectedOption} ({question.options[selectedOption]})
               </span>
               <span className="text-slate-300 text-[10px] md:text-xs tracking-wider uppercase mt-0.5 block">
                 {isLocked ? 'ANSWER CONFIRMED BY HOST • WAITING FOR NEXT QUESTION' : 'WAITING FOR HOST TO CONFIRM & PROCEED'}
