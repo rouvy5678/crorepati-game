@@ -427,7 +427,7 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
             )}
 
             {/* FFF Controls (When in FFF mode) */}
-            {false && gameState.phase.startsWith('FFF_') && currentFFFQuestion && (
+            {gameState.phase.startsWith('FFF_') && currentFFFQuestion && (
               <div className="space-y-1.5 bg-[#081238] p-2.5 rounded-xl border border-amber-500/30">
                 <div className="flex items-center justify-between">
                   <span className="text-[10px] font-bold uppercase tracking-wider text-cyan-300 block">
