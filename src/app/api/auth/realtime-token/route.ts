@@ -9,7 +9,13 @@ export async function GET(req: NextRequest) {
   try {
     const token = await createRealtimeAccessToken(session);
     return NextResponse.json({ token, expires_in: 120 }, { headers: { 'Cache-Control': 'no-store, private' } });
-  } catch {
+  } catch (error) {
+    // Keep secrets out of logs; preserve only the configuration error class
+    // needed to diagnose why this endpoint cannot issue Supabase JWTs.
+    const detail = error instanceof Error && error.message.startsWith('CONFIGURATION_ERROR:')
+      ? error.message
+      : 'JWT signing failed.';
+    console.error(`[Realtime Auth] ${detail}`);
     return NextResponse.json({ error: 'Realtime authentication is not configured.' }, { status: 503, headers: { 'Cache-Control': 'no-store' } });
   }
 }
