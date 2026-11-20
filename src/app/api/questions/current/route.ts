@@ -22,10 +22,10 @@ export async function GET(req: NextRequest) {
       return NextResponse.json({ success: true, question: null });
     }
 
-    const question = GameRepository.getCurrentQuestion(
+    const question = await GameRepository.getCurrentQuestion(
       active.assigned_set,
       state.current_question_index + 1,
-      isHost,
+      isHost || (state.is_revealed && state.host_revealed_result),
       state.current_fff_index
     );
 

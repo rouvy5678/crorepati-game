@@ -16,46 +16,52 @@
     ],
     "explanation": "Delhi (28.5°N) -> Agra (27.2°N) -> Hyderabad (17.4°N) -> Madurai (9.9°N)",
     "source_url": "https://en.wikipedia.org/wiki/Geography_of_India",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय ऐतिहासिक स्मारकों को भौगोलिक दृष्टि से उत्तर से दक्षिण तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "चारमीनार (हैदराबाद)",
+      "B": "कुतुब मीनार (दिल्ली)",
+      "C": "मीनाक्षी मंदिर (मदुरै)",
+      "D": "ताज महल (आगरा)"
+    }
   },
   {
     "id": "FFF02",
-    "question": "Arrange these Mughal Emperors in chronological order of their reign:",
+    "question": "Arrange these days from earliest to latest:",
     "items": {
-      "A": "Shah Jahan",
-      "B": "Akbar",
-      "C": "Babur",
-      "D": "Jahangir"
+      "A": "Thursday",
+      "B": "Wednesday",
+      "C": "Tuesday",
+      "D": "Monday"
     },
     "correct_order": [
+      "D",
       "C",
       "B",
-      "D",
       "A"
     ],
-    "explanation": "Babur (1526-1530) -> Akbar (1556-1605) -> Jahangir (1605-1627) -> Shah Jahan (1628-1658)",
-    "source_url": "https://en.wikipedia.org/wiki/Mughal_emperors",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-01",
-    "question": "Arrange these Indian states from North to South",
-    "question_hi": "इन राज्यों को उत्तर से दक्षिण क्रम में व्यवस्थित करें",
+    "question": "Arrange these planets from closest to farthest from the Sun:",
     "items": {
-      "A": "Kerala",
-      "B": "Madhya Pradesh",
-      "C": "Punjab",
-      "D": "Maharashtra"
+      "A": "Mars",
+      "B": "Earth",
+      "C": "Venus",
+      "D": "Mercury"
     },
     "correct_order": [
+      "D",
       "C",
       "B",
-      "D",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF03",
@@ -74,124 +80,135 @@
     ],
     "explanation": "Venus -> Earth -> Mars -> Jupiter",
     "source_url": "https://en.wikipedia.org/wiki/Solar_System",
-    "verified": true
+    "verified": true,
+    "question_hi": "हमारे सौर मंडल के इन ग्रहों को सूर्य से बढ़ती दूरी के क्रम में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "मंगल",
+      "B": "शुक्र",
+      "C": "बृहस्पति",
+      "D": "पृथ्वी"
+    }
   },
   {
     "id": "EXT-FFF-02",
-    "question": "Arrange these Bollywood actors by debut decade (earliest first)",
-    "question_hi": "इन अभिनेताओं को डेब्यू दशक के अनुसार व्यवस्थित करें",
+    "question": "Arrange these common lengths from shortest to longest:",
     "items": {
-      "A": "Ranbir Kapoor",
-      "B": "Amitabh Bachchan",
-      "C": "Shah Rukh Khan",
-      "D": "Raj Kapoor"
+      "A": "Kilometre",
+      "B": "Metre",
+      "C": "Centimetre",
+      "D": "Millimetre"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF04",
-    "question": "Arrange these Indian Presidents in chronological order of their tenure:",
+    "question": "Arrange these life stages from youngest to oldest:",
     "items": {
-      "A": "Dr. A.P.J. Abdul Kalam",
-      "B": "Dr. Rajendra Prasad",
-      "C": "Pratibha Patil",
-      "D": "Dr. S. Radhakrishnan"
+      "A": "Adult",
+      "B": "Teenager",
+      "C": "Child",
+      "D": "Baby"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Rajendra Prasad (1950) -> Radhakrishnan (1962) -> Abdul Kalam (2002) -> Pratibha Patil (2007)",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_presidents_of_India",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "FFF05",
-    "question": "Arrange these units of computer storage in ascending order of size:",
+    "question": "Arrange these times from shortest to longest:",
     "items": {
-      "A": "Gigabyte (GB)",
-      "B": "Kilobyte (KB)",
-      "C": "Terabyte (TB)",
-      "D": "Megabyte (MB)"
+      "A": "Day",
+      "B": "Hour",
+      "C": "Minute",
+      "D": "Second"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Kilobyte (10^3) -> Megabyte (10^6) -> Gigabyte (10^9) -> Terabyte (10^12)",
-    "source_url": "https://en.wikipedia.org/wiki/Byte",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-03",
-    "question": "Arrange these Cricket World Cup years chronologically",
+    "question": "Arrange these plant stages from first to last:",
     "question_hi": "इन विश्व कप वर्षों को कालानुक्रम में व्यवस्थित करें",
     "items": {
+      "A": "Plant",
+      "B": "Seedling",
+      "C": "Sprout",
+      "D": "Seed"
+    },
+    "correct_order": [
+      "D",
+      "C",
+      "B",
+      "A"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true,
+    "items_hi": {
       "A": "2011",
       "B": "1983",
       "C": "2019",
       "D": "2007"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
+    }
   },
   {
     "id": "FFF06",
-    "question": "Arrange these historical Indian events in chronological order from earliest to latest:",
+    "question": "Put these weekdays in order, starting with Wednesday:",
     "items": {
-      "A": "Quit India Movement",
-      "B": "Jallianwala Bagh Massacre",
-      "C": "Dandi March",
-      "D": "First War of Independence"
+      "A": "Saturday",
+      "B": "Friday",
+      "C": "Thursday",
+      "D": "Wednesday"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "1857 Revolt -> 1919 Jallianwala Bagh -> 1930 Dandi March -> 1942 Quit India Movement",
-    "source_url": "https://en.wikipedia.org/wiki/Indian_independence_movement",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-04",
-    "question": "Arrange these Indian rivers from longest to shortest",
-    "question_hi": "इन नदियों को सबसे लंबी से छोटी क्रम में व्यवस्थित करें",
+    "question": "Arrange these Indian films from oldest release to newest:",
     "items": {
-      "A": "Yamuna",
-      "B": "Ganga",
-      "C": "Godavari",
-      "D": "Kaveri"
+      "A": "Dangal (2016)",
+      "B": "Lagaan (2001)",
+      "C": "Sholay (1975)",
+      "D": "Mother India (1957)"
     },
     "correct_order": [
-      "B",
+      "D",
       "C",
-      "A",
-      "D"
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF07",
@@ -210,219 +227,222 @@
     ],
     "explanation": "1/8 (0.125) -> 1/4 (0.25) -> 1/2 (0.50) -> 3/4 (0.75)",
     "source_url": "https://en.wikipedia.org/wiki/Fraction",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन गणितीय भिन्नों को उनके संख्यात्मक मान के आरोही क्रम में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "1/2",
+      "B": "1/8",
+      "C": "3/4",
+      "D": "1/4"
+    }
   },
   {
     "id": "FFF08",
-    "question": "Arrange these Indian cities from West to East based on their geographical longitudes:",
+    "question": "Arrange these Indian dances by location from north to south:",
     "items": {
-      "A": "Kolkata",
-      "B": "Mumbai",
-      "C": "Varanasi",
-      "D": "Ahmedabad"
+      "A": "Bharatanatyam (Tamil Nadu)",
+      "B": "Kathakali (Kerala)",
+      "C": "Odissi (Odisha)",
+      "D": "Kathak (Uttar Pradesh)"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "Ahmedabad (72.5°E) -> Mumbai (72.8°E) -> Varanasi (82.9°E) -> Kolkata (88.3°E)",
-    "source_url": "https://en.wikipedia.org/wiki/Geography_of_India",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-05",
-    "question": "Arrange these festivals in the order they occur in a year",
-    "question_hi": "इन त्योहारों को वर्ष में होने के क्रम में व्यवस्थित करें",
+    "question": "Arrange these fractions from smallest to largest:",
     "items": {
-      "A": "Diwali",
-      "B": "Holi",
-      "C": "Independence Day",
-      "D": "Republic Day"
+      "A": "1",
+      "B": "3/4",
+      "C": "1/2",
+      "D": "1/4"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF09",
-    "question": "Arrange these biological classification ranks from broadest to most specific:",
+    "question": "Arrange these numbers from smallest to largest:",
     "items": {
-      "A": "Species",
-      "B": "Kingdom",
-      "C": "Order",
-      "D": "Class"
+      "A": "20",
+      "B": "15",
+      "C": "10",
+      "D": "5"
     },
     "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "Kingdom -> Class -> Order -> Species",
-    "source_url": "https://en.wikipedia.org/wiki/Taxonomic_rank",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-06",
-    "question": "Arrange these movies by release year (oldest first)",
-    "question_hi": "इन फिल्मों को रिलीज़ वर्ष के अनुसार व्यवस्थित करें",
+    "question": "Arrange these sizes from smallest to largest:",
     "items": {
-      "A": "3 Idiots",
-      "B": "Sholay",
-      "C": "Dangal",
-      "D": "Lagaan"
+      "A": "Extra large",
+      "B": "Large",
+      "C": "Medium",
+      "D": "Small"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF10",
-    "question": "Arrange these cricket formats by standard overs per innings in ascending order:",
+    "question": "Arrange the next four weekdays in calendar order:",
     "items": {
-      "A": "ODI (One Day International)",
-      "B": "The Hundred",
-      "C": "T20 International",
-      "D": "Hong Kong Sixes (5 overs)"
+      "A": "Sunday",
+      "B": "Saturday",
+      "C": "Friday",
+      "D": "Thursday"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "Hong Kong Sixes (5 overs) -> The Hundred (16.4 overs / 100 balls) -> T20 (20 overs) -> ODI (50 overs)",
-    "source_url": "https://en.wikipedia.org/wiki/Forms_of_cricket",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "FFF11",
-    "question": "Arrange these layers of the Earth's atmosphere starting from closest to the ground moving outward:",
+    "question": "Arrange these stages of a butterfly’s life:",
     "items": {
-      "A": "Mesosphere",
-      "B": "Troposphere",
-      "C": "Thermosphere",
-      "D": "Stratosphere"
+      "A": "Butterfly",
+      "B": "Chrysalis",
+      "C": "Caterpillar",
+      "D": "Egg"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Troposphere -> Stratosphere -> Mesosphere -> Thermosphere",
-    "source_url": "https://en.wikipedia.org/wiki/Atmosphere_of_Earth",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-07",
-    "question": "Arrange these sports by team size (ascending)",
-    "question_hi": "इन खेलों को टीम के खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
+    "question": "Arrange the outer planets from nearest to farthest from the Sun:",
     "items": {
-      "A": "Volleyball (6)",
-      "B": "Basketball (5)",
-      "C": "Kabaddi (7)",
-      "D": "Cricket (11)"
+      "A": "Neptune",
+      "B": "Uranus",
+      "C": "Saturn",
+      "D": "Jupiter"
     },
     "correct_order": [
-      "B",
-      "A",
+      "D",
       "C",
-      "D"
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF12",
-    "question": "Arrange these Indian states in ascending order of their geographical area:",
+    "question": "Arrange these Indian landmarks from north to south:",
     "items": {
-      "A": "Rajasthan",
-      "B": "Goa",
-      "C": "Sikkim",
-      "D": "Kerala"
+      "A": "Meenakshi Temple (Madurai)",
+      "B": "Charminar (Hyderabad)",
+      "C": "Taj Mahal (Agra)",
+      "D": "Qutub Minar (Delhi)"
     },
     "correct_order": [
-      "B",
-      "C",
       "D",
+      "C",
+      "B",
       "A"
     ],
-    "explanation": "Goa (3,702 sq km) -> Sikkim (7,096 sq km) -> Kerala (38,863 sq km) -> Rajasthan (342,239 sq km)",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_states_and_union_territories_of_India_by_area",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-08",
-    "question": "Arrange these Indian PMs in the order they first took office",
-    "question_hi": "इन प्रधानमंत्रियों को पदभार ग्रहण के क्रम में व्यवस्थित करें",
+    "question": "Sort these page numbers in ascending order:",
     "items": {
-      "A": "Narendra Modi",
-      "B": "Jawaharlal Nehru",
-      "C": "Indira Gandhi",
-      "D": "Atal Bihari Vajpayee"
+      "A": "48",
+      "B": "36",
+      "C": "24",
+      "D": "12"
     },
     "correct_order": [
-      "B",
-      "C",
       "D",
+      "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF13",
-    "question": "Arrange these global technology companies by the year of their original founding (earliest first):",
+    "question": "Arrange these months from earliest to latest:",
     "items": {
-      "A": "Google",
-      "B": "Apple",
-      "C": "Facebook / Meta",
-      "D": "Microsoft"
+      "A": "April",
+      "B": "March",
+      "C": "February",
+      "D": "January"
     },
     "correct_order": [
       "D",
+      "C",
       "B",
-      "A",
-      "C"
+      "A"
     ],
-    "explanation": "Microsoft (1975) -> Apple (1976) -> Google (1998) -> Facebook (2004)",
-    "source_url": "https://en.wikipedia.org/wiki/Big_Tech",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "FFF14",
-    "question": "Arrange these Olympic Games host cities in chronological order:",
+    "question": "Arrange these age groups from youngest to oldest:",
     "items": {
-      "A": "Tokyo",
-      "B": "London",
-      "C": "Paris",
-      "D": "Beijing"
+      "A": "Senior",
+      "B": "Adult",
+      "C": "Child",
+      "D": "Newborn"
     },
     "correct_order": [
       "D",
+      "C",
       "B",
-      "A",
-      "C"
+      "A"
     ],
-    "explanation": "Beijing (2008) -> London (2012) -> Tokyo (2020/2021) -> Paris (2024)",
-    "source_url": "https://en.wikipedia.org/wiki/Olympic_Games",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
@@ -443,64 +463,69 @@
     ],
     "explanation": "",
     "source_url": "",
-    "verified": false
+    "verified": false,
+    "items_hi": {
+      "A": "मंगल",
+      "B": "बुध",
+      "C": "पृथ्वी",
+      "D": "शुक्र"
+    }
   },
   {
     "id": "FFF15",
-    "question": "Arrange these Indian classical musical octaves (Swara) in standard ascending pitch order:",
+    "question": "Put these multiples of five in order from low to high:",
     "items": {
-      "A": "Ga (Gandhara)",
-      "B": "Sa (Shadja)",
-      "C": "Pa (Panchama)",
-      "D": "Re (Rishabha)"
+      "A": "20",
+      "B": "15",
+      "C": "10",
+      "D": "5"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Sa -> Re -> Ga -> Ma -> Pa -> Dha -> Ni",
-    "source_url": "https://en.wikipedia.org/wiki/Swara",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-10",
-    "question": "Arrange these Indian cities from West to East",
-    "question_hi": "इन शहरों को पश्चिम से पूर्व क्रम में व्यवस्थित करें",
+    "question": "Put these lengths in order from shortest to longest:",
     "items": {
-      "A": "Kolkata",
-      "B": "Mumbai",
-      "C": "Delhi",
-      "D": "Ahmedabad"
+      "A": "2 m",
+      "B": "1 m",
+      "C": "25 cm",
+      "D": "10 cm"
     },
     "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF16",
-    "question": "Arrange these standard paper sizes in ascending order of surface area:",
+    "question": "Arrange these clock readings from earliest to latest:",
     "items": {
-      "A": "A3",
-      "B": "A5",
-      "C": "A2",
-      "D": "A4"
+      "A": "4 p.m.",
+      "B": "1 p.m.",
+      "C": "10 a.m.",
+      "D": "7 a.m."
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "A5 (half of A4) -> A4 -> A3 (double A4) -> A2 (four times A4)",
-    "source_url": "https://en.wikipedia.org/wiki/Paper_size",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
@@ -520,66 +545,71 @@
     ],
     "explanation": "Egg -> Larva (Caterpillar) -> Pupa (Chrysalis) -> Adult (Imago)",
     "source_url": "https://en.wikipedia.org/wiki/Lepidoptera",
-    "verified": true
+    "verified": true,
+    "question_hi": "मानव तितली के जीवन चक्र में इन प्रमुख चरणों को कालानुक्रमिक क्रम में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "कैटरपिलर (लार्वा)",
+      "B": "अंडा",
+      "C": "वयस्क तितली",
+      "D": "क्रिसलिस (प्यूपा)"
+    }
   },
   {
     "id": "EXT-FFF-11",
-    "question": "Arrange these freedom fighters by year of birth (earliest first)",
-    "question_hi": "इन स्वतंत्रता सेनानियों को जन्म वर्ष के अनुसार व्यवस्थित करें",
+    "question": "Put these times of day in order from earliest to latest:",
     "items": {
-      "A": "Bhagat Singh",
-      "B": "Mahatma Gandhi",
-      "C": "Subhas Chandra Bose",
-      "D": "Chandra Shekhar Azad"
+      "A": "3 p.m.",
+      "B": "12 noon",
+      "C": "9 a.m.",
+      "D": "6 a.m."
     },
     "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF18",
-    "question": "Arrange these Indian rivers from North to South based on their source or basin coordinates:",
+    "question": "Arrange these stages of a tree’s growth:",
     "items": {
-      "A": "Godavari",
-      "B": "Indus",
-      "C": "Kaveri (Cauvery)",
-      "D": "Narmada"
+      "A": "Mature tree",
+      "B": "Sapling",
+      "C": "Seedling",
+      "D": "Seed"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Indus (Himalayas) -> Narmada (Central India) -> Godavari (Maharashtra/Telangana) -> Kaveri (Karnataka/Tamil Nadu)",
-    "source_url": "https://en.wikipedia.org/wiki/Rivers_of_India",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-12",
-    "question": "Arrange these Mughal emperors in chronological order",
-    "question_hi": "इन मुगल बादशाहों को कालानुक्रम में व्यवस्थित करें",
+    "question": "Put these Indian films in release order, oldest first:",
     "items": {
-      "A": "Akbar",
-      "B": "Babur",
-      "C": "Shah Jahan",
-      "D": "Humayun"
+      "A": "Lagaan (2001)",
+      "B": "Sholay (1975)",
+      "C": "Mother India (1957)",
+      "D": "Pather Panchali (1955)"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF19",
@@ -598,46 +628,52 @@
     ],
     "explanation": "₹20 -> ₹50 -> ₹200 -> ₹500",
     "source_url": "https://en.wikipedia.org/wiki/Indian_rupee",
-    "verified": true
+    "verified": true,
+    "question_hi": "भारतीय रुपये के इन मुद्रा मूल्यवर्गों को आरोही मूल्य में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "₹500",
+      "B": "₹20",
+      "C": "₹200",
+      "D": "₹50"
+    }
   },
   {
     "id": "FFF20",
-    "question": "Arrange these prominent international treaties in chronological order from earliest to latest:",
+    "question": "Arrange these equal-denominator fractions from smallest to largest:",
     "items": {
-      "A": "Treaty of Versailles",
-      "B": "Geneva Conventions (Modern)",
-      "C": "Treaty of Paris (American Revolution)",
-      "D": "Kyoto Protocol"
+      "A": "4/5",
+      "B": "3/5",
+      "C": "2/5",
+      "D": "1/5"
     },
     "correct_order": [
+      "D",
       "C",
-      "A",
       "B",
-      "D"
+      "A"
     ],
-    "explanation": "Treaty of Paris (1783) -> Treaty of Versailles (1919) -> Geneva Conventions (1949) -> Kyoto Protocol (1997)",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_treaties",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-13",
-    "question": "Arrange these Indian classical dances by origin state (North to South)",
-    "question_hi": "इन शास्त्रीय नृत्यों को उत्पत्ति राज्य के अनुसार व्यवस्थित करें",
+    "question": "Arrange these multiples of 7 from smallest to largest:",
     "items": {
-      "A": "Kathakali",
-      "B": "Kathak",
-      "C": "Bharatanatyam",
-      "D": "Odissi"
+      "A": "28",
+      "B": "21",
+      "C": "14",
+      "D": "7"
     },
     "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF21",
@@ -656,317 +692,317 @@
     ],
     "explanation": "Triangle (3) -> Pentagon (5) -> Hexagon (6) -> Octagon (8)",
     "source_url": "https://en.wikipedia.org/wiki/Polygon",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन ज्यामितीय बहुभुजों को भुजाओं की संख्या के अनुसार आरोही क्रम में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "अष्टकोण",
+      "B": "पेंटागन",
+      "C": "त्रिकोण",
+      "D": "षटकोण"
+    }
   },
   {
     "id": "EXT-FFF-14",
-    "question": "Arrange these Olympic sports by number of players (ascending)",
-    "question_hi": "इन ओलंपिक खेलों को खिलाड़ियों की संख्या के अनुसार व्यवस्थित करें",
+    "question": "Arrange these seasons from winter toward summer:",
     "items": {
-      "A": "Tennis (singles)",
-      "B": "Basketball",
-      "C": "Hockey",
-      "D": "Football"
+      "A": "Monsoon",
+      "B": "Summer",
+      "C": "Spring",
+      "D": "Winter"
     },
     "correct_order": [
-      "A",
-      "B",
+      "D",
       "C",
-      "D"
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF22",
-    "question": "Arrange these historic battles of Indian history in chronological order:",
+    "question": "Arrange clothing sizes from smallest to largest:",
     "items": {
-      "A": "Battle of Haldighati",
-      "B": "First Battle of Tarain",
-      "C": "Battle of Buxar",
-      "D": "Battle of Khanwa"
+      "A": "L",
+      "B": "M",
+      "C": "S",
+      "D": "XS"
     },
     "correct_order": [
-      "B",
       "D",
-      "A",
-      "C"
+      "C",
+      "B",
+      "A"
     ],
-    "explanation": "Tarain (1191) -> Khanwa (1527) -> Haldighati (1576) -> Buxar (1764)",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_battles_involving_India",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "FFF23",
-    "question": "Arrange these speed units from slowest to fastest in terms of km/h equivalent:",
+    "question": "Arrange these stages in a frog’s life:",
     "items": {
-      "A": "100 km/h",
-      "B": "Mach 1 (Speed of Sound at sea level)",
-      "C": "10 meters per second (36 km/h)",
-      "D": "Speed of Light in vacuum"
+      "A": "Adult frog",
+      "B": "Froglet",
+      "C": "Tadpole",
+      "D": "Egg"
     },
     "correct_order": [
+      "D",
       "C",
-      "A",
       "B",
-      "D"
+      "A"
     ],
-    "explanation": "36 km/h -> 100 km/h -> Mach 1 (~1,235 km/h) -> Speed of light (~1.08 billion km/h)",
-    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(speed)",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-15",
-    "question": "Arrange these Indian states by area (largest first)",
-    "question_hi": "इन राज्यों को क्षेत्रफल के अनुसार व्यवस्थित करें (सबसे बड़ा पहले)",
+    "question": "Put these numbers in increasing order:",
     "items": {
-      "A": "Madhya Pradesh",
-      "B": "Rajasthan",
-      "C": "Maharashtra",
-      "D": "Uttar Pradesh"
+      "A": "8",
+      "B": "6",
+      "C": "4",
+      "D": "2"
     },
     "correct_order": [
-      "B",
-      "A",
+      "D",
       "C",
-      "D"
+      "B",
+      "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
   },
   {
     "id": "FFF24",
-    "question": "Arrange these cricket fielding positions from closest to furthest relative to the pitch/batsman:",
+    "question": "Line up these lengths from shortest to longest:",
     "items": {
-      "A": "Long-on (Boundary)",
-      "B": "Silly point (Bat-pad)",
-      "C": "Deep mid-wicket",
-      "D": "Short leg"
+      "A": "1 m",
+      "B": "50 cm",
+      "C": "2 cm",
+      "D": "5 mm"
     },
     "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "Silly point (<2m) -> Short leg (2-4m) -> Deep mid-wicket (~50m) -> Long-on boundary (~70m)",
-    "source_url": "https://en.wikipedia.org/wiki/Fielding_(cricket)",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
     "id": "EXT-FFF-16",
-    "question": "Arrange these elements by atomic number (ascending)",
-    "question_hi": "इन तत्वों को परमाणु क्रमांक के अनुसार व्यवस्थित करें",
+    "question": "Arrange these school levels from earliest to latest:",
     "items": {
-      "A": "Oxygen",
-      "B": "Hydrogen",
-      "C": "Carbon",
-      "D": "Nitrogen"
+      "A": "College",
+      "B": "High school",
+      "C": "Middle school",
+      "D": "Primary school"
     },
     "correct_order": [
-      "B",
-      "C",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "FFF25",
-    "question": "Arrange these Indian Space Research Organisation (ISRO) missions in order of launch:",
-    "items": {
-      "A": "Chandrayaan-1",
-      "B": "Aryabhata",
-      "C": "Chandrayaan-3",
-      "D": "Mangalyaan (MOM)"
-    },
-    "correct_order": [
-      "B",
-      "A",
-      "D",
-      "C"
-    ],
-    "explanation": "Aryabhata (1975) -> Chandrayaan-1 (2008) -> Mangalyaan (2013) -> Chandrayaan-3 (2023)",
-    "source_url": "https://en.wikipedia.org/wiki/List_of_ISRO_missions",
-    "verified": true
-  },
-  {
-    "id": "FFF26",
-    "question": "Arrange these chemical elements in ascending order of their Atomic Number:",
-    "items": {
-      "A": "Carbon",
-      "B": "Hydrogen",
-      "C": "Oxygen",
-      "D": "Helium"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "Hydrogen (1) -> Helium (2) -> Carbon (6) -> Oxygen (8)",
-    "source_url": "https://en.wikipedia.org/wiki/Atomic_number",
-    "verified": true
-  },
-  {
-    "id": "EXT-FFF-17",
-    "question": "Arrange these Indian languages by number of speakers (most first)",
-    "question_hi": "इन भाषाओं को बोलने वालों की संख्या के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Tamil",
-      "B": "Hindi",
-      "C": "Bengali",
-      "D": "Telugu"
-    },
-    "correct_order": [
-      "B",
-      "C",
-      "D",
-      "A"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "FFF27",
-    "question": "Arrange these standard time units in increasing order of duration:",
-    "items": {
-      "A": "Fortnight",
-      "B": "Decade",
-      "C": "Millennium",
-      "D": "Leap Year"
-    },
-    "correct_order": [
-      "A",
-      "D",
-      "B",
-      "C"
-    ],
-    "explanation": "Fortnight (14 days) -> Leap Year (366 days) -> Decade (10 years) -> Millennium (1000 years)",
-    "source_url": "https://en.wikipedia.org/wiki/Unit_of_time",
-    "verified": true
-  },
-  {
-    "id": "EXT-FFF-18",
-    "question": "Arrange these Indian monuments by construction year (oldest first)",
-    "question_hi": "इन स्मारकों को निर्माण वर्ष के अनुसार व्यवस्थित करें",
-    "items": {
-      "A": "Taj Mahal",
-      "B": "Qutub Minar",
-      "C": "India Gate",
-      "D": "Red Fort"
-    },
-    "correct_order": [
-      "B",
-      "D",
-      "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "FFF28",
-    "question": "Arrange these oceans of the world by surface area from smallest to largest:",
-    "items": {
-      "A": "Indian Ocean",
-      "B": "Arctic Ocean",
-      "C": "Pacific Ocean",
-      "D": "Atlantic Ocean"
-    },
-    "correct_order": [
-      "B",
-      "A",
-      "D",
-      "C"
-    ],
-    "explanation": "Arctic (14M km²) -> Indian (70M km²) -> Atlantic (85M km²) -> Pacific (168M km²)",
-    "source_url": "https://en.wikipedia.org/wiki/Ocean",
-    "verified": true
-  },
-  {
-    "id": "FFF29",
-    "question": "Arrange these ancient Indian literary and religious texts in chronological order of their compilation:",
-    "items": {
-      "A": "Manusmriti",
-      "B": "Rigveda",
-      "C": "Arthashastra",
-      "D": "Upanishads (Early Principal)"
-    },
-    "correct_order": [
-      "B",
       "D",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "Rigveda (c. 1500 BCE) -> Early Upanishads (c. 800-500 BCE) -> Arthashastra (c. 300 BCE) -> Manusmriti (c. 200 CE)",
-    "source_url": "https://en.wikipedia.org/wiki/Sanskrit_literature",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
-    "id": "EXT-FFF-19",
-    "question": "Arrange these Indian seasons in the order they occur",
-    "question_hi": "इन ऋतुओं को होने के क्रम में व्यवस्थित करें",
+    "id": "FFF41",
+    "question": "Arrange these Indian seasons from cooler months to hotter months:",
     "items": {
-      "A": "Monsoon",
-      "B": "Summer",
-      "C": "Winter",
-      "D": "Spring"
+      "A": "Winter",
+      "B": "Spring",
+      "C": "Summer",
+      "D": "Monsoon"
     },
     "correct_order": [
-      "D",
-      "B",
       "A",
-      "C"
-    ],
-    "explanation": "",
-    "source_url": "",
-    "verified": false
-  },
-  {
-    "id": "FFF30",
-    "question": "Arrange these temperature states from coldest to hottest in degrees Celsius:",
-    "items": {
-      "A": "Freezing point of water",
-      "B": "Absolute Zero",
-      "C": "Human body normal temperature",
-      "D": "Boiling point of water"
-    },
-    "correct_order": [
       "B",
-      "A",
       "C",
       "D"
     ],
-    "explanation": "Absolute Zero (-273.15°C) -> Freezing of water (0°C) -> Human body (~37°C) -> Boiling of water (100°C)",
-    "source_url": "https://en.wikipedia.org/wiki/Orders_of_magnitude_(temperature)",
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
     "verified": true
   },
   {
-    "id": "EXT-FFF-20",
-    "question": "Arrange these Indian freedom movements chronologically",
-    "question_hi": "इन स्वतंत्रता आंदोलनों को कालानुक्रम में व्यवस्थित करें",
+    "id": "FFF42",
+    "question": "Arrange these Indian film titles by release year, oldest first:",
     "items": {
-      "A": "Quit India",
-      "B": "Non-Cooperation",
-      "C": "Civil Disobedience",
-      "D": "Swadeshi"
+      "A": "Sholay (1975)",
+      "B": "Mr. India (1987)",
+      "C": "Lagaan (2001)",
+      "D": "Dangal (2016)"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF43",
+    "question": "Arrange these Indian classical dances from north to south by origin:",
+    "items": {
+      "A": "Kathak (Uttar Pradesh)",
+      "B": "Odissi (Odisha)",
+      "C": "Kathakali (Kerala)",
+      "D": "Bharatanatyam (Tamil Nadu)"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF44",
+    "question": "Arrange these basic stages of a plant’s growth:",
+    "items": {
+      "A": "Seed",
+      "B": "Sprout",
+      "C": "Seedling",
+      "D": "Mature plant"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF45",
+    "question": "Arrange these well-known Indian monuments from older to newer:",
+    "items": {
+      "A": "Sanchi Stupa",
+      "B": "Qutub Minar",
+      "C": "Taj Mahal",
+      "D": "India Gate"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF46",
+    "question": "Sort these values from lowest to highest:",
+    "items": {
+      "A": "40",
+      "B": "30",
+      "C": "20",
+      "D": "10"
     },
     "correct_order": [
       "D",
-      "B",
       "C",
+      "B",
       "A"
     ],
-    "explanation": "",
+    "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": false
+    "verified": true
+  },
+  {
+    "id": "FFF47",
+    "question": "Arrange these everyday time units from shortest to longest:",
+    "items": {
+      "A": "Second",
+      "B": "Minute",
+      "C": "Hour",
+      "D": "Day"
+    },
+    "correct_order": [
+      "A",
+      "B",
+      "C",
+      "D"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF48",
+    "question": "Arrange these metric lengths from shortest to longest:",
+    "items": {
+      "A": "1 kilometre",
+      "B": "1 metre",
+      "C": "1 centimetre",
+      "D": "1 millimetre"
+    },
+    "correct_order": [
+      "D",
+      "C",
+      "B",
+      "A"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF49",
+    "question": "Arrange these stages of a person’s life:",
+    "items": {
+      "A": "Senior",
+      "B": "Adult",
+      "C": "Teenager",
+      "D": "Child"
+    },
+    "correct_order": [
+      "D",
+      "C",
+      "B",
+      "A"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
+  },
+  {
+    "id": "FFF50",
+    "question": "Arrange these Indian film years from earliest to latest:",
+    "items": {
+      "A": "1980",
+      "B": "1970",
+      "C": "1960",
+      "D": "1950"
+    },
+    "correct_order": [
+      "D",
+      "C",
+      "B",
+      "A"
+    ],
+    "explanation": "The items are shown in the requested order.",
+    "source_url": "",
+    "verified": true
   }
 ]

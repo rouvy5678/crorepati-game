@@ -3,12 +3,14 @@
 
 import React from 'react';
 import { motion } from 'framer-motion';
+import { BilingualText } from './BilingualText';
 
 interface QuestionPanelProps {
   questionNumber: number;
   category: string;
   difficulty: string;
   questionText: string;
+  hindiQuestionText?: string;
   isHostPreview?: boolean;
 }
 
@@ -17,6 +19,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
   category,
   difficulty,
   questionText,
+  hindiQuestionText,
   isHostPreview = false,
 }) => {
   return (
@@ -40,7 +43,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
         {/* Top Broadcast Telemetry Pill Row */}
         <div className={`flex items-center justify-between gap-2 font-bold tracking-wider uppercase ${isHostPreview ? 'mb-1 text-[9px]' : 'mb-2 text-[10px] md:text-xs'}`}>
           <span className="bg-[#04081c] border border-amber-400/70 text-amber-300 px-2.5 py-0.2 rounded-full shadow">
-            ❖ QUESTION {questionNumber} OF 7
+            ❖ QUESTION {questionNumber} OF 5
           </span>
 
           <span className="bg-blue-950/80 border border-cyan-400/50 px-2.5 py-0.2 rounded-full text-cyan-200 truncate max-w-[180px]">
@@ -56,7 +59,7 @@ export const QuestionPanel: React.FC<QuestionPanelProps> = ({
         <p className={`text-white font-medium tracking-wide drop-shadow-md select-text leading-snug ${
           isHostPreview ? 'text-xs md:text-sm lg:text-base' : 'text-base md:text-xl lg:text-2xl leading-relaxed'
         }`}>
-          {questionText}
+          <BilingualText english={questionText} hindi={hindiQuestionText} />
         </p>
 
         {/* Symmetrical Left and Right Diamond Accents */}

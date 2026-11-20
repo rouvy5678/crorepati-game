@@ -5,16 +5,19 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { OptionKey } from '@/types/game';
 import { Check, X, Lock } from 'lucide-react';
+import { BilingualText } from './BilingualText';
 
 interface AnswerOptionProps {
   optionKey: OptionKey;
   text: string;
+  textHindi?: string;
   index: number;
   isSelected: boolean;
   isLocked: boolean;
   isRevealed: boolean;
   isCorrect?: boolean;
   isHost?: boolean;
+  canSelect?: boolean;
   isHostPreview?: boolean;
   isEliminated?: boolean;
   disabled?: boolean;
@@ -24,12 +27,14 @@ interface AnswerOptionProps {
 export const AnswerOption: React.FC<AnswerOptionProps> = ({
   optionKey,
   text,
+  textHindi,
   index,
   isSelected,
   isLocked,
   isRevealed,
   isCorrect = false,
   isHost = false,
+  canSelect = false,
   isHostPreview = false,
   isEliminated = false,
   disabled = false,
@@ -105,13 +110,13 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
       {/* Main Interactive Option Plate (Non-interactive for Guest!) */}
       <motion.button
         type="button"
-        disabled={!isHost || disabled || isLocked}
+        disabled={(!isHost && !canSelect) || disabled || isLocked}
         onClick={onClick}
-        whileHover={isHost && !disabled && !isLocked ? { scale: 1.015 } : undefined}
-        whileTap={isHost && !disabled && !isLocked ? { scale: 0.985 } : undefined}
+        whileHover={(isHost || canSelect) && !disabled && !isLocked ? { scale: 1.015 } : undefined}
+        whileTap={(isHost || canSelect) && !disabled && !isLocked ? { scale: 0.985 } : undefined}
         transition={{ type: 'spring', stiffness: 400, damping: 25 }}
         className={`group relative w-full text-left rounded-xl border-2 ${outerBorder} ${innerBg} ${glowStyle} transition-all duration-200 overflow-hidden flex items-center justify-between z-10 ${
-          isHost ? 'cursor-pointer' : 'cursor-default pointer-events-none'
+          (isHost || canSelect) ? 'cursor-pointer' : 'cursor-default pointer-events-none'
         } ${isHostPreview ? 'px-2 py-1 md:py-1.5 min-h-[36px]' : 'px-3 md:px-4 py-2.5 md:py-3.5 min-h-[50px]'}`}
       >
         {/* Subtle Top Metallic Glint Line */}
@@ -129,11 +134,11 @@ export const AnswerOption: React.FC<AnswerOptionProps> = ({
           </div>
 
           {/* Option Text with Diamond bullet prefix */}
-          <span className={`tracking-wide leading-snug truncate ${textClass} ${
+          <span className={`flex min-w-0 items-start gap-1 tracking-wide leading-snug whitespace-normal break-words ${textClass} ${
             isHostPreview ? 'text-[11px] md:text-xs font-semibold' : 'text-xs md:text-base'
           }`}>
-            <span className="text-amber-400 font-bold mr-1">❖</span>
-            {text}
+            <span className="shrink-0 text-amber-400 font-bold">❖</span>
+            <BilingualText english={text} hindi={textHindi} hindiClassName="text-[0.9em]" />
           </span>
         </div>
 

@@ -18,20 +18,10 @@ export async function POST(req: NextRequest) {
     const fffIndex = Number(body.fff_index || 0);
     const groupNumber = Number(body.group_number || 1);
 
-    if (session.phase !== 'FFF_ANNOUNCEMENT' && session.phase !== 'FFF_LOCKED' && session.phase !== 'LOBBY') {
+    if (session.phase !== 'FFF_ANNOUNCEMENT') {
       return NextResponse.json({ success: false, error: 'FFF cannot be started in the current game phase.' }, { status: 409 });
     }
     const result = await GameRepository.startFFFRound(roomPin, fffIndex, groupNumber);
-
-    // Update room phase to FFF_ACTIVE
-    await GameRepository.updateRoomState(roomPin, {
-      phase: 'FFF_ACTIVE',
-      current_fff_index: fffIndex,
-      current_group: groupNumber as any,
-      timer_seconds: 30,
-      timer_active: true,
-      timer_end_timestamp: result.serverDeadline,
-    });
 
     return NextResponse.json({
       success: true,

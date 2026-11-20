@@ -23,6 +23,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   const [realtimeStatus, setRealtimeStatus] = useState(syncEngine.getRealtimeStatus());
   const [acceptingHotSeat, setAcceptingHotSeat] = useState(false);
   const [hotSeatError, setHotSeatError] = useState('');
+  const [fffSubmitError, setFffSubmitError] = useState('');
 
   useEffect(() => {
     const unsub = syncEngine.subscribe((state, conts) => {
@@ -48,7 +49,11 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   // Handlers
   // Note: During Hot Seat, guests are strictly VIEW-ONLY. Host selects and confirms all answers.
   const handleFFFSubmit = (order: OptionKey[]) => {
-    syncEngine.guestSubmitFFF(order, me.id);
+    setFffSubmitError('');
+    return syncEngine.guestSubmitFFF(order, me.id).then((accepted) => {
+      if (!accepted) setFffSubmitError('Order was not registered. Please submit again while the round is open.');
+      return accepted;
+    });
   };
 
   const acceptHotSeatInvitation = async () => {
@@ -59,6 +64,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
       const response = await fetch('/api/fff/accept', { method: 'POST', credentials: 'same-origin' });
       const result = await response.json();
       if (!response.ok || !result.success) throw new Error(result.error || 'Could not accept the invitation.');
+      syncEngine.applyServerRoomSnapshot(result.state as GameState, result.contestants as Contestant[]);
     } catch (error) {
       setHotSeatError(error instanceof Error ? error.message : 'Could not accept the invitation.');
     } finally {
@@ -67,10 +73,10 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#020617] text-white flex flex-col justify-between select-none">
+    <div className="guest-broadcast min-h-screen bg-[#020617] text-white flex flex-col justify-between select-none">
       {/* Discreet Television Broadcast Watermark Header with Official Logo */}
-      <header className="px-3.5 py-1.5 flex items-center justify-between border-b border-amber-500/30 bg-black/60 backdrop-blur-md z-30">
-        <div className="flex items-center gap-2">
+      <header className="guest-broadcast-header px-3.5 py-1.5 flex items-center justify-between border-b border-amber-500/30 bg-black/60 backdrop-blur-md z-30">
+        <div className="guest-broadcast-identity flex items-center gap-2">
           <div className="relative w-7 h-7 rounded-full bg-gradient-to-tr from-amber-500 to-yellow-300 p-0.5 shadow overflow-hidden">
             <div className="w-full h-full bg-[#03071e] rounded-full flex items-center justify-center p-0.5">
               <Image
@@ -83,16 +89,16 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
               />
             </div>
           </div>
-          <span className="font-extrabold text-xs text-amber-400 tracking-wider">
-            KAUN BANEGA CROREPATI • BROADCAST STAGE
+          <span className="guest-broadcast-title font-extrabold text-xs text-amber-400 tracking-wider">
+            KAUN BANEGA CROREPATI <span>• BROADCAST STAGE</span>
           </span>
         </div>
 
-        <div className="flex items-center gap-3 text-xs">
-          <span className={`hidden sm:inline font-mono text-[9px] ${realtimeStatus === 'CONNECTED' ? 'text-emerald-300' : 'text-amber-300'}`}>
+        <div className="guest-broadcast-player flex items-center gap-3 text-xs">
+          <span className={`guest-broadcast-live hidden sm:inline font-mono text-[9px] ${realtimeStatus === 'CONNECTED' ? 'text-emerald-300' : 'text-amber-300'}`}>
             {realtimeStatus === 'CONNECTED' ? 'REALTIME LIVE' : realtimeStatus === 'CONNECTING' ? 'CONNECTING' : 'SERVER SYNC'}
           </span>
-          <div className="text-right">
+          <div className="guest-broadcast-contestant text-right">
             <span className="font-bold text-white block">
               {me.name} <span className="text-gray-400 font-mono text-[10px]">({me.access_code})</span>
             </span>
@@ -105,7 +111,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
             type="button"
             onClick={onLogout}
             title="Log Out / Switch Contestant"
-            className="p-1 rounded-lg bg-red-950/60 hover:bg-red-900 border border-red-500/40 text-red-300 transition"
+            className="guest-broadcast-logout p-1 rounded-lg bg-red-950/60 hover:bg-red-900 border border-red-500/40 text-red-300 transition"
           >
             <LogOut className="w-3.5 h-3.5" />
           </button>

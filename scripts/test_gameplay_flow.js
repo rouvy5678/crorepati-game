@@ -7,13 +7,11 @@ const fffQuestions = JSON.parse(fs.readFileSync(path.join(__dirname, '..', 'src'
 
 console.log('=== 1. VERIFYING QUESTION SET UNIQUENESS & INTEGRITY ===');
 const setQuestionMap = new Map();
-const questionTextSet = new Set();
+const questionIds = new Set();
 
 for (const q of questions) {
-  if (questionTextSet.has(q.question)) {
-    throw new Error(`Duplicate question text found: ${q.question}`);
-  }
-  questionTextSet.add(q.question);
+  if (questionIds.has(q.id)) throw new Error(`Duplicate question id found: ${q.id}`);
+  questionIds.add(q.id);
 
   if (!setQuestionMap.has(q.guest_set)) {
     setQuestionMap.set(q.guest_set, []);
@@ -26,9 +24,13 @@ if (setQuestionMap.size !== 20) throw new Error('Expected 20 unique question set
 
 for (let s = 1; s <= 20; s++) {
   const qList = setQuestionMap.get(s);
-  if (!qList || qList.length !== 7) {
-    throw new Error(`Set ${s} must have exactly 7 questions, got ${qList ? qList.length : 0}`);
+  if (!qList) throw new Error(`Missing question set ${s}`);
+  const levels = new Set(qList.map((q) => q.question_number));
+  for (let level = 1; level <= 5; level += 1) {
+    if (!levels.has(level)) throw new Error(`Set ${s} is missing Hot Seat question ${level}`);
   }
+  if (!qList.some((q) => q.question_number === 3 && q.type === 'visual')) throw new Error(`Set ${s} is missing its visual Q3 variant`);
+  if (!qList.some((q) => q.question_number === 5 && q.type === 'audio')) throw new Error(`Set ${s} is missing its audio Q5 variant`);
 
   // Check 4 options per question
   for (const q of qList) {
@@ -41,7 +43,7 @@ for (let s = 1; s <= 20; s++) {
     }
   }
 }
-console.log('✓ All 20 contestants have distinct sets with exactly 7 unique questions each (140 total).');
+console.log(`✓ All 20 contestants have question coverage Q1–Q5, visual Q3, audio Q5, and ${questions.length} bank entries.`);
 
 console.log('=== 2. VERIFYING FASTEST FINGER FIRST (FFF) POOL ===');
 if (fffQuestions.length < 30) throw new Error('Expected at least 30 FFF questions');
@@ -70,21 +72,21 @@ console.log(`FFF Winner: ${winner.name} (${winner.player_id}) in ${winner.time_t
 if (winner.player_id !== 'GUEST-02') throw new Error('Expected GUEST-02 to win FFF');
 console.log('✓ FFF timing evaluation correctly picks fastest 100% correct contestant.');
 
-console.log('=== 4. SIMULATING 7-QUESTION PROGRESSION & PRIZE LADDER ===');
-const prizeLadder = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
+console.log('=== 4. SIMULATING 5-QUESTION PROGRESSION & PRIZE LADDER ===');
+const prizeLadder = [100000, 200000, 500000, 500000, 10000000];
 let currentScore = 0;
 let safeHavenBanked = 0;
 
-for (let qIdx = 0; qIdx < 7; qIdx++) {
+for (let qIdx = 0; qIdx < 5; qIdx++) {
   const win = prizeLadder[qIdx];
   currentScore = win;
-  if (qIdx === 2) safeHavenBanked = 5000;  // Q3 Safe haven
-  if (qIdx === 4) safeHavenBanked = 20000; // Q5 Safe haven
+  if (qIdx === 2) safeHavenBanked = 500000; // Q3 Safe haven
+  if (qIdx === 4) safeHavenBanked = 10000000; // Q5 Jackpot
 }
 
-if (currentScore !== 100000) throw new Error('Top prize reached must be ₹1,00,000');
-if (safeHavenBanked !== 20000) throw new Error('Safe haven banked must be ₹20,000');
-console.log('✓ Prize ladder scores and safe haven checkpoints verified.');
+if (currentScore !== 10000000) throw new Error('Top prize reached must be ₹1,00,00,000');
+if (safeHavenBanked !== 10000000) throw new Error('Q5 Jackpot was not banked.');
+console.log('✓ Five-question prize ladder and Q5 jackpot verified.');
 
 console.log('=== 5. VERIFYING GUEST SECURITY & ANSWER CONCEALMENT ===');
 function sanitizeForGuest(q) {

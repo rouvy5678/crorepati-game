@@ -28,6 +28,11 @@ export async function POST(req: NextRequest) {
     if (session.phase !== 'FFF_ACTIVE') {
       return NextResponse.json({ success: false, error: 'The FFF round is not accepting submissions.' }, { status: 409 });
     }
+    const contestants = await GameRepository.getContestants(session.roomPin);
+    const contestant = contestants.find((candidate) => candidate.id === session.contestantId);
+    if (!contestant || contestant.status !== 'IN_FFF') {
+      return NextResponse.json({ success: false, error: 'This contestant is not eligible for the active FFF round.' }, { status: 403 });
+    }
     const result = await GameRepository.submitFFFAnswer(session.roomPin, session.contestantId, order);
 
     if (!result.success) {
@@ -37,7 +42,7 @@ export async function POST(req: NextRequest) {
     return NextResponse.json({
       success: true,
       time_taken_ms: result.time_taken_ms,
-      // Correctness stays server-side until the host explicitly requests results.
+      is_correct: result.is_correct,
     });
   } catch (err: any) {
     return NextResponse.json({ success: false, error: err.message }, { status: 500 });

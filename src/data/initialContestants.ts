@@ -252,11 +252,9 @@ export const INITIAL_CONTESTANTS: Contestant[] = [
 ];
 
 export const DEFAULT_PRIZE_LADDER = [
-  { level: 1, amount: 1000, formatted: '₹1,000', is_safe_haven: false },
-  { level: 2, amount: 2000, formatted: '₹2,000', is_safe_haven: false },
-  { level: 3, amount: 5000, formatted: '₹5,000', is_safe_haven: true },   // Safe Haven 1
-  { level: 4, amount: 10000, formatted: '₹10,000', is_safe_haven: false },
-  { level: 5, amount: 20000, formatted: '₹20,000', is_safe_haven: true }, // Safe Haven 2
-  { level: 6, amount: 50000, formatted: '₹50,000', is_safe_haven: false },
-  { level: 7, amount: 100000, formatted: '₹1,00,000', is_safe_haven: false },
+  { level: 1, amount: 100000, formatted: '₹1,00,000', is_safe_haven: false },
+  { level: 2, amount: 200000, formatted: '₹2,00,000', is_safe_haven: false },
+  { level: 3, amount: 500000, formatted: '₹5,00,000', is_safe_haven: true },
+  { level: 4, amount: 500000, formatted: '₹5,00,000', is_safe_haven: false },
+  { level: 5, amount: 10000000, formatted: '₹1,00,00,000', is_safe_haven: true },
 ];

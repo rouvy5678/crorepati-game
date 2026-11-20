@@ -1,9 +1,8 @@
 // src/components/AdminQuestionManager.tsx
 'use client';
 
-import React, { useState, useRef } from 'react';
+import React, { useEffect, useState, useRef } from 'react';
 import { Question, FFFQuestion, OptionKey, DifficultyLevel, QuestionType } from '@/types/game';
-import initialQuestions from '@/data/questions.json';
 import initialFFF from '@/data/fffQuestions.json';
 import {
   Database,
@@ -26,7 +25,9 @@ import {
 } from 'lucide-react';
 
 export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClose }) => {
-  const [questions, setQuestions] = useState<Question[]>(initialQuestions as Question[]);
+  const [questions, setQuestions] = useState<Question[]>([]);
+  const [bankStatus, setBankStatus] = useState<'loading' | 'ready' | 'saving' | 'error'>('loading');
+  const [bankError, setBankError] = useState('');
   const [activeTab, setActiveTab] = useState<'main' | 'fff'>('main');
   const [searchQuery, setSearchQuery] = useState('');
   const [selectedSet, setSelectedSet] = useState<number | 'all'>('all');
@@ -34,6 +35,9 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
   const [selectedType, setSelectedType] = useState<string>('all');
   const [playingAudioId, setPlayingAudioId] = useState<string | null>(null);
   const audioRef = useRef<HTMLAudioElement | null>(null);
+  const regularCount = questions.filter((q) => (q.type || 'regular') === 'regular').length;
+  const visualCount = questions.filter((q) => q.type === 'visual').length;
+  const audioCount = questions.filter((q) => q.type === 'audio').length;
 
   // New question form state
   const [isAdding, setIsAdding] = useState(false);
@@ -51,6 +55,51 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
     verified: true,
   });
 
+  useEffect(() => {
+    let active = true;
+    fetch('/api/admin/questions', { credentials: 'same-origin', cache: 'no-store' })
+      .then(async (response) => {
+        const result = await response.json();
+        if (!response.ok || !result.success) throw new Error(result.error || 'Unable to load saved questions.');
+        if (active) {
+          setQuestions(result.questions as Question[]);
+          setBankStatus('ready');
+        }
+      })
+      .catch((error) => {
+        if (!active) return;
+        setBankError(error instanceof Error ? error.message : 'Unable to load saved questions.');
+        setBankStatus('error');
+      });
+    return () => { active = false; };
+  }, []);
+
+  const persistQuestions = async (nextQuestions: Question[]) => {
+    setBankStatus('saving');
+    setBankError('');
+    try {
+      const response = await fetch('/api/admin/questions', {
+        method: 'POST',
+        credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'upsert_batch', questions: nextQuestions }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) throw new Error(result.error || 'Unable to save questions.');
+      setQuestions((current) => {
+        const merged = new Map(current.map((question) => [question.id, question]));
+        nextQuestions.forEach((question) => merged.set(question.id, question));
+        return [...merged.values()].sort((a, b) => a.guest_set - b.guest_set || a.question_number - b.question_number || a.id.localeCompare(b.id));
+      });
+      setBankStatus('ready');
+      return true;
+    } catch (error) {
+      setBankError(error instanceof Error ? error.message : 'Unable to save questions.');
+      setBankStatus('error');
+      return false;
+    }
+  };
+
   const togglePlayAudio = (q: Question) => {
     if (!q.audio_file) return;
     if (playingAudioId === q.id) {
@@ -59,7 +108,7 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
     } else {
       if (audioRef.current) {
         audioRef.current.pause();
-        audioRef.current.src = q.audio_file;
+        audioRef.current.src = encodeURI(q.audio_file);
         audioRef.current.play().then(() => setPlayingAudioId(q.id)).catch(() => {});
       }
     }
@@ -76,16 +125,29 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
     return matchSearch && matchSet && matchDiff && matchType;
   });
 
-  const handleDelete = (id: string) => {
+  const handleDelete = async (id: string) => {
     if (confirm(`Are you sure you want to delete question ${id}?`)) {
-      setQuestions(questions.filter((q) => q.id !== id));
+      setBankStatus('saving');
+      const response = await fetch('/api/admin/questions', {
+        method: 'POST', credentials: 'same-origin',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ action: 'delete', id }),
+      });
+      const result = await response.json();
+      if (!response.ok || !result.success) {
+        setBankError(result.error || 'Unable to remove question.');
+        setBankStatus('error');
+        return;
+      }
+      setQuestions((current) => current.filter((question) => question.id !== id));
+      setBankStatus('ready');
     }
   };
 
-  const handleToggleVerify = (id: string) => {
-    setQuestions(
-      questions.map((q) => (q.id === id ? { ...q, verified: !q.verified } : q))
-    );
+  const handleToggleVerify = async (id: string) => {
+    const updated = questions.map((q) => (q.id === id ? { ...q, verified: !q.verified } : q));
+    const changed = updated.find((q) => q.id === id);
+    if (changed && await persistQuestions([changed])) setQuestions(updated);
   };
 
   const handleExportJSON = () => {
@@ -106,8 +168,9 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
         try {
           const parsed = JSON.parse(event.target?.result as string);
           if (Array.isArray(parsed)) {
-            setQuestions(parsed);
-            alert(`Successfully imported ${parsed.length} questions!`);
+            void persistQuestions(parsed).then((saved) => {
+              if (saved) alert(`Saved ${parsed.length} questions to the shared question bank.`);
+            });
           }
         } catch {
           alert('Invalid JSON file format.');
@@ -116,9 +179,9 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
     }
   };
 
-  const handleSaveNewQuestion = () => {
-    if (!newQ.question?.trim() || !newQ.options?.A || !newQ.options?.B) {
-      alert('Please fill out the question text and options.');
+  const handleSaveNewQuestion = async () => {
+    if (!newQ.question?.trim() || !newQ.options || !(['A', 'B', 'C', 'D'] as OptionKey[]).every((key) => newQ.options?.[key]?.trim())) {
+      alert('Please fill out the question text and all four options.');
       return;
     }
 
@@ -141,8 +204,7 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
       verified: true,
     };
 
-    setQuestions([questionToAdd, ...questions]);
-    setIsAdding(false);
+    if (await persistQuestions([questionToAdd])) setIsAdding(false);
   };
 
   return (
@@ -157,7 +219,11 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
                 QUESTION BANK ADMINISTRATION CONSOLE
               </h2>
               <p className="text-xs text-gray-400">
-                Manage {questions.length} Hot Seat Questions & {initialFFF.length} Fastest Finger First Sequences
+                Hot Seat: {questions.length} total · {regularCount} regular · {visualCount} image · {audioCount} Indian song audio
+                <span className="ml-2">| FFF: {initialFFF.length} sequences</span>
+                <span className={`ml-2 ${bankStatus === 'error' ? 'text-red-300' : bankStatus === 'saving' ? 'text-amber-300' : 'text-emerald-300'}`}>
+                  {bankStatus === 'loading' ? 'Loading shared bank…' : bankStatus === 'saving' ? 'Saving to shared bank…' : bankStatus === 'error' ? 'Save failed' : 'Saved in shared bank'}
+                </span>
               </p>
             </div>
           </div>
@@ -183,6 +249,8 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
             </button>
           </div>
         </div>
+
+        {bankError && <p role="alert" className="mb-2 rounded-lg border border-red-500/50 bg-red-950/70 px-3 py-2 text-xs text-red-200">{bankError}</p>}
 
         {/* Filter Toolbar */}
         <div className="flex flex-wrap items-center justify-between gap-3 my-3 text-xs">
@@ -387,7 +455,7 @@ export const AdminQuestionManager: React.FC<{ onClose: () => void }> = ({ onClos
 
         {/* Question Cards Table */}
         <div className="flex-1 overflow-y-auto space-y-2 pr-1">
-          {filteredQuestions.map((q) => (
+          {bankStatus === 'loading' ? <p className="py-10 text-center text-amber-200">Loading questions from the shared bank…</p> : filteredQuestions.map((q) => (
             <div
               key={q.id}
               className={`border hover:border-amber-500/40 rounded-xl p-3 text-xs transition ${

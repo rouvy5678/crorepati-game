@@ -2,11 +2,10 @@
 **Broadcast Game-Show Media Collection — 20-Contestant Pure Indian Edition**
 *Generated: November 2026 | Application: Kaun Banega Crorepati Broadcast Suite*
 
-### Security & Compliance Architecture:
-- **Zero answer leak in filenames**: Opaque IDs (`myst_face_01.jpg`, `song_clue_01.mp3`, etc.).
-- **No foreign content**: 100% authentic Indian songs and Indian national personalities.
-- **Real internet downloads**: Sourced from Wikimedia Commons, Internet Archive, and official historical archives.
-- **Full 7-Question Progression for 20 Contestants**: 140 unique questions (100 regular, 20 mystery face, 20 Indian song clues).
+### Asset Inventory:
+- **Song audio files**: 50 distinct 15-second MP3 clips in `public/assets/questions/audio/song/`; filenames are used as song titles in the question bank.
+- **Hot Seat question bank**: 500 total questions, including 50 personality-image and 50 song-identification questions.
+- **Song metadata**: Source and license details were not included with the provided files; see `USER_PROVIDED_SONGS.json` for the local file inventory.
 
 ---
 
@@ -37,27 +36,6 @@
 
 ---
 
-## 2. PURE INDIAN SONG AUDIO ASSETS (Q5 FOR 20 CONTESTANTS)
+## 2. INDIAN SONG AUDIO ASSETS (50 QUESTIONS)
 
-| Set | Song Title | Film / Album (Year) | Composer / Performer | File Path | Duration | Source Archive |
-|---|---|---|---|---|---|---|
-| **01** | Chaiyya Chaiyya | Dil Se (1998) | A.R. Rahman | `/assets/questions/audio/song/song_clue_01.mp3` | 7.00s–7.50s | Internet Archive (chaiyya-chaiyya-dil-se) • Authorized Cultural Archive |
-| **02** | Kal Ho Naa Ho | Kal Ho Naa Ho (2003) | Shankar-Ehsaan-Loy | `/assets/questions/audio/song/song_clue_02.mp3` | 7.00s–7.50s | Internet Archive (kal-ho-naa-ho) • Authorized Cultural Archive |
-| **03** | Lag Ja Gale | Woh Kaun Thi? (1964) | Madan Mohan | `/assets/questions/audio/song/song_clue_03.mp3` | 7.00s–7.50s | Internet Archive (woh-kaun-thi-lag-ja-gale) • Historical Recording |
-| **04** | Chura Liya Hai Tumne Jo Dil Ko | Yaadon Ki Baaraat (1973) | R.D. Burman | `/assets/questions/audio/song/song_clue_04.mp3` | 7.00s–7.50s | Internet Archive (chura-liya-hai-tumne-jo-dil-ko) • Historical Recording |
-| **05** | Mere Sapno Ki Rani | Aradhana (1969) | S.D. Burman | `/assets/questions/audio/song/song_clue_05.mp3` | 7.00s–7.50s | Internet Archive (M.S.160k) • Historical Recording |
-| **06** | Maa Tujhe Salaam | Vande Mataram (1997) | A.R. Rahman | `/assets/questions/audio/song/song_clue_06.mp3` | 7.00s–7.50s | Internet Archive (ar-rahman-vande-mataram-1997) • Authorized Cultural Archive |
-| **07** | Jai Ho | Slumdog Millionaire (2008) | A.R. Rahman | `/assets/questions/audio/song/song_clue_07.mp3` | 7.00s–7.50s | Internet Archive (jai-ho) • Authorized Cultural Archive |
-| **08** | Tum Hi Ho | Aashiqui 2 (2013) | Mithoon | `/assets/questions/audio/song/song_clue_08.mp3` | 7.00s–7.50s | Internet Archive (LaguTumHiHo) • Authorized Cultural Archive |
-| **09** | Naatu Naatu | RRR (2022) | M.M. Keeravani | `/assets/questions/audio/song/song_clue_09.mp3` | 7.00s–7.50s | Internet Archive (naatu-naatu-pagal-world.com.se) • Authorized Cultural Archive |
-| **10** | Why This Kolaveri Di | 3 (2011) | Anirudh Ravichander | `/assets/questions/audio/song/song_clue_10.mp3` | 7.00s–7.50s | Internet Archive (why-this-kolaveri-di-the-soup-of-love-128kbps) • Authorized Cultural Archive |
-| **11** | Ek Chatur Naar Karke Sringaar | Padosan (1968) | R.D. Burman | `/assets/questions/audio/song/song_clue_11.mp3` | 7.00s–7.50s | Internet Archive (dc-4484-ek-chatur-naar...) • Angel First Press Recording |
-| **12** | Haal Kaisa Hai Janab Ka | Chalti Ka Naam Gaadi (1958) | S.D. Burman | `/assets/questions/audio/song/song_clue_12.mp3` | 7.00s–7.50s | Internet Archive (haal-kaisa-hai-janab) • Vintage Master Recording |
-| **13** | Dum Maro Dum | Hare Rama Hare Krishna (1971) | R.D. Burman | `/assets/questions/audio/song/song_clue_13.mp3` | 7.00s–7.50s | Internet Archive (DumMaroDum_867) • Vintage Master Recording |
-| **14** | Tujhe Dekha Toh Yeh Jaana Sanam | Dilwale Dulhania Le Jayenge (1995) | Jatin-Lalit | `/assets/questions/audio/song/song_clue_14.mp3` | 7.00s–7.50s | Internet Archive (tujhe-dekha-to-) • Authorized Cultural Archive |
-| **15** | Chinna Chinna Aasai / Dil Hai Chhota Sa | Roja (1992) | A.R. Rahman | `/assets/questions/audio/song/song_clue_15.mp3` | 7.00s–7.50s | Internet Archive (ChinnaChinnaAasai) • Original Soundtrack Recording |
-| **16** | Kehna Hi Kya / Kannalane | Bombay (1995) | A.R. Rahman | `/assets/questions/audio/song/song_clue_16.mp3` | 7.00s–7.50s | Internet Archive (KehnaHiKyaCover...) • Acoustic Re-performance |
-| **17** | Ajeeb Dastan Hai Yeh | Dil Apna Aur Preet Parai (1960) | Shankar-Jaikishan | `/assets/questions/audio/song/song_clue_17.mp3` | 7.00s–7.50s | Internet Archive (AjeebDastanHaiYeCover2...) • Acoustic Cover |
-| **18** | Pardesi Pardesi | Raja Hindustani (1996) | Nadeem-Shravan | `/assets/questions/audio/song/song_clue_18.mp3` | 7.00s–7.50s | Internet Archive (pardesi-pardesi-my-mp-3-song) • Authorized Cultural Archive |
-| **19** | Sare Jahan Se Acha | National Patriotic Heritage | Pandit Ravi Shankar / All India Radio | `/assets/questions/audio/song/song_clue_19.mp3` | 7.00s–7.50s | Wikimedia Commons (File:Sare_Jahan_Se_Acha_-_Music.ogg) • Public Domain |
-| **20** | Vande Mataram (Mohan Veena Instrumental) | Indian Classical Heritage | Pt. Vishwa Mohan Bhatt | `/assets/questions/audio/song/song_clue_20.mp3` | 7.00s–7.50s | Wikimedia Commons (File:Vande_Mataram_on_Mohan_Veena.ogg) • CC BY-SA 4.0 |
+The 50 audio questions are built from the song MP3 files currently in `public/assets/questions/audio/song/`. Each file is 15 seconds, has a unique SHA-256 hash, and is listed in `USER_PROVIDED_SONGS.json`. The question title is taken from the audio filename. Source and license details were not included with the provided files.

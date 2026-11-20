@@ -2,7 +2,15 @@
 import { NextRequest, NextResponse } from 'next/server';
 import { GameRepository } from '@/lib/server/gameRepository';
 import { verifyHostRequest } from '@/lib/server/auth';
-import { OptionKey } from '@/types/game';
+import { GameState, OptionKey } from '@/types/game';
+import fffQuestionsData from '@/data/fffQuestions.json';
+import { DEFAULT_PRIZE_LADDER } from '@/data/initialContestants';
+
+function nextQuestionCycleSeed(currentSeed: number) {
+  const steps = Array.from({ length: 210 }, (_, index) => index + 1)
+    .filter((step) => [2, 3, 5, 7].every((factor) => step % factor !== 0));
+  return currentSeed + steps[Math.floor(Math.random() * steps.length)];
+}
 
 export async function POST(req: NextRequest) {
   try {
@@ -21,6 +29,7 @@ export async function POST(req: NextRequest) {
     let currentState = await GameRepository.getRoomState(room_pin);
     let contestants = await GameRepository.getContestants(room_pin);
     let answerResult: boolean | null = null;
+    let answerRegistered: boolean | null = null;
 
     switch (action) {
       case 'START_GAME': {
@@ -39,44 +48,38 @@ export async function POST(req: NextRequest) {
       }
 
       case 'FFF_ANNOUNCEMENT': {
+        const canStart = ['LOBBY', 'SELECTING_CONTESTANT', 'ROUND_COMPLETE'].includes(session.phase) ||
+          (session.phase === 'FFF_LEADERBOARD' && !currentState.active_contestant_id);
+        if (!canStart) return NextResponse.json({ success: false, error: 'A fresh FFF round cannot start during an active contestant turn.' }, { status: 409 });
+        const requestedGroup = Number(payload.group_number);
+        if (!Number.isInteger(requestedGroup) || requestedGroup < 1 || requestedGroup > 4) {
+          return NextResponse.json({ success: false, error: 'Invalid FFF round selection.' }, { status: 400 });
+        }
+        // Pick from the persisted room index, not the host tab's potentially
+        // stale localStorage snapshot. This guarantees a fresh question even
+        // after reconnects/reloads and keeps every device on the same round.
+        const nextFFFIndex = (currentState.current_fff_index + 1) % fffQuestionsData.length;
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'FFF_ANNOUNCEMENT',
+          current_fff_index: nextFFFIndex,
+          current_group: requestedGroup as 1 | 2 | 3 | 4,
+          timer_active: false,
+          timer_end_timestamp: null,
         });
         break;
       }
 
       case 'LOCK_FFF': {
         if (session.phase !== 'FFF_ACTIVE') return NextResponse.json({ success: false, error: 'Only an active FFF round can be locked.' }, { status: 409 });
-        currentState = await GameRepository.updateRoomState(room_pin, {
-          phase: 'FFF_LOCKED',
-          timer_active: false,
-        });
+        await GameRepository.lockFFFRound(room_pin);
+        currentState = await GameRepository.getRoomState(room_pin);
         break;
       }
 
       case 'REVEAL_FFF_LEADERBOARD': {
         if (session.phase !== 'FFF_LOCKED') return NextResponse.json({ success: false, error: 'Lock the FFF round before revealing results.' }, { status: 409 });
-        // Find winner among eligible correct submissions
-        const eligible = contestants
-          .filter((c) => c.group === currentState.current_group && c.last_fff_result?.is_correct)
-          .map((c) => c.last_fff_result!)
-          .sort((a, b) => a.time_taken_ms - b.time_taken_ms);
-
-        const winnerId = eligible.length > 0 ? eligible[0].player_id : null;
-
-        await Promise.all(contestants
-          .filter((c) => c.group === currentState.current_group)
-          .map((c) => GameRepository.updateContestantStatus(
-            room_pin,
-            c.id,
-            c.id === winnerId ? 'FFF_WINNER' : 'ELIGIBLE_FOR_FFF',
-          )));
-
-        currentState = await GameRepository.updateRoomState(room_pin, {
-          phase: 'FFF_LEADERBOARD',
-          active_contestant_id: winnerId,
-          timer_active: false,
-        });
+        await GameRepository.resolveFFFRound(room_pin);
+        currentState = await GameRepository.getRoomState(room_pin);
         contestants = await GameRepository.getContestants(room_pin);
         break;
       }
@@ -102,7 +105,7 @@ export async function POST(req: NextRequest) {
         const expectedQuestionIndex = session.phase === 'CONTESTANT_INTRO'
           ? 0
           : currentState.current_question_index + 1;
-        if (!Number.isInteger(requestedQuestionIndex) || requestedQuestionIndex !== expectedQuestionIndex || requestedQuestionIndex > 6) {
+        if (!Number.isInteger(requestedQuestionIndex) || requestedQuestionIndex !== expectedQuestionIndex || requestedQuestionIndex > 4) {
           return NextResponse.json({ success: false, error: 'Question progression is out of sequence.' }, { status: 409 });
         }
         const seconds = 45;
@@ -133,50 +136,44 @@ export async function POST(req: NextRequest) {
       }
 
       case 'CONFIRM_ANSWER': {
-        if (session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Select an answer before confirming it.' }, { status: 409 });
-        if (!currentState.selected_option || currentState.is_locked) break;
+        if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED' && session.phase !== 'ANSWER_LOCKED') {
+          return NextResponse.json({ success: false, error: 'An answer can only be locked during an active question.' }, { status: 409 });
+        }
+        const selectedOption = currentState.is_locked
+          ? currentState.selected_option
+          : (payload.option ?? currentState.selected_option);
+        if (!['A', 'B', 'C', 'D'].includes(selectedOption)) {
+          return NextResponse.json({ success: false, error: 'Select a valid answer before confirming it.' }, { status: 400 });
+        }
 
         // Canonical server verification
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
+          ? await GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
-
-        const isCorrect = !!fullQ && currentState.selected_option === fullQ.correct_option;
-        answerResult = isCorrect;
-        const prizeAmounts = [1000, 2000, 5000, 10000, 20000, 50000, 100000];
-        const winAmount = prizeAmounts[currentState.current_question_index] || 1000;
-
-        currentState = await GameRepository.updateRoomState(room_pin, {
-          is_locked: true,
-          phase: 'ANSWER_LOCKED',
-          is_revealed: true,
-          host_revealed_result: true,
-          timer_active: false,
-        });
-
-        // Update contestant score if correct
-        if (activeContestant) {
-          const history = [
-            ...(activeContestant.answers_history || []),
-            {
-              question_id: fullQ?.id || '',
-              question_number: currentState.current_question_index + 1,
-              submitted_option: currentState.selected_option!,
-              is_correct: isCorrect,
-              time_taken_ms: 0,
-            },
-          ];
-          const saved = await GameRepository.updateContestantAnswerProgress(
-            room_pin,
-            activeContestant.id,
-            isCorrect ? Math.max(activeContestant.score, winAmount) : activeContestant.score,
-            activeContestant.questions_completed + 1,
-            history,
-          );
-          if (!saved) return NextResponse.json({ success: false, error: 'Answer was revealed but contestant progress could not be saved.' }, { status: 500 });
-          contestants = await GameRepository.getContestants(room_pin);
+        if (!activeContestant || !fullQ) {
+          return NextResponse.json({ success: false, error: 'No active contestant question is available to register.' }, { status: 409 });
         }
+
+        const isCorrect = selectedOption === fullQ.correct_option;
+        answerResult = isCorrect;
+        const winAmount = DEFAULT_PRIZE_LADDER.find((tier) => tier.level === currentState.current_question_index + 1)?.amount || 0;
+
+        const saved = await GameRepository.confirmHotSeatAnswer({
+          roomPin: room_pin,
+          questionId: fullQ.id,
+          questionNumber: currentState.current_question_index + 1,
+          selectedOption: selectedOption as OptionKey,
+          correctOption: fullQ.correct_option,
+          scoreAmount: winAmount,
+        });
+        if (!saved.success || !saved.answer_registered) {
+          return NextResponse.json({ success: false, error: saved.error || 'Unable to save the answer.' }, { status: 409 });
+        }
+        currentState = await GameRepository.getRoomState(room_pin);
+        contestants = await GameRepository.getContestants(room_pin);
+        answerResult = saved.answer_result === true;
+        answerRegistered = true;
         break;
       }
 
@@ -184,7 +181,7 @@ export async function POST(req: NextRequest) {
         if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: '50:50 is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
+          ? await GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
 
         if (fullQ && currentState.eliminated_options.length === 0) {
@@ -202,7 +199,7 @@ export async function POST(req: NextRequest) {
         if (session.phase !== 'QUESTION_ACTIVE' && session.phase !== 'ANSWER_SELECTED') return NextResponse.json({ success: false, error: 'Call a Friend is unavailable in the current phase.' }, { status: 409 });
         const activeContestant = contestants.find((c) => c.id === currentState.active_contestant_id);
         const fullQ = activeContestant
-          ? GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
+          ? await GameRepository.getCurrentQuestion(activeContestant.assigned_set, currentState.current_question_index + 1, true, currentState.current_fff_index)
           : null;
 
         currentState = await GameRepository.updateRoomState(room_pin, {
@@ -234,7 +231,7 @@ export async function POST(req: NextRequest) {
 
       case 'NEXT_QUESTION': {
         if (session.phase !== 'ANSWER_LOCKED') return NextResponse.json({ success: false, error: 'The selected answer must be locked before advancing.' }, { status: 409 });
-        if (currentState.current_question_index < 6) {
+        if (currentState.current_question_index < 4) {
           const nextIndex = currentState.current_question_index + 1;
           const seconds = 45;
           currentState = await GameRepository.updateRoomState(room_pin, {
@@ -250,10 +247,42 @@ export async function POST(req: NextRequest) {
             timer_end_timestamp: Date.now() + seconds * 1000,
           });
         } else {
-          // Completed hot seat!
+          // Persist the contestant completion and next-group eligibility. The
+          // client-only version left Supabase contestant rows stale, which made
+          // later FFF rounds disagree with the host screen.
+          const activeContestant = contestants.find((contestant) => contestant.id === currentState.active_contestant_id);
+          if (activeContestant && activeContestant.status !== 'COMPLETED') {
+            const saved = await GameRepository.updateContestantStatus(room_pin, activeContestant.id, 'COMPLETED');
+            if (!saved) return NextResponse.json({ success: false, error: 'Unable to mark the contestant as completed.' }, { status: 500 });
+            contestants = await GameRepository.getContestants(room_pin);
+          }
+
+          let nextGroup = currentState.current_group;
+          let nextPhase: GameState['phase'] = 'ROUND_COMPLETE';
+          const remainingInGroup = contestants.filter(
+            (contestant) => contestant.group === currentState.current_group && contestant.status !== 'COMPLETED'
+          );
+          if (remainingInGroup.length === 0) {
+            if (currentState.current_group < 4) {
+              nextGroup = (currentState.current_group + 1) as 1 | 2 | 3 | 4;
+              const nextGroupContestants = contestants.filter((contestant) => contestant.group === nextGroup);
+              const statusUpdates = await Promise.all(nextGroupContestants.map((contestant) =>
+                GameRepository.updateContestantStatus(room_pin, contestant.id, 'ELIGIBLE_FOR_FFF')
+              ));
+              if (statusUpdates.some((saved) => !saved)) {
+                return NextResponse.json({ success: false, error: 'Unable to prepare the next group.' }, { status: 500 });
+              }
+              contestants = await GameRepository.getContestants(room_pin);
+            } else {
+              nextPhase = 'FINAL_RESULTS';
+            }
+          }
+
           currentState = await GameRepository.updateRoomState(room_pin, {
-            phase: 'ROUND_COMPLETE',
+            phase: nextPhase,
+            current_group: nextGroup,
             timer_active: false,
+            timer_end_timestamp: null,
           });
         }
         break;
@@ -269,19 +298,39 @@ export async function POST(req: NextRequest) {
       }
 
       case 'RESET_GAME': {
+        const contestantsReset = await GameRepository.resetContestants(room_pin);
+        if (!contestantsReset) {
+          return NextResponse.json({ success: false, error: 'Unable to reset contestant progress.' }, { status: 500 });
+        }
         currentState = await GameRepository.updateRoomState(room_pin, {
           phase: 'LOBBY',
           current_group: 1,
           active_contestant_id: null,
           current_question_index: 0,
+          // This room-wide cycle seed selects fresh media/regular variants for
+          // the next game while keeping host and contestant views in sync.
+          current_fff_index: nextQuestionCycleSeed(currentState.current_fff_index),
           selected_option: null,
           is_locked: false,
           is_revealed: false,
           eliminated_options: [],
-          timer_seconds: 30,
+          timer_seconds: 45,
           timer_active: false,
+          timer_end_timestamp: null,
           host_revealed_result: false,
+          call_friend: {
+            active: false,
+            phase: 'DIALING',
+            friend_name: 'Dr. Ramesh Sundaram',
+            friend_avatar: '👨‍🏫',
+            friend_occupation: 'History & Civics Professor',
+            suggested_option: 'B',
+            confidence_percent: 85,
+            advice_text: 'Based on the facts, I am quite certain the answer is option B.',
+            timer_seconds: 30,
+          },
         });
+        contestants = await GameRepository.getContestants(room_pin);
         break;
       }
 
@@ -294,6 +343,7 @@ export async function POST(req: NextRequest) {
       state: currentState,
       contestants,
       ...(answerResult !== null ? { answer_result: answerResult } : {}),
+      ...(answerRegistered !== null ? { answer_registered: answerRegistered } : {}),
       server_now: Date.now(),
     });
   } catch (err: any) {

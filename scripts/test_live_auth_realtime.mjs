@@ -151,6 +151,10 @@ async function run() {
   const testAccessCode = `TST-${randomBytes(6).toString('hex').toUpperCase()}`;
   const { error: roomInsertError } = await admin.from('game_rooms').insert({ room_pin: fixtureRoomPin });
   if (roomInsertError) throw new Error('Unable to create isolated database test room.');
+  const { error: roomPhaseError } = await admin.from('game_rooms').update({
+    phase: 'FFF_ANNOUNCEMENT', current_group: 1, current_fff_index: 0,
+  }).eq('room_pin', fixtureRoomPin);
+  if (roomPhaseError) throw new Error('Unable to prepare isolated FFF test room.');
   const { error: contestantInsertError } = await admin.from('contestants').insert({
     id: testContestantId, room_pin: fixtureRoomPin, name: 'Security Test Contestant', access_code: testAccessCode,
     group_number: 1, assigned_set: 1, status: 'ELIGIBLE_FOR_FFF',
@@ -189,7 +193,7 @@ async function run() {
 
   const fakeHostHeader = await request('/api/room/action', {
     method: 'POST', headers: { 'x-host-token': process.env.HOST_SECRET_PIN },
-    body: { action: 'RESET_GAME', room_pin: '7860' },
+    body: { action: 'RESET_GAME', room_pin: fixtureRoomPin },
   });
   record('Legacy browser host token is not accepted', fakeHostHeader.response.status === 403);
 
@@ -212,13 +216,13 @@ async function run() {
 
   record('Fixture guest can join its assigned private room', guestJoin.status === 'SUBSCRIBED', guestJoin.status);
   const start = await request('/api/fff/start', {
-    method: 'POST', cookie: host.cookie, body: { room_pin: '7860', fff_index: 0, group_number: 1 },
+    method: 'POST', cookie: host.cookie, body: { room_pin: fixtureRoomPin, fff_index: 0, group_number: 1 },
   });
   record('Live FFF round starts in isolated Supabase room', start.response.ok && !JSON.stringify(start.json).includes('correct_order'));
 
   const firstSubmit = await request('/api/fff/submit', {
     method: 'POST', cookie: guest.cookie,
-    body: { order: ['A', 'B', 'C', 'D'], contestant_id: 'ATTEMPTED-IMPERSONATION', room_pin: '7860' },
+    body: { order: ['A', 'B', 'C', 'D'], contestant_id: 'ATTEMPTED-IMPERSONATION', room_pin: fixtureRoomPin },
   });
   record('Live FFF submission uses cookie identity and server timing', firstSubmit.response.ok && typeof firstSubmit.json.time_taken_ms === 'number' && !('is_correct' in firstSubmit.json));
   const storedSubmission = await admin.from('fff_submissions').select('contestant_id, time_taken_ms')

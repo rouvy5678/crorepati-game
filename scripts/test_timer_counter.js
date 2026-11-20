@@ -4,20 +4,20 @@ const { syncEngine } = require('../src/utils/syncEngine');
 async function testTimer() {
   console.log('=== TESTING TIMER COUNTER SYSTEM ===');
 
-  // Test 1: Start FFF Timer (30s)
-  console.log('1. Starting FFF Timer (30s)...');
+  // Test 1: Start FFF Timer (45s)
+  console.log('1. Starting FFF Timer (45s)...');
   syncEngine.hostStartFFF();
   let state = syncEngine.getState();
   console.log(`Initial FFF timer_seconds: ${state.timer_seconds}, timer_active: ${state.timer_active}`);
-  if (state.timer_seconds !== 30 || !state.timer_active) {
-    throw new Error('FFF Timer failed to initialize at 30s');
+  if (state.timer_seconds !== 45 || !state.timer_active) {
+    throw new Error('FFF Timer failed to initialize at 45s');
   }
 
   // Wait 2.2 seconds and verify it counts down
   await new Promise((r) => setTimeout(r, 2200));
   state = syncEngine.getState();
   console.log(`After 2.2s, FFF timer_seconds: ${state.timer_seconds}`);
-  if (state.timer_seconds >= 30) {
+  if (state.timer_seconds >= 45) {
     throw new Error(`Timer did not decrement: ${state.timer_seconds}`);
   }
   console.log('✓ FFF Timer is actively ticking down!');

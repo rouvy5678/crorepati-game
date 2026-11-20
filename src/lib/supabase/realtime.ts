@@ -12,6 +12,8 @@ export class RealtimeManager {
   private statusCallback: ((status: RealtimeConnectionStatus) => void) | null = null;
   private currentVersion: number = 0;
   private initGeneration = 0;
+  private tokenRefreshInterval: ReturnType<typeof setInterval> | null = null;
+  private visibilityHandler: (() => void) | null = null;
 
   constructor(roomPin: string = '7860') {
     this.roomPin = roomPin;
@@ -82,6 +84,18 @@ export class RealtimeManager {
             console.warn(`[Supabase Realtime] ${status} for room:${this.roomPin}`);
           }
         });
+
+      // Room tokens expire after two minutes. Refresh before expiry so a long
+      // show does not silently fall back to slower polling across devices.
+      this.tokenRefreshInterval = setInterval(() => {
+        void this.refreshAccessToken(client, generation);
+      }, 90_000);
+      this.visibilityHandler = () => {
+        if (document.visibilityState === 'visible') {
+          void this.refreshAccessToken(client, generation);
+        }
+      };
+      document.addEventListener('visibilitychange', this.visibilityHandler);
     } catch (e) {
       this.statusCallback?.('ERROR');
       console.warn('[Supabase Realtime] Authenticated room connection failed.');
@@ -117,10 +131,33 @@ export class RealtimeManager {
 
   public leave() {
     this.initGeneration += 1;
+    if (this.tokenRefreshInterval) clearInterval(this.tokenRefreshInterval);
+    this.tokenRefreshInterval = null;
+    if (this.visibilityHandler) document.removeEventListener('visibilitychange', this.visibilityHandler);
+    this.visibilityHandler = null;
     if (this.channel) {
       this.channel.unsubscribe();
       this.channel = null;
     }
     this.statusCallback?.('OFFLINE');
+  }
+
+  private async refreshAccessToken(client: NonNullable<ReturnType<typeof getSupabaseBrowserClient>>, generation: number) {
+    if (generation !== this.initGeneration) return;
+    try {
+      const response = await fetch('/api/auth/realtime-token', {
+        method: 'GET', credentials: 'same-origin', cache: 'no-store',
+      });
+      if (!response.ok) throw new Error('Realtime session is no longer authorized.');
+      const result = await response.json();
+      if (typeof result.token !== 'string' || generation !== this.initGeneration) return;
+      await client.realtime.setAuth(result.token);
+      if (generation === this.initGeneration) this.statusCallback?.('CONNECTED');
+    } catch {
+      if (generation === this.initGeneration) {
+        this.statusCallback?.('ERROR');
+        console.warn('[Supabase Realtime] Room authorization refresh failed.');
+      }
+    }
   }
 }
