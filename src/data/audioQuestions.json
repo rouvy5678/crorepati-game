@@ -24,10 +24,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Hawa Hawai",
-      "C": "Saat Samundar Paar",
-      "D": "Jalte Hain Jiske Liye"
+      "A": "आँखों में तेरी",
+      "B": "हवा हवाई",
+      "C": "सात समुंदर पार",
+      "D": "जलते हैं जिसके लिए"
     },
     "guest_set": 1,
     "source_url": ""
@@ -57,10 +57,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Brown Rang",
-      "C": "Jashn-E-Bahaara",
-      "D": "Hawa Hawai"
+      "A": "दम मारो दम",
+      "B": "भूरा रंग",
+      "C": "जश्न-ए-बहारा",
+      "D": "हवा हवाई"
     },
     "guest_set": 1,
     "source_url": ""
@@ -90,10 +90,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Jashn-E-Bahaara",
-      "B": "Aankhon Mein Teri",
-      "C": "Dum Maro Dum",
-      "D": "Tanha Dil"
+      "A": "जश्न-ए-बहारा",
+      "B": "आँखों में तेरी",
+      "C": "दम मारो दम",
+      "D": "तन्हा दिल"
     },
     "guest_set": 1,
     "source_url": ""
@@ -123,10 +123,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Saat Samundar Paar",
-      "B": "DJ Waley Babu",
-      "C": "Aashiq Banaya Aapne",
-      "D": "Barso Re"
+      "A": "सात समुंदर पार",
+      "B": "डीजे वाले बाबू",
+      "C": "आशिक बनाया आपने",
+      "D": "बरसो रे"
     },
     "guest_set": 2,
     "source_url": ""
@@ -156,10 +156,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kabhi Kabhie Mere Dil Mein",
-      "B": "Dheere Dheere Se Meri Zindagi",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Kabhi To Nazar Milao"
+      "A": "कभी कभी मेरे दिल में",
+      "B": "धीरे धीरे से मेरी जिंदगी",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "कभी तो नज़र मिलाओ"
     },
     "guest_set": 2,
     "source_url": ""
@@ -189,10 +189,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Kamli",
-      "B": "Chitthi Aayi Hai",
-      "C": "Teri Deewani",
-      "D": "Mile Ho Tum Humko"
+      "A": "कमली",
+      "B": "चिट्ठी आई है",
+      "C": "तेरी दीवानी",
+      "D": "मिले हो तुम हमको"
     },
     "guest_set": 2,
     "source_url": ""
@@ -222,10 +222,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Babuji Dheere Chalna",
-      "B": "Hai Apna Dil To Aawara",
-      "C": "Dil Deewana Bin Sajna Ke",
-      "D": "Mauja Hi Mauja"
+      "A": "बाबूजी धीरे चलना",
+      "B": "है अपना दिल तो आवारा",
+      "C": "दिल दीवाना बिन सजना के",
+      "D": "मौजा ही मौजा"
     },
     "guest_set": 3,
     "source_url": ""
@@ -255,10 +255,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Pehla Nasha",
-      "B": "Kabhi To Nazar Milao",
-      "C": "Woh Lamhe",
-      "D": "Kabhi Kabhie Mere Dil Mein"
+      "A": "पहला नशा",
+      "B": "कभी तो नज़र मिलाओ",
+      "C": "वो लम्हे",
+      "D": "कभी कभी मेरे दिल में"
     },
     "guest_set": 3,
     "source_url": ""
@@ -288,10 +288,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "B": "Teri Mitti",
-      "C": "Kabhi Kabhie Mere Dil Mein",
-      "D": "Saat Samundar Paar"
+      "A": "तुझे देखा तो ये जाना सनम",
+      "B": "तेरी मिट्टी",
+      "C": "कभी कभी मेरे दिल में",
+      "D": "सात समुंदर पार"
     },
     "guest_set": 3,
     "source_url": ""
@@ -321,10 +321,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Bol Do Na Zara",
-      "B": "Dum Maro Dum",
-      "C": "Barso Re",
-      "D": "Maa Tujhe Salaam"
+      "A": "बोल दो ना ज़रा",
+      "B": "दम मारो दम",
+      "C": "बरसो रे",
+      "D": "माँ तुझे सलाम"
     },
     "guest_set": 4,
     "source_url": ""
@@ -354,10 +354,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Mere Sapno Ki Rani",
-      "B": "Teri Mitti",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Kajra Mohabbat Wala"
+      "A": "मेरे सपनों की रानी",
+      "B": "तेरी मिट्टी",
+      "C": "टिप टिप बरसा पानी",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 4,
     "source_url": ""
@@ -387,10 +387,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Kal Ho Naa Ho",
-      "B": "Dum Maro Dum",
-      "C": "Tum Hi Ho",
-      "D": "Tip Tip Barsa Paani"
+      "A": "कल हो ना हो",
+      "B": "दम मारो दम",
+      "C": "तुम ही हो",
+      "D": "टिप टिप बरसा पानी"
     },
     "guest_set": 4,
     "source_url": ""
@@ -420,10 +420,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Raataan Lambiyan",
-      "B": "Kajra Mohabbat Wala",
-      "C": "Bol Do Na Zara",
-      "D": "Tanha Dil"
+      "A": "रातां लंबियां",
+      "B": "कजरा मोहब्बत वाला",
+      "C": "बोल दो ना ज़रा",
+      "D": "तन्हा दिल"
     },
     "guest_set": 5,
     "source_url": ""
@@ -453,10 +453,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Teri Deewani",
-      "B": "Chaiyya Chaiyya",
-      "C": "Tanha Dil",
-      "D": "Kal Ho Naa Ho"
+      "A": "तेरी दीवानी",
+      "B": "छैंया-छैंया",
+      "C": "तन्हा दिल",
+      "D": "कल हो ना हो"
     },
     "guest_set": 5,
     "source_url": ""
@@ -486,10 +486,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Hawa Hawai",
-      "B": "Tu Hi Re",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Moh Moh Ke Dhaage"
+      "A": "हवा हवाई",
+      "B": "तू हाय रे",
+      "C": "टिप टिप बरसा पानी",
+      "D": "मोह मोह के धागे"
     },
     "guest_set": 5,
     "source_url": ""
@@ -519,10 +519,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Brown Rang",
-      "B": "Dil Deewana Bin Sajna Ke",
-      "C": "Jalte Hain Jiske Liye",
-      "D": "DJ Waley Babu"
+      "A": "भूरा रंग",
+      "B": "दिल दीवाना बिन सजना के",
+      "C": "जलते हैं जिसके लिए",
+      "D": "डीजे वाले बाबू"
     },
     "guest_set": 6,
     "source_url": ""
@@ -552,10 +552,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kamli",
-      "B": "O Sanam",
-      "C": "Kajra Mohabbat Wala",
-      "D": "Kal Ho Naa Ho"
+      "A": "कमली",
+      "B": "हे सनम",
+      "C": "कजरा मोहब्बत वाला",
+      "D": "कल हो ना हो"
     },
     "guest_set": 6,
     "source_url": ""
@@ -585,10 +585,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "DJ Waley Babu",
-      "B": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Kehna Hi Kya"
+      "A": "डीजे वाले बाबू",
+      "B": "तुझे देखा तो ये जाना सनम",
+      "C": "मोह मोह के धागे",
+      "D": "कहना ही क्या"
     },
     "guest_set": 6,
     "source_url": ""
@@ -618,10 +618,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Chaiyya Chaiyya",
-      "B": "Tanha Dil",
-      "C": "Lover",
-      "D": "Bol Do Na Zara"
+      "A": "छैंया-छैंया",
+      "B": "तन्हा दिल",
+      "C": "प्रेमी",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 7,
     "source_url": ""
@@ -651,10 +651,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Maa Tujhe Salaam",
-      "B": "Dooba Dooba",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Kehna Hi Kya"
+      "A": "माँ तुझे सलाम",
+      "B": "डूबा डूबा",
+      "C": "टिप टिप बरसा पानी",
+      "D": "कहना ही क्या"
     },
     "guest_set": 7,
     "source_url": ""
@@ -684,10 +684,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Tum Hi Ho",
-      "B": "Mile Ho Tum Humko",
-      "C": "Teri Deewani",
-      "D": "Aankhon Mein Teri"
+      "A": "तुम ही हो",
+      "B": "मिले हो तुम हमको",
+      "C": "तेरी दीवानी",
+      "D": "आँखों में तेरी"
     },
     "guest_set": 7,
     "source_url": ""
@@ -717,10 +717,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Hothon Se Chhoo Lo Tum",
-      "B": "Mile Ho Tum Humko",
-      "C": "Chitthi Aayi Hai",
-      "D": "Tanha Dil"
+      "A": "होठों से छू लो तुम",
+      "B": "मिले हो तुम हमको",
+      "C": "चिट्ठी आई है",
+      "D": "तन्हा दिल"
     },
     "guest_set": 8,
     "source_url": ""
@@ -750,10 +750,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Kal Ho Naa Ho",
-      "B": "Lag Ja Gale",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Dooba Dooba"
+      "A": "कल हो ना हो",
+      "B": "लग जा गले",
+      "C": "मोह मोह के धागे",
+      "D": "डूबा डूबा"
     },
     "guest_set": 8,
     "source_url": ""
@@ -783,10 +783,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Tunak Tunak Tun",
-      "B": "Gulabi Aankhen",
-      "C": "Dheere Dheere Se Meri Zindagi",
-      "D": "Kajra Mohabbat Wala"
+      "A": "तुनक तुनक तुन",
+      "B": "गुलाबी आँखें",
+      "C": "धीरे धीरे से मेरी जिंदगी",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 8,
     "source_url": ""
@@ -816,10 +816,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Bol Do Na Zara",
-      "B": "Kabhi To Nazar Milao",
-      "C": "Kal Ho Naa Ho",
-      "D": "Dheere Dheere Se Meri Zindagi"
+      "A": "बोल दो ना ज़रा",
+      "B": "कभी तो नज़र मिलाओ",
+      "C": "कल हो ना हो",
+      "D": "धीरे धीरे से मेरी जिंदगी"
     },
     "guest_set": 9,
     "source_url": ""
@@ -849,10 +849,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Lover",
-      "B": "Gulabi Aankhen",
-      "C": "Maa Tujhe Salaam",
-      "D": "Jalte Hain Jiske Liye"
+      "A": "प्रेमी",
+      "B": "गुलाबी आँखें",
+      "C": "माँ तुझे सलाम",
+      "D": "जलते हैं जिसके लिए"
     },
     "guest_set": 9,
     "source_url": ""
@@ -882,10 +882,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Woh Lamhe",
-      "B": "Tunak Tunak Tun",
-      "C": "Kehna Hi Kya",
-      "D": "Maa Tujhe Salaam"
+      "A": "वो लम्हे",
+      "B": "तुनक तुनक तुन",
+      "C": "कहना ही क्या",
+      "D": "माँ तुझे सलाम"
     },
     "guest_set": 9,
     "source_url": ""
@@ -915,10 +915,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Dil Chahta Hai",
-      "B": "Namo Namo",
-      "C": "Hai Apna Dil To Aawara",
-      "D": "Mile Ho Tum Humko"
+      "A": "दिल चाहता है",
+      "B": "नमो नमो",
+      "C": "है अपना दिल तो आवारा",
+      "D": "मिले हो तुम हमको"
     },
     "guest_set": 10,
     "source_url": ""
@@ -948,10 +948,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Tu Hi Re",
-      "C": "Maa Tujhe Salaam",
-      "D": "Kajra Mohabbat Wala"
+      "A": "आँखों में तेरी",
+      "B": "तू हाय रे",
+      "C": "माँ तुझे सलाम",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 10,
     "source_url": ""
@@ -981,10 +981,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Teri Deewani",
-      "C": "Hai Apna Dil To Aawara",
-      "D": "Zindagi Kaisi Hai Paheli"
+      "A": "आँखों में तेरी",
+      "B": "तेरी दीवानी",
+      "C": "है अपना दिल तो आवारा",
+      "D": "जिंदगी कैसी है पहेली"
     },
     "guest_set": 10,
     "source_url": ""
@@ -1014,10 +1014,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Tip Tip Barsa Paani",
-      "B": "Kajra Mohabbat Wala",
-      "C": "Hawa Hawai",
-      "D": "Dil Deewana Bin Sajna Ke"
+      "A": "टिप टिप बरसा पानी",
+      "B": "कजरा मोहब्बत वाला",
+      "C": "हवा हवाई",
+      "D": "दिल दीवाना बिन सजना के"
     },
     "guest_set": 11,
     "source_url": ""
@@ -1047,10 +1047,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "O Sanam",
-      "B": "Mauja Hi Mauja",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Tum Hi Ho"
+      "A": "हे सनम",
+      "B": "मौजा ही मौजा",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "तुम ही हो"
     },
     "guest_set": 11,
     "source_url": ""
@@ -1080,10 +1080,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Lover",
-      "C": "Tu Hi Re",
-      "D": "Din Shagna Da"
+      "A": "दम मारो दम",
+      "B": "प्रेमी",
+      "C": "तू हाय रे",
+      "D": "दीन शगना दा"
     },
     "guest_set": 12,
     "source_url": ""
@@ -1113,10 +1113,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Jashn-E-Bahaara",
-      "B": "Bol Do Na Zara",
-      "C": "Mere Sapno Ki Rani",
-      "D": "Mauja Hi Mauja"
+      "A": "जश्न-ए-बहारा",
+      "B": "बोल दो ना ज़रा",
+      "C": "मेरे सपनों की रानी",
+      "D": "मौजा ही मौजा"
     },
     "guest_set": 12,
     "source_url": ""
@@ -1146,10 +1146,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "DJ Waley Babu",
-      "B": "Mile Ho Tum Humko",
-      "C": "Barso Re",
-      "D": "Pehla Nasha"
+      "A": "डीजे वाले बाबू",
+      "B": "मिले हो तुम हमको",
+      "C": "बरसो रे",
+      "D": "पहला नशा"
     },
     "guest_set": 13,
     "source_url": ""
@@ -1179,10 +1179,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Mile Ho Tum Humko",
-      "B": "Din Shagna Da",
-      "C": "Kamli",
-      "D": "Bol Do Na Zara"
+      "A": "मिले हो तुम हमको",
+      "B": "दीन शगना दा",
+      "C": "कमली",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 13,
     "source_url": ""
@@ -1212,10 +1212,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mere Sapno Ki Rani",
-      "B": "Dooba Dooba",
-      "C": "Hawa Hawai",
-      "D": "Namo Namo"
+      "A": "मेरे सपनों की रानी",
+      "B": "डूबा डूबा",
+      "C": "हवा हवाई",
+      "D": "नमो नमो"
     },
     "guest_set": 14,
     "source_url": ""
@@ -1245,10 +1245,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Chaiyya Chaiyya",
-      "B": "O Sanam",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Dil Chahta Hai"
+      "A": "छैंया-छैंया",
+      "B": "हे सनम",
+      "C": "मोह मोह के धागे",
+      "D": "दिल चाहता है"
     },
     "guest_set": 14,
     "source_url": ""
@@ -1278,10 +1278,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Dooba Dooba",
-      "C": "Namo Namo",
-      "D": "DJ Waley Babu"
+      "A": "दम मारो दम",
+      "B": "डूबा डूबा",
+      "C": "नमो नमो",
+      "D": "डीजे वाले बाबू"
     },
     "guest_set": 15,
     "source_url": ""
@@ -1311,10 +1311,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Namo Namo",
-      "B": "Hai Apna Dil To Aawara",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Teri Mitti"
+      "A": "नमो नमो",
+      "B": "है अपना दिल तो आवारा",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "तेरी मिट्टी"
     },
     "guest_set": 15,
     "source_url": ""
@@ -1344,10 +1344,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Tunak Tunak Tun",
-      "B": "Gulabi Aankhen",
-      "C": "Kamli",
-      "D": "Bol Do Na Zara"
+      "A": "तुनक तुनक तुन",
+      "B": "गुलाबी आँखें",
+      "C": "कमली",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 16,
     "source_url": ""
@@ -1377,10 +1377,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Jalte Hain Jiske Liye",
-      "B": "O Re Piya",
-      "C": "Kal Ho Naa Ho",
-      "D": "Dooba Dooba"
+      "A": "जलते हैं जिसके लिए",
+      "B": "ओ रे पिया",
+      "C": "कल हो ना हो",
+      "D": "डूबा डूबा"
     },
     "guest_set": 16,
     "source_url": ""
@@ -1410,10 +1410,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dil Deewana Bin Sajna Ke",
-      "B": "Teri Deewani",
-      "C": "Barso Re",
-      "D": "Hai Apna Dil To Aawara"
+      "A": "दिल दीवाना बिन सजना के",
+      "B": "तेरी दीवानी",
+      "C": "बरसो रे",
+      "D": "है अपना दिल तो आवारा"
     },
     "guest_set": 17,
     "source_url": ""
@@ -1443,10 +1443,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "O Sanam",
-      "C": "Saat Samundar Paar",
-      "D": "Tu Hi Re"
+      "A": "दम मारो दम",
+      "B": "हे सनम",
+      "C": "सात समुंदर पार",
+      "D": "तू हाय रे"
     },
     "guest_set": 17,
     "source_url": ""
@@ -1476,10 +1476,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mauja Hi Mauja",
-      "B": "Hawa Hawai",
-      "C": "DJ Waley Babu",
-      "D": "Dum Maro Dum"
+      "A": "मौजा ही मौजा",
+      "B": "हवा हवाई",
+      "C": "डीजे वाले बाबू",
+      "D": "दम मारो दम"
     },
     "guest_set": 18,
     "source_url": ""
@@ -1509,10 +1509,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Chitthi Aayi Hai",
-      "B": "Woh Lamhe",
-      "C": "DJ Waley Babu",
-      "D": "Pehla Nasha"
+      "A": "चिट्ठी आई है",
+      "B": "वो लम्हे",
+      "C": "डीजे वाले बाबू",
+      "D": "पहला नशा"
     },
     "guest_set": 18,
     "source_url": ""
@@ -1542,10 +1542,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Hawa Hawai",
-      "B": "Hothon Se Chhoo Lo Tum",
-      "C": "Dum Maro Dum",
-      "D": "Aashiq Banaya Aapne"
+      "A": "हवा हवाई",
+      "B": "होठों से छू लो तुम",
+      "C": "दम मारो दम",
+      "D": "आशिक बनाया आपने"
     },
     "guest_set": 19,
     "source_url": ""
@@ -1575,10 +1575,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Hothon Se Chhoo Lo Tum",
-      "B": "Mile Ho Tum Humko",
-      "C": "Raataan Lambiyan",
-      "D": "Tip Tip Barsa Paani"
+      "A": "होठों से छू लो तुम",
+      "B": "मिले हो तुम हमको",
+      "C": "रातां लंबियां",
+      "D": "टिप टिप बरसा पानी"
     },
     "guest_set": 19,
     "source_url": ""
@@ -1608,10 +1608,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Din Shagna Da",
-      "B": "Teri Mitti",
-      "C": "Jalte Hain Jiske Liye",
-      "D": "Kal Ho Naa Ho"
+      "A": "दीन शगना दा",
+      "B": "तेरी मिट्टी",
+      "C": "जलते हैं जिसके लिए",
+      "D": "कल हो ना हो"
     },
     "guest_set": 20,
     "source_url": ""
@@ -1641,10 +1641,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Maa Tujhe Salaam",
-      "B": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "C": "Gulabi Aankhen",
-      "D": "Saat Samundar Paar"
+      "A": "माँ तुझे सलाम",
+      "B": "तुझे देखा तो ये जाना सनम",
+      "C": "गुलाबी आँखें",
+      "D": "सात समुंदर पार"
     },
     "guest_set": 20,
     "source_url": ""

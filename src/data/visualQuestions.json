@@ -21,10 +21,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Amitabh Bachchan",
-      "B": "Ravi Shankar",
-      "C": "Virat Kohli",
-      "D": "Rajinikanth"
+      "A": "अमिताभ बच्चन",
+      "B": "रविशंकर",
+      "C": "विराट कोहली",
+      "D": "रजनीकांत"
     },
     "guest_set": 1,
     "source_url": ""
@@ -51,10 +51,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Satyajit Ray",
-      "C": "Mahatma Gandhi",
-      "D": "Indira Gandhi"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "सत्यजीत रे",
+      "C": "महात्मा गांधी",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 1,
     "source_url": ""
@@ -81,10 +81,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Subhas Chandra Bose",
-      "B": "P.V. Sindhu",
-      "C": "Ravi Shankar",
-      "D": "Indira Gandhi"
+      "A": "सुभाष चंद्र बोस",
+      "B": "पी.वी. सिन्धु",
+      "C": "रविशंकर",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 1,
     "source_url": ""
@@ -111,10 +111,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Lata Mangeshkar",
-      "B": "Subhas Chandra Bose",
-      "C": "Shah Rukh Khan",
-      "D": "Zakir Hussain"
+      "A": "लता मंगेशकर",
+      "B": "सुभाष चंद्र बोस",
+      "C": "शाहरुख खान",
+      "D": "ज़ाकिर हुसैन"
     },
     "guest_set": 2,
     "source_url": ""
@@ -141,10 +141,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mary Kom",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Vikram Sarabhai",
-      "D": "A.R. Rahman"
+      "A": "मैरी कॉम",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "विक्रम साराभाई",
+      "D": "ए.आर. रहमान"
     },
     "guest_set": 2,
     "source_url": ""
@@ -171,10 +171,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "M. F. Husain",
-      "B": "Rabindranath Tagore",
-      "C": "Sridevi",
-      "D": "Jawaharlal Nehru"
+      "A": "एम. एफ. हुसैन",
+      "B": "रवीन्द्रनाथ टैगोर",
+      "C": "श्री देवी",
+      "D": "जवाहरलाल नेहरू"
     },
     "guest_set": 2,
     "source_url": ""
@@ -201,10 +201,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rajinikanth",
-      "B": "Rani Lakshmibai",
-      "C": "Amartya Sen",
-      "D": "Mary Kom"
+      "A": "रजनीकांत",
+      "B": "रानी लक्ष्मीबाई",
+      "C": "अमर्त्य सेन",
+      "D": "मैरी कॉम"
     },
     "guest_set": 3,
     "source_url": ""
@@ -231,10 +231,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rani Lakshmibai",
-      "B": "Amartya Sen",
-      "C": "Dadabhai Naoroji",
-      "D": "A. P. J. Abdul Kalam"
+      "A": "रानी लक्ष्मीबाई",
+      "B": "अमर्त्य सेन",
+      "C": "दादाभाई नौरोजी",
+      "D": "ए. पी. जे. अब्दुल कलाम"
     },
     "guest_set": 3,
     "source_url": ""
@@ -261,10 +261,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kalpana Chawla",
-      "B": "Jawaharlal Nehru",
-      "C": "M. F. Husain",
-      "D": "Zakir Hussain"
+      "A": "कल्पना चावला",
+      "B": "जवाहरलाल नेहरू",
+      "C": "एम. एफ. हुसैन",
+      "D": "ज़ाकिर हुसैन"
     },
     "guest_set": 3,
     "source_url": ""
@@ -291,10 +291,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Shah Rukh Khan",
-      "B": "Jawaharlal Nehru",
-      "C": "Lata Mangeshkar",
-      "D": "Raja Ravi Varma"
+      "A": "शाहरुख खान",
+      "B": "जवाहरलाल नेहरू",
+      "C": "लता मंगेशकर",
+      "D": "राजा रवि वर्मा"
     },
     "guest_set": 4,
     "source_url": ""
@@ -321,10 +321,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Mother Teresa",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ratan Tata"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "मदर टेरेसा",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रतन टाटा"
     },
     "guest_set": 4,
     "source_url": ""
@@ -351,10 +351,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "P.V. Sindhu",
-      "B": "Satyajit Ray",
-      "C": "Sachin Tendulkar",
-      "D": "Mahatma Gandhi"
+      "A": "पी.वी. सिन्धु",
+      "B": "सत्यजीत रे",
+      "C": "सचिन तेंदुलकर",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 4,
     "source_url": ""
@@ -381,10 +381,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Rajinikanth",
-      "C": "A.R. Rahman",
-      "D": "Sarojini Naidu"
+      "A": "सी. वी. रमन",
+      "B": "रजनीकांत",
+      "C": "ए.आर. रहमान",
+      "D": "सरोजिनी नायडू"
     },
     "guest_set": 5,
     "source_url": ""
@@ -411,10 +411,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Bhimsen Joshi",
-      "C": "A.P.J. Abdul Kalam",
-      "D": "M. F. Husain"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "भीमसेन जोशी",
+      "C": "ए.पी.जे. अब्दुल कलाम",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 5,
     "source_url": ""
@@ -441,10 +441,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Bal Gangadhar Tilak",
-      "B": "Amitabh Bachchan",
-      "C": "Homi J. Bhabha",
-      "D": "A. P. J. Abdul Kalam"
+      "A": "बाल गंगाधर तिलक",
+      "B": "अमिताभ बच्चन",
+      "C": "होमी जे भाभा",
+      "D": "ए. पी. जे. अब्दुल कलाम"
     },
     "guest_set": 5,
     "source_url": ""
@@ -471,10 +471,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Asha Bhosle",
-      "B": "Subhas Chandra Bose",
-      "C": "M. S. Subbulakshmi",
-      "D": "Mary Kom"
+      "A": "आशा भोसले",
+      "B": "सुभाष चंद्र बोस",
+      "C": "एम. एस. सुब्बुलक्ष्मी",
+      "D": "मैरी कॉम"
     },
     "guest_set": 6,
     "source_url": ""
@@ -501,10 +501,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Sridevi",
-      "B": "C. V. Raman",
-      "C": "Jawaharlal Nehru",
-      "D": "Satyajit Ray"
+      "A": "श्री देवी",
+      "B": "सी. वी. रमन",
+      "C": "जवाहरलाल नेहरू",
+      "D": "सत्यजीत रे"
     },
     "guest_set": 6,
     "source_url": ""
@@ -531,10 +531,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Ravi Shankar",
-      "C": "Amartya Sen",
-      "D": "Mahatma Gandhi"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "रविशंकर",
+      "C": "अमर्त्य सेन",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 6,
     "source_url": ""
@@ -561,10 +561,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Sachin Tendulkar",
-      "B": "Kalpana Chawla",
-      "C": "Sridevi",
-      "D": "Rani Lakshmibai"
+      "A": "सचिन तेंदुलकर",
+      "B": "कल्पना चावला",
+      "C": "श्री देवी",
+      "D": "रानी लक्ष्मीबाई"
     },
     "guest_set": 7,
     "source_url": ""
@@ -591,10 +591,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Mary Kom",
-      "D": "Amartya Sen"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "मैरी कॉम",
+      "D": "अमर्त्य सेन"
     },
     "guest_set": 7,
     "source_url": ""
@@ -621,10 +621,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Jawaharlal Nehru",
-      "B": "Dadabhai Naoroji",
-      "C": "Mother Teresa",
-      "D": "Deepika Padukone"
+      "A": "जवाहरलाल नेहरू",
+      "B": "दादाभाई नौरोजी",
+      "C": "मदर टेरेसा",
+      "D": "दीपिका पादुकोन"
     },
     "guest_set": 7,
     "source_url": ""
@@ -651,10 +651,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "A.P.J. Abdul Kalam",
-      "C": "M.S. Dhoni",
-      "D": "M. F. Husain"
+      "A": "सी. वी. रमन",
+      "B": "ए.पी.जे. अब्दुल कलाम",
+      "C": "एमएस। धोनी",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -681,10 +681,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Sarojini Naidu",
-      "C": "Priyanka Chopra",
-      "D": "C. V. Raman"
+      "A": "इंदिरा गांधी",
+      "B": "सरोजिनी नायडू",
+      "C": "प्रियंका चोपड़ा",
+      "D": "सी. वी. रमन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -711,10 +711,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Sarojini Naidu",
-      "C": "Virat Kohli",
-      "D": "M. F. Husain"
+      "A": "इंदिरा गांधी",
+      "B": "सरोजिनी नायडू",
+      "C": "विराट कोहली",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -741,10 +741,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Homi J. Bhabha",
-      "B": "Vikram Sarabhai",
-      "C": "Amartya Sen",
-      "D": "Virat Kohli"
+      "A": "होमी जे भाभा",
+      "B": "विक्रम साराभाई",
+      "C": "अमर्त्य सेन",
+      "D": "विराट कोहली"
     },
     "guest_set": 9,
     "source_url": ""
@@ -771,10 +771,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Vikram Sarabhai",
-      "B": "M. S. Subbulakshmi",
-      "C": "Bhimsen Joshi",
-      "D": "Shah Rukh Khan"
+      "A": "विक्रम साराभाई",
+      "B": "एम. एस. सुब्बुलक्ष्मी",
+      "C": "भीमसेन जोशी",
+      "D": "शाहरुख खान"
     },
     "guest_set": 9,
     "source_url": ""
@@ -801,10 +801,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Lata Mangeshkar",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ravi Shankar"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "लता मंगेशकर",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रविशंकर"
     },
     "guest_set": 9,
     "source_url": ""
@@ -831,10 +831,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "P.V. Sindhu",
-      "B": "Mother Teresa",
-      "C": "M. S. Subbulakshmi",
-      "D": "Vikram Sarabhai"
+      "A": "पी.वी. सिन्धु",
+      "B": "मदर टेरेसा",
+      "C": "एम. एस. सुब्बुलक्ष्मी",
+      "D": "विक्रम साराभाई"
     },
     "guest_set": 10,
     "source_url": ""
@@ -861,10 +861,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Raja Ravi Varma",
-      "B": "Mother Teresa",
-      "C": "Zakir Hussain",
-      "D": "Indira Gandhi"
+      "A": "राजा रवि वर्मा",
+      "B": "मदर टेरेसा",
+      "C": "ज़ाकिर हुसैन",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 10,
     "source_url": ""
@@ -891,10 +891,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Mary Kom",
-      "C": "Indira Gandhi",
-      "D": "Bhimsen Joshi"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "मैरी कॉम",
+      "C": "इंदिरा गांधी",
+      "D": "भीमसेन जोशी"
     },
     "guest_set": 10,
     "source_url": ""
@@ -921,10 +921,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Priyanka Chopra",
-      "C": "Raja Ravi Varma",
-      "D": "Mary Kom"
+      "A": "सी. वी. रमन",
+      "B": "प्रियंका चोपड़ा",
+      "C": "राजा रवि वर्मा",
+      "D": "मैरी कॉम"
     },
     "guest_set": 11,
     "source_url": ""
@@ -951,10 +951,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "P.V. Sindhu",
-      "C": "Rani Lakshmibai",
-      "D": "M. F. Husain"
+      "A": "इंदिरा गांधी",
+      "B": "पी.वी. सिन्धु",
+      "C": "रानी लक्ष्मीबाई",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 11,
     "source_url": ""
@@ -981,10 +981,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Mary Kom",
-      "B": "Kalpana Chawla",
-      "C": "Priyanka Chopra",
-      "D": "Mahatma Gandhi"
+      "A": "मैरी कॉम",
+      "B": "कल्पना चावला",
+      "C": "प्रियंका चोपड़ा",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 12,
     "source_url": ""
@@ -1011,10 +1011,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Subhas Chandra Bose",
-      "C": "Raja Ravi Varma",
-      "D": "Sridevi"
+      "A": "इंदिरा गांधी",
+      "B": "सुभाष चंद्र बोस",
+      "C": "राजा रवि वर्मा",
+      "D": "श्री देवी"
     },
     "guest_set": 12,
     "source_url": ""
@@ -1041,10 +1041,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Subhas Chandra Bose",
-      "B": "A. P. J. Abdul Kalam",
-      "C": "Lata Mangeshkar",
-      "D": "Virat Kohli"
+      "A": "सुभाष चंद्र बोस",
+      "B": "ए. पी. जे. अब्दुल कलाम",
+      "C": "लता मंगेशकर",
+      "D": "विराट कोहली"
     },
     "guest_set": 13,
     "source_url": ""
@@ -1071,10 +1071,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Deepika Padukone",
-      "B": "Dadasaheb Phalke",
-      "C": "Homi J. Bhabha",
-      "D": "Satyajit Ray"
+      "A": "दीपिका पादुकोन",
+      "B": "दादा साहब फाल्के",
+      "C": "होमी जे भाभा",
+      "D": "सत्यजीत रे"
     },
     "guest_set": 13,
     "source_url": ""
@@ -1101,10 +1101,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "M. F. Husain",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Lata Mangeshkar",
-      "D": "Ravi Shankar"
+      "A": "एम. एफ. हुसैन",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "लता मंगेशकर",
+      "D": "रविशंकर"
     },
     "guest_set": 14,
     "source_url": ""
@@ -1131,10 +1131,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Homi J. Bhabha",
-      "C": "Ratan Tata",
-      "D": "Sridevi"
+      "A": "सी. वी. रमन",
+      "B": "होमी जे भाभा",
+      "C": "रतन टाटा",
+      "D": "श्री देवी"
     },
     "guest_set": 14,
     "source_url": ""
@@ -1161,10 +1161,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Jawaharlal Nehru",
-      "B": "Sachin Tendulkar",
-      "C": "C. V. Raman",
-      "D": "Sardar Vallabhbhai Patel"
+      "A": "जवाहरलाल नेहरू",
+      "B": "सचिन तेंदुलकर",
+      "C": "सी. वी. रमन",
+      "D": "सरदार वल्लभभाई पटेल"
     },
     "guest_set": 15,
     "source_url": ""
@@ -1191,10 +1191,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Lata Mangeshkar",
-      "B": "Priyanka Chopra",
-      "C": "Rabindranath Tagore",
-      "D": "Dadasaheb Phalke"
+      "A": "लता मंगेशकर",
+      "B": "प्रियंका चोपड़ा",
+      "C": "रवीन्द्रनाथ टैगोर",
+      "D": "दादा साहब फाल्के"
     },
     "guest_set": 15,
     "source_url": ""
@@ -1221,10 +1221,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Sarojini Naidu",
-      "B": "A.P.J. Abdul Kalam",
-      "C": "Bhimsen Joshi",
-      "D": "Amitabh Bachchan"
+      "A": "सरोजिनी नायडू",
+      "B": "ए.पी.जे. अब्दुल कलाम",
+      "C": "भीमसेन जोशी",
+      "D": "अमिताभ बच्चन"
     },
     "guest_set": 16,
     "source_url": ""
@@ -1251,10 +1251,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Deepika Padukone",
-      "C": "Ravi Shankar",
-      "D": "Dadasaheb Phalke"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "दीपिका पादुकोन",
+      "C": "रविशंकर",
+      "D": "दादा साहब फाल्के"
     },
     "guest_set": 16,
     "source_url": ""
@@ -1281,10 +1281,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dadabhai Naoroji",
-      "B": "Shah Rukh Khan",
-      "C": "Sardar Vallabhbhai Patel",
-      "D": "Kalpana Chawla"
+      "A": "दादाभाई नौरोजी",
+      "B": "शाहरुख खान",
+      "C": "सरदार वल्लभभाई पटेल",
+      "D": "कल्पना चावला"
     },
     "guest_set": 17,
     "source_url": ""
@@ -1311,10 +1311,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Vikram Sarabhai",
-      "B": "B. R. Ambedkar",
-      "C": "Sarojini Naidu",
-      "D": "Asha Bhosle"
+      "A": "विक्रम साराभाई",
+      "B": "बी. आर. अम्बेडकर",
+      "C": "सरोजिनी नायडू",
+      "D": "आशा भोसले"
     },
     "guest_set": 17,
     "source_url": ""
@@ -1341,10 +1341,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Rajinikanth",
-      "B": "Ratan Tata",
-      "C": "Amitabh Bachchan",
-      "D": "Asha Bhosle"
+      "A": "रजनीकांत",
+      "B": "रतन टाटा",
+      "C": "अमिताभ बच्चन",
+      "D": "आशा भोसले"
     },
     "guest_set": 18,
     "source_url": ""
@@ -1371,10 +1371,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rani Lakshmibai",
-      "B": "A.R. Rahman",
-      "C": "Dadabhai Naoroji",
-      "D": "Jawaharlal Nehru"
+      "A": "रानी लक्ष्मीबाई",
+      "B": "ए.आर. रहमान",
+      "C": "दादाभाई नौरोजी",
+      "D": "जवाहरलाल नेहरू"
     },
     "guest_set": 18,
     "source_url": ""
@@ -1401,10 +1401,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Raja Ravi Varma",
-      "B": "Satyajit Ray",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ratan Tata"
+      "A": "राजा रवि वर्मा",
+      "B": "सत्यजीत रे",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रतन टाटा"
     },
     "guest_set": 19,
     "source_url": ""
@@ -1431,10 +1431,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Bal Gangadhar Tilak",
-      "B": "Satyajit Ray",
-      "C": "Virat Kohli",
-      "D": "Ravi Shankar"
+      "A": "बाल गंगाधर तिलक",
+      "B": "सत्यजीत रे",
+      "C": "विराट कोहली",
+      "D": "रविशंकर"
     },
     "guest_set": 19,
     "source_url": ""
@@ -1461,10 +1461,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "M.S. Dhoni",
-      "B": "Ravi Shankar",
-      "C": "Rabindranath Tagore",
-      "D": "C. V. Raman"
+      "A": "एमएस। धोनी",
+      "B": "रविशंकर",
+      "C": "रवीन्द्रनाथ टैगोर",
+      "D": "सी. वी. रमन"
     },
     "guest_set": 20,
     "source_url": ""
@@ -1491,10 +1491,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Bhimsen Joshi",
-      "C": "Virat Kohli",
-      "D": "Dadabhai Naoroji"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "भीमसेन जोशी",
+      "C": "विराट कोहली",
+      "D": "दादाभाई नौरोजी"
     },
     "guest_set": 20,
     "source_url": ""

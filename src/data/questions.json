@@ -490,7 +490,7 @@
       "A": "अताहुल्पा",
       "B": "मोक्टेज़ुमा II",
       "C": "पचकुटी",
-      "D": "Cuauhtemoc"
+      "D": "कुआउतेमोक"
     }
   },
   {
@@ -1794,7 +1794,7 @@
     "source_info": "User-supplied KBC School Edition extraction; answer retained from supplied source.",
     "options_hi": {
       "A": "दो बिगहा जमीन",
-      "B": "भारत माता",
+      "B": "मदर इंडिया",
       "C": "आवारा",
       "D": "प्यासा"
     }
@@ -3544,7 +3544,14 @@
     "explanation": "Parvati is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Parvati",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "गणेश की माता कौन हैं?",
+    "options_hi": {
+      "A": "गरुड़",
+      "B": "युधिष्ठिर",
+      "C": "अभिमन्यु",
+      "D": "पार्वती"
+    }
   },
   {
     "id": "ADD-002",
@@ -3563,7 +3570,14 @@
     "explanation": "Garuda is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Garuda",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भगवान विष्णु का वाहन कौन-सा पक्षी है?",
+    "options_hi": {
+      "A": "युधिष्ठिर",
+      "B": "अभिमन्यु",
+      "C": "गरुड़",
+      "D": "वाल्मीकि"
+    }
   },
   {
     "id": "ADD-003",
@@ -3582,7 +3596,14 @@
     "explanation": "Yudhishthira is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Yudhishthira",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पांडवों में सबसे बड़ा कौन है?",
+    "options_hi": {
+      "A": "अभिमन्यु",
+      "B": "युधिष्ठिर",
+      "C": "वाल्मीकि",
+      "D": "व्यास"
+    }
   },
   {
     "id": "ADD-004",
@@ -3601,7 +3622,14 @@
     "explanation": "Abhimanyu is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Abhimanyu",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "अर्जुन और सुभद्रा का पुत्र कौन था?",
+    "options_hi": {
+      "A": "अभिमन्यु",
+      "B": "वाल्मीकि",
+      "C": "व्यास",
+      "D": "गंगा"
+    }
   },
   {
     "id": "ADD-005",
@@ -3620,7 +3648,14 @@
     "explanation": "Valmiki is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Valmiki",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "संस्कृत रामायण की रचना किसने की?",
+    "options_hi": {
+      "A": "व्यास",
+      "B": "गंगा",
+      "C": "लक्ष्मण",
+      "D": "वाल्मीकि"
+    }
   },
   {
     "id": "ADD-006",
@@ -3639,7 +3674,14 @@
     "explanation": "Vyasa is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Vyasa",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "महाभारत की रचना किसने की?",
+    "options_hi": {
+      "A": "गंगा",
+      "B": "लक्ष्मण",
+      "C": "व्यास",
+      "D": "अंजना"
+    }
   },
   {
     "id": "ADD-007",
@@ -3658,7 +3700,14 @@
     "explanation": "Ganga is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Ganga",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस नदी के बारे में कहा जाता है कि वह शिव की जटाओं से धरती पर उतरी?",
+    "options_hi": {
+      "A": "लक्ष्मण",
+      "B": "गंगा",
+      "C": "अंजना",
+      "D": "रावण"
+    }
   },
   {
     "id": "ADD-008",
@@ -3677,7 +3726,14 @@
     "explanation": "Lakshmana is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Lakshmana",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "वनवास के दौरान राम के साथ कौन-से समर्पित भाई गए थे?",
+    "options_hi": {
+      "A": "लक्ष्मण",
+      "B": "अंजना",
+      "C": "रावण",
+      "D": "कृष्ण"
+    }
   },
   {
     "id": "ADD-009",
@@ -3696,7 +3752,14 @@
     "explanation": "Anjana is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Anjana",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "हनुमान की माँ का नाम क्या था?",
+    "options_hi": {
+      "A": "रावण",
+      "B": "कृष्ण",
+      "C": "कोदंड",
+      "D": "अंजना"
+    }
   },
   {
     "id": "ADD-010",
@@ -3715,7 +3778,14 @@
     "explanation": "Ravana is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Ravana",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "रामायण में लंका का राजा कौन था?",
+    "options_hi": {
+      "A": "कृष्ण",
+      "B": "कोदंड",
+      "C": "रावण",
+      "D": "भीम"
+    }
   },
   {
     "id": "ADD-011",
@@ -3734,7 +3804,14 @@
     "explanation": "Krishna is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Krishna",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भगवद्गीता में अर्जुन के सारथी और मार्गदर्शक कौन थे?",
+    "options_hi": {
+      "A": "कोदंड",
+      "B": "कृष्ण",
+      "C": "भीम",
+      "D": "गणेश"
+    }
   },
   {
     "id": "ADD-012",
@@ -3753,7 +3830,14 @@
     "explanation": "Kodanda is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kodanda",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भगवान राम के धनुष का नाम क्या था?",
+    "options_hi": {
+      "A": "कोदंड",
+      "B": "भीम",
+      "C": "गणेश",
+      "D": "धृतराष्ट्र"
+    }
   },
   {
     "id": "ADD-013",
@@ -3772,7 +3856,14 @@
     "explanation": "Bhima is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bhima",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "अपनी अपार शक्ति के लिए कौन-से पांडव प्रसिद्ध थे?",
+    "options_hi": {
+      "A": "गणेश",
+      "B": "धृतराष्ट्र",
+      "C": "शबरी",
+      "D": "भीम"
+    }
   },
   {
     "id": "ADD-014",
@@ -3791,7 +3882,14 @@
     "explanation": "Parvati is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Parvati",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "शिव की पत्नी कौन थी?",
+    "options_hi": {
+      "A": "गरुड़",
+      "B": "युधिष्ठिर",
+      "C": "पार्वती",
+      "D": "अभिमन्यु"
+    }
   },
   {
     "id": "ADD-015",
@@ -3810,7 +3908,14 @@
     "explanation": "Ganesha is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Ganesha",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस देवता को परंपरागत रूप से हाथी के सिर के साथ दर्शाया जाता है?",
+    "options_hi": {
+      "A": "धृतराष्ट्र",
+      "B": "गणेश",
+      "C": "शबरी",
+      "D": "पाञ्चजन्य"
+    }
   },
   {
     "id": "ADD-016",
@@ -3829,7 +3934,14 @@
     "explanation": "Dhritarashtra is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Dhritarashtra",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौरवों का पिता कौन था?",
+    "options_hi": {
+      "A": "धृतराष्ट्र",
+      "B": "शबरी",
+      "C": "पाञ्चजन्य",
+      "D": "कुंती"
+    }
   },
   {
     "id": "ADD-017",
@@ -3848,7 +3960,14 @@
     "explanation": "Shabari is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shabari",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "राम को बेर अर्पित करने के लिए किस भक्त को याद किया जाता है?",
+    "options_hi": {
+      "A": "पाञ्चजन्य",
+      "B": "कुंती",
+      "C": "रामायण",
+      "D": "शबरी"
+    }
   },
   {
     "id": "ADD-018",
@@ -3867,7 +3986,14 @@
     "explanation": "Panchajanya is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Panchajanya",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कृष्ण का शंख का नाम क्या था?",
+    "options_hi": {
+      "A": "कुंती",
+      "B": "रामायण",
+      "C": "पाञ्चजन्य",
+      "D": "पार्वती"
+    }
   },
   {
     "id": "ADD-019",
@@ -3886,7 +4012,14 @@
     "explanation": "Kunti is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kunti",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पांडवों की माता कौन थी?",
+    "options_hi": {
+      "A": "रामायण",
+      "B": "कुंती",
+      "C": "पार्वती",
+      "D": "गरुड़"
+    }
   },
   {
     "id": "ADD-020",
@@ -3905,7 +4038,14 @@
     "explanation": "Ramayana is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Ramayana",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा महाकाव्य राम की लंका यात्रा की कहानी कहता है?",
+    "options_hi": {
+      "A": "रामायण",
+      "B": "पार्वती",
+      "C": "गरुड़",
+      "D": "युधिष्ठिर"
+    }
   },
   {
     "id": "ADD-021",
@@ -3924,7 +4064,14 @@
     "explanation": "Bharatanatyam is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bharatanatyam",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "तमिलनाडु से कौन-सा शास्त्रीय नृत्य जुड़ा है?",
+    "options_hi": {
+      "A": "कथकली",
+      "B": "कथक",
+      "C": "ओडिसी",
+      "D": "भरतनाट्यम"
+    }
   },
   {
     "id": "ADD-022",
@@ -3943,7 +4090,14 @@
     "explanation": "Kathakali is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kathakali",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "केरल से कौन-सी शास्त्रीय नृत्य-नाटिका जुड़ी है?",
+    "options_hi": {
+      "A": "कथक",
+      "B": "ओडिसी",
+      "C": "कथकली",
+      "D": "बिहार"
+    }
   },
   {
     "id": "ADD-023",
@@ -3962,7 +4116,14 @@
     "explanation": "Kathak is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kathak",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "उत्तर प्रदेश की कौन-सी नृत्य शैली का नाम कथावाचकों से जुड़ा है?",
+    "options_hi": {
+      "A": "ओडिसी",
+      "B": "कथक",
+      "C": "बिहार",
+      "D": "कोणार्क"
+    }
   },
   {
     "id": "ADD-024",
@@ -3981,7 +4142,14 @@
     "explanation": "Odissi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Odissi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस शास्त्रीय नृत्य शैली की उत्पत्ति ओडिशा में हुई?",
+    "options_hi": {
+      "A": "ओडिसी",
+      "B": "बिहार",
+      "C": "कोणार्क",
+      "D": "मुंबई"
+    }
   },
   {
     "id": "ADD-025",
@@ -4000,7 +4168,14 @@
     "explanation": "Bihar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bihar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा राज्य मधुबनी की हस्त-चित्रित कला के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "कोणार्क",
+      "B": "मुंबई",
+      "C": "ताजमहल",
+      "D": "बिहार"
+    }
   },
   {
     "id": "ADD-026",
@@ -4019,7 +4194,14 @@
     "explanation": "Konark is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Konark",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय शहर कोणार्क के सूर्य मंदिर के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "मुंबई",
+      "B": "ताजमहल",
+      "C": "कोणार्क",
+      "D": "नागालैंड"
+    }
   },
   {
     "id": "ADD-027",
@@ -4038,7 +4220,14 @@
     "explanation": "Mumbai is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Mumbai",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "गेटवे ऑफ इंडिया किस शहर में स्थित है?",
+    "options_hi": {
+      "A": "ताजमहल",
+      "B": "मुंबई",
+      "C": "नागालैंड",
+      "D": "दिवाली"
+    }
   },
   {
     "id": "ADD-028",
@@ -4057,7 +4246,14 @@
     "explanation": "Taj Mahal is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Taj_Mahal",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "आगरा में कौन सा स्मारक शाहजहाँ ने मकबरे के रूप में बनवाया था?",
+    "options_hi": {
+      "A": "ताजमहल",
+      "B": "नागालैंड",
+      "C": "दिवाली",
+      "D": "पोंगल"
+    }
   },
   {
     "id": "ADD-029",
@@ -4076,7 +4272,14 @@
     "explanation": "Nagaland is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Nagaland",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय राज्य हॉर्नबिल महोत्सव के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "दिवाली",
+      "B": "पोंगल",
+      "C": "सितार",
+      "D": "नागालैंड"
+    }
   },
   {
     "id": "ADD-030",
@@ -4095,7 +4298,14 @@
     "explanation": "Diwali is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Diwali",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा त्योहार व्यापक रूप से रोशनी के त्योहार के रूप में जाना जाता है?",
+    "options_hi": {
+      "A": "पोंगल",
+      "B": "सितार",
+      "C": "दिवाली",
+      "D": "पंजाब"
+    }
   },
   {
     "id": "ADD-031",
@@ -4114,7 +4324,14 @@
     "explanation": "Pongal is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Pongal",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "जनवरी में तमिलनाडु में कौन सा फसल उत्सव मनाया जाता है?",
+    "options_hi": {
+      "A": "सितार",
+      "B": "पोंगल",
+      "C": "पंजाब",
+      "D": "वाराणसी"
+    }
   },
   {
     "id": "ADD-032",
@@ -4133,7 +4350,14 @@
     "explanation": "Sitar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Sitar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "रविशंकर से जुड़ा तार वाला वाद्य यंत्र कौन-सा है?",
+    "options_hi": {
+      "A": "सितार",
+      "B": "पंजाब",
+      "C": "वाराणसी",
+      "D": "रानी की वाव"
+    }
   },
   {
     "id": "ADD-033",
@@ -4152,7 +4376,14 @@
     "explanation": "Punjab is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Punjab",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "स्वर्ण मंदिर किस भारतीय राज्य में स्थित है?",
+    "options_hi": {
+      "A": "वाराणसी",
+      "B": "रानी की वाव",
+      "C": "बनारसी रेशम",
+      "D": "पंजाब"
+    }
   },
   {
     "id": "ADD-034",
@@ -4171,7 +4402,14 @@
     "explanation": "Varanasi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Varanasi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय शहर गंगा पर बने घाटों के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "रानी की वाव",
+      "B": "बनारसी रेशम",
+      "C": "वाराणसी",
+      "D": "मिजोरम"
+    }
   },
   {
     "id": "ADD-035",
@@ -4190,7 +4428,14 @@
     "explanation": "Rani ki Vav is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Rani_ki_Vav",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "यूनेस्को-सूचीबद्ध कौन सी बावड़ी पाटन, गुजरात में स्थित है?",
+    "options_hi": {
+      "A": "बनारसी रेशम",
+      "B": "रानी की वाव",
+      "C": "मिजोरम",
+      "D": "हिंदुस्तानी"
+    }
   },
   {
     "id": "ADD-036",
@@ -4209,7 +4454,14 @@
     "explanation": "Banarasi silk is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Banarasi_silk",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "वाराणसी किस पारंपरिक भारतीय वस्त्र के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "बनारसी रेशम",
+      "B": "मिजोरम",
+      "C": "हिंदुस्तानी",
+      "D": "कर्नाटक संगीत"
+    }
   },
   {
     "id": "ADD-037",
@@ -4228,7 +4480,14 @@
     "explanation": "Mizoram is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Mizoram",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा राज्य चेराव नामक बांस नृत्य के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "हिंदुस्तानी",
+      "B": "कर्नाटक संगीत",
+      "C": "कुतुब मीनार",
+      "D": "मिजोरम"
+    }
   },
   {
     "id": "ADD-038",
@@ -4247,7 +4506,14 @@
     "explanation": "Hindustani is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Hindustani",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी शास्त्रीय संगीत परंपरा मुख्यतः उत्तर भारत से सम्बंधित है?",
+    "options_hi": {
+      "A": "कर्नाटक संगीत",
+      "B": "कुतुब मीनार",
+      "C": "हिंदुस्तानी",
+      "D": "केरल"
+    }
   },
   {
     "id": "ADD-039",
@@ -4266,7 +4532,14 @@
     "explanation": "Carnatic is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Carnatic",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी शास्त्रीय संगीत परंपरा मुख्यतः दक्षिण भारत से सम्बंधित है?",
+    "options_hi": {
+      "A": "कुतुब मीनार",
+      "B": "कर्नाटक संगीत",
+      "C": "केरल",
+      "D": "रक्षाबंधन"
+    }
   },
   {
     "id": "ADD-040",
@@ -4285,7 +4558,14 @@
     "explanation": "Qutub Minar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Qutub_Minar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "दिल्ली में कौन सा स्मारक कुतुबुद्दीन ऐबक और उसके उत्तराधिकारियों द्वारा बनवाया गया था?",
+    "options_hi": {
+      "A": "कुतुब मीनार",
+      "B": "केरल",
+      "C": "रक्षाबंधन",
+      "D": "महाराष्ट्र"
+    }
   },
   {
     "id": "ADD-041",
@@ -4304,7 +4584,14 @@
     "explanation": "Kerala is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kerala",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय राज्य अलाप्पुझा के बैकवाटर के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "रक्षाबंधन",
+      "B": "महाराष्ट्र",
+      "C": "कोलम",
+      "D": "केरल"
+    }
   },
   {
     "id": "ADD-042",
@@ -4323,7 +4610,14 @@
     "explanation": "Raksha Bandhan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Raksha_Bandhan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भाई-बहन के रिश्ते का उत्सव कौन-सा है?",
+    "options_hi": {
+      "A": "महाराष्ट्र",
+      "B": "कोलम",
+      "C": "रक्षाबंधन",
+      "D": "हैदराबाद"
+    }
   },
   {
     "id": "ADD-043",
@@ -4342,7 +4636,14 @@
     "explanation": "Maharashtra is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Maharashtra",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "अजंता की गुफाएँ किस राज्य में स्थित हैं?",
+    "options_hi": {
+      "A": "कोलम",
+      "B": "महाराष्ट्र",
+      "C": "हैदराबाद",
+      "D": "असम"
+    }
   },
   {
     "id": "ADD-044",
@@ -4361,7 +4662,14 @@
     "explanation": "Kolam is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kolam",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "दक्षिण भारत में चावल के आटे से फर्श पर रंगीन आकृतियाँ बनाने की कला को क्या कहते हैं?",
+    "options_hi": {
+      "A": "कोलम",
+      "B": "हैदराबाद",
+      "C": "असम",
+      "D": "भरतनाट्यम"
+    }
   },
   {
     "id": "ADD-045",
@@ -4380,7 +4688,14 @@
     "explanation": "Hyderabad is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Hyderabad",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय शहर चारमीनार के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "असम",
+      "B": "भरतनाट्यम",
+      "C": "कथकली",
+      "D": "हैदराबाद"
+    }
   },
   {
     "id": "ADD-046",
@@ -4399,7 +4714,14 @@
     "explanation": "Assam is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Assam",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत का कौन सा राज्य बिहू त्यौहार के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "भरतनाट्यम",
+      "B": "कथकली",
+      "C": "असम",
+      "D": "कथक"
+    }
   },
   {
     "id": "ADD-047",
@@ -4418,7 +4740,14 @@
     "explanation": "Satyajit Ray is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Satyajit_Ray",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पाथेर पांचाली फिल्म का निर्देशन किसने किया था?",
+    "options_hi": {
+      "A": "अनिल कपूर",
+      "B": "सत्यजीत रे",
+      "C": "नरगिस",
+      "D": "शोले"
+    }
   },
   {
     "id": "ADD-048",
@@ -4437,7 +4766,14 @@
     "explanation": "Anil Kapoor is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Anil_Kapoor",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म मिस्टर इंडिया में शीर्षक भूमिका किस अभिनेता ने निभाई थी?",
+    "options_hi": {
+      "A": "अनिल कपूर",
+      "B": "नरगिस",
+      "C": "शोले",
+      "D": "नितेश तिवारी"
+    }
   },
   {
     "id": "ADD-049",
@@ -4456,7 +4792,14 @@
     "explanation": "Nargis is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Nargis",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "मदर इंडिया फिल्म में मुख्य भूमिका किसने निभाई?",
+    "options_hi": {
+      "A": "शोले",
+      "B": "नितेश तिवारी",
+      "C": "अमिताभ बच्चन",
+      "D": "नरगिस"
+    }
   },
   {
     "id": "ADD-050",
@@ -4475,7 +4818,14 @@
     "explanation": "Sholay is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Sholay",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस फिल्म में जय और वीरू नाम के किरदार हैं?",
+    "options_hi": {
+      "A": "नितेश तिवारी",
+      "B": "अमिताभ बच्चन",
+      "C": "शोले",
+      "D": "ए आर रहमान"
+    }
   },
   {
     "id": "ADD-051",
@@ -4494,7 +4844,14 @@
     "explanation": "Nitesh Tiwari is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Nitesh_Tiwari",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "हिंदी फिल्म दंगल का निर्देशन किसने किया था?",
+    "options_hi": {
+      "A": "अमिताभ बच्चन",
+      "B": "नितेश तिवारी",
+      "C": "ए आर रहमान",
+      "D": "आरआरआर"
+    }
   },
   {
     "id": "ADD-052",
@@ -4513,7 +4870,14 @@
     "explanation": "Amitabh Bachchan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Amitabh_Bachchan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा अभिनेता भारतीय सिनेमा के \"बिग बी\" के नाम से लोकप्रिय है?",
+    "options_hi": {
+      "A": "अमिताभ बच्चन",
+      "B": "ए आर रहमान",
+      "C": "आरआरआर",
+      "D": "गुरुदत्त"
+    }
   },
   {
     "id": "ADD-053",
@@ -4532,7 +4896,14 @@
     "explanation": "A. R. Rahman is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/A._R._Rahman",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म रोजा के लिए संगीत किसने तैयार किया?",
+    "options_hi": {
+      "A": "आरआरआर",
+      "B": "गुरुदत्त",
+      "C": "कंगना रनौत",
+      "D": "ए आर रहमान"
+    }
   },
   {
     "id": "ADD-054",
@@ -4551,7 +4922,14 @@
     "explanation": "RRR is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/RRR",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस भारतीय फिल्म ने \"नातू नातू\" के लिए सर्वश्रेष्ठ मूल गीत का अकादमी पुरस्कार जीता?",
+    "options_hi": {
+      "A": "गुरुदत्त",
+      "B": "कंगना रनौत",
+      "C": "आरआरआर",
+      "D": "चंपानेर"
+    }
   },
   {
     "id": "ADD-055",
@@ -4570,7 +4948,14 @@
     "explanation": "Guru Dutt is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Guru_Dutt",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "1955 की फिल्म प्यासा का निर्देशन किसने किया था?",
+    "options_hi": {
+      "A": "कंगना रनौत",
+      "B": "गुरुदत्त",
+      "C": "चंपानेर",
+      "D": "आमिर खान"
+    }
   },
   {
     "id": "ADD-056",
@@ -4589,7 +4974,14 @@
     "explanation": "Kangana Ranaut is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kangana_Ranaut",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म क्वीन में किस अभिनेत्री ने मुख्य भूमिका निभाई थी?",
+    "options_hi": {
+      "A": "कंगना रनौत",
+      "B": "चंपानेर",
+      "C": "आमिर खान",
+      "D": "के. आसिफ"
+    }
   },
   {
     "id": "ADD-057",
@@ -4608,7 +5000,14 @@
     "explanation": "Champaner is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Champaner",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म लगान में काल्पनिक गांव का नाम क्या है?",
+    "options_hi": {
+      "A": "आमिर खान",
+      "B": "के. आसिफ",
+      "C": "चक दे! इंडिया",
+      "D": "चंपानेर"
+    }
   },
   {
     "id": "ADD-058",
@@ -4627,7 +5026,14 @@
     "explanation": "Aamir Khan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Aamir_Khan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "3 इडियट्स में रैंचो की भूमिका किस अभिनेता ने निभाई?",
+    "options_hi": {
+      "A": "के. आसिफ",
+      "B": "चक दे! इंडिया",
+      "C": "आमिर खान",
+      "D": "शाहरुख खान"
+    }
   },
   {
     "id": "ADD-059",
@@ -4646,7 +5052,14 @@
     "explanation": "K. Asif is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/K._Asif",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म मुगल-ए-आजम का निर्देशन किसने किया था?",
+    "options_hi": {
+      "A": "चक दे! इंडिया",
+      "B": "के. आसिफ",
+      "C": "शाहरुख खान",
+      "D": "ऐश्वर्या राय"
+    }
   },
   {
     "id": "ADD-060",
@@ -4665,7 +5078,14 @@
     "explanation": "Chak De! India is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Chak_De%21_India",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी भारतीय फिल्म कबीर खान द्वारा प्रशिक्षित हॉकी टीम के बारे में है?",
+    "options_hi": {
+      "A": "चक दे! इंडिया",
+      "B": "शाहरुख खान",
+      "C": "ऐश्वर्या राय",
+      "D": "आराधना"
+    }
   },
   {
     "id": "ADD-061",
@@ -4684,7 +5104,14 @@
     "explanation": "Shah Rukh Khan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shah_Rukh_Khan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "1995 की फिल्म दिलवाले दुल्हनिया ले जायेंगे में मुख्य भूमिका किसने निभाई?",
+    "options_hi": {
+      "A": "ऐश्वर्या राय",
+      "B": "आराधना",
+      "C": "राजकुमार हिरानी",
+      "D": "शाहरुख खान"
+    }
   },
   {
     "id": "ADD-062",
@@ -4703,7 +5130,14 @@
     "explanation": "Satyajit Ray is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Satyajit_Ray",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "अपु त्रयी के लिए कौन सा फिल्म निर्माता जाना जाता है?",
+    "options_hi": {
+      "A": "अनिल कपूर",
+      "B": "नरगिस",
+      "C": "सत्यजीत रे",
+      "D": "शोले"
+    }
   },
   {
     "id": "ADD-063",
@@ -4722,7 +5156,14 @@
     "explanation": "Aishwarya Rai is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Aishwarya_Rai",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "देवदास (2002) में शाहरुख खान के साथ किस अभिनेत्री ने अभिनय किया?",
+    "options_hi": {
+      "A": "आराधना",
+      "B": "ऐश्वर्या राय",
+      "C": "राजकुमार हिरानी",
+      "D": "टॉलीवुड"
+    }
   },
   {
     "id": "ADD-064",
@@ -4741,7 +5182,14 @@
     "explanation": "Aradhana is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Aradhana",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "\"मेरे सपनों की रानी\" गाना किस फिल्म में है?",
+    "options_hi": {
+      "A": "आराधना",
+      "B": "राजकुमार हिरानी",
+      "C": "टॉलीवुड",
+      "D": "सत्यजीत रे"
+    }
   },
   {
     "id": "ADD-065",
@@ -4760,7 +5208,14 @@
     "explanation": "Rajkumar Hirani is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Rajkumar_Hirani",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म 3 इडियट्स का निर्देशन किसने किया था?",
+    "options_hi": {
+      "A": "टॉलीवुड",
+      "B": "सत्यजीत रे",
+      "C": "अनिल कपूर",
+      "D": "राजकुमार हिरानी"
+    }
   },
   {
     "id": "ADD-066",
@@ -4779,7 +5234,14 @@
     "explanation": "Tollywood is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Tollywood",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "हैदराबाद स्थित किस भारतीय फ़िल्म उद्योग में तेलुगु फ़िल्में बनती हैं?",
+    "options_hi": {
+      "A": "सत्यजीत रे",
+      "B": "अनिल कपूर",
+      "C": "टॉलीवुड",
+      "D": "नरगिस"
+    }
   },
   {
     "id": "ADD-097",
@@ -4798,7 +5260,14 @@
     "explanation": "Jaipur is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Jaipur",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "राजस्थान की राजधानी क्या है?",
+    "options_hi": {
+      "A": "राजस्थान",
+      "B": "गोदावरी",
+      "C": "दिसपुर",
+      "D": "जयपुर"
+    }
   },
   {
     "id": "ADD-098",
@@ -4817,7 +5286,14 @@
     "explanation": "Rajasthan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Rajasthan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "क्षेत्रफल की दृष्टि से सबसे बड़ा भारतीय राज्य कौन सा है?",
+    "options_hi": {
+      "A": "गोदावरी",
+      "B": "दिसपुर",
+      "C": "राजस्थान",
+      "D": "कर्नाटक"
+    }
   },
   {
     "id": "ADD-099",
@@ -4836,7 +5312,14 @@
     "explanation": "Godavari is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Godavari",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस भारतीय नदी को अक्सर दक्षिण गंगा कहा जाता है?",
+    "options_hi": {
+      "A": "दिसपुर",
+      "B": "गोदावरी",
+      "C": "कर्नाटक",
+      "D": "गोवा"
+    }
   },
   {
     "id": "ADD-100",
@@ -4855,7 +5338,14 @@
     "explanation": "Dispur is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Dispur",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "असम की राजधानी क्या है?",
+    "options_hi": {
+      "A": "दिसपुर",
+      "B": "कर्नाटक",
+      "C": "गोवा",
+      "D": "हिन्द महासागर"
+    }
   },
   {
     "id": "ADD-101",
@@ -4874,7 +5364,14 @@
     "explanation": "Karnataka is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Karnataka",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "बेंगलुरु किस भारतीय राज्य की राजधानी है?",
+    "options_hi": {
+      "A": "गोवा",
+      "B": "हिन्द महासागर",
+      "C": "गंगटोक",
+      "D": "कर्नाटक"
+    }
   },
   {
     "id": "ADD-102",
@@ -4893,7 +5390,14 @@
     "explanation": "Goa is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Goa",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "क्षेत्रफल की दृष्टि से भारत का सबसे छोटा राज्य कौन सा है?",
+    "options_hi": {
+      "A": "हिन्द महासागर",
+      "B": "गंगटोक",
+      "C": "गोवा",
+      "D": "कंचनजंघा"
+    }
   },
   {
     "id": "ADD-103",
@@ -4912,7 +5416,14 @@
     "explanation": "Indian Ocean is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Indian_Ocean",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के दक्षिण में कौन सा महासागर स्थित है?",
+    "options_hi": {
+      "A": "गंगटोक",
+      "B": "हिन्द महासागर",
+      "C": "कंचनजंघा",
+      "D": "असम"
+    }
   },
   {
     "id": "ADD-104",
@@ -4931,7 +5442,14 @@
     "explanation": "Gangtok is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Gangtok",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "सिक्किम की राजधानी क्या है?",
+    "options_hi": {
+      "A": "गंगटोक",
+      "B": "कंचनजंघा",
+      "C": "असम",
+      "D": "शिलांग"
+    }
   },
   {
     "id": "ADD-105",
@@ -4950,7 +5468,14 @@
     "explanation": "Jaipur is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Jaipur",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत का कौन सा शहर गुलाबी शहर के नाम से जाना जाता है?",
+    "options_hi": {
+      "A": "राजस्थान",
+      "B": "गोदावरी",
+      "C": "दिसपुर",
+      "D": "जयपुर"
+    }
   },
   {
     "id": "ADD-106",
@@ -4969,7 +5494,14 @@
     "explanation": "Kangchenjunga is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Kangchenjunga",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पूर्णतः भारत के भीतर स्थित सबसे ऊँची पर्वत चोटी कौन सी है?",
+    "options_hi": {
+      "A": "असम",
+      "B": "शिलांग",
+      "C": "कंचनजंघा",
+      "D": "यमुना"
+    }
   },
   {
     "id": "ADD-107",
@@ -4988,7 +5520,14 @@
     "explanation": "Assam is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Assam",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय राज्य चाय का सबसे बड़ा उत्पादक है?",
+    "options_hi": {
+      "A": "शिलांग",
+      "B": "असम",
+      "C": "यमुना",
+      "D": "गुजरात"
+    }
   },
   {
     "id": "ADD-108",
@@ -5007,7 +5546,14 @@
     "explanation": "Shillong is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shillong",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "मेघालय की राजधानी क्या है?",
+    "options_hi": {
+      "A": "शिलांग",
+      "B": "यमुना",
+      "C": "गुजरात",
+      "D": "तिरुवनंतपुरम"
+    }
   },
   {
     "id": "ADD-109",
@@ -5026,7 +5572,14 @@
     "explanation": "Yamuna is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Yamuna",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी नदी दिल्ली शहर से होकर बहती है?",
+    "options_hi": {
+      "A": "गुजरात",
+      "B": "तिरुवनंतपुरम",
+      "C": "बेंगलुरु",
+      "D": "यमुना"
+    }
   },
   {
     "id": "ADD-110",
@@ -5045,7 +5598,14 @@
     "explanation": "Gujarat is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Gujarat",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस भारतीय राज्य की मुख्य भूमि तटरेखा सबसे लंबी है?",
+    "options_hi": {
+      "A": "तिरुवनंतपुरम",
+      "B": "बेंगलुरु",
+      "C": "गुजरात",
+      "D": "थार रेगिस्तान"
+    }
   },
   {
     "id": "ADD-111",
@@ -5064,7 +5624,14 @@
     "explanation": "Thiruvananthapuram is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Thiruvananthapuram",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "केरल की राजधानी क्या है?",
+    "options_hi": {
+      "A": "बेंगलुरु",
+      "B": "तिरुवनंतपुरम",
+      "C": "थार रेगिस्तान",
+      "D": "शिमला"
+    }
   },
   {
     "id": "ADD-112",
@@ -5083,7 +5650,14 @@
     "explanation": "Bengaluru is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bengaluru",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत का कौन सा शहर भारत की सिलिकॉन वैली के नाम से जाना जाता है?",
+    "options_hi": {
+      "A": "बेंगलुरु",
+      "B": "थार रेगिस्तान",
+      "C": "शिमला",
+      "D": "शरवती"
+    }
   },
   {
     "id": "ADD-113",
@@ -5102,7 +5676,14 @@
     "explanation": "Thar Desert is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Thar_Desert",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा मरुस्थल मुख्यतः राजस्थान में स्थित है?",
+    "options_hi": {
+      "A": "शिमला",
+      "B": "शरवती",
+      "C": "उत्तराखंड",
+      "D": "थार रेगिस्तान"
+    }
   },
   {
     "id": "ADD-114",
@@ -5121,7 +5702,14 @@
     "explanation": "Assam is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Assam",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत का कौन सा राज्य काजीरंगा राष्ट्रीय उद्यान के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "शिलांग",
+      "B": "यमुना",
+      "C": "असम",
+      "D": "गुजरात"
+    }
   },
   {
     "id": "ADD-115",
@@ -5140,7 +5728,14 @@
     "explanation": "Shimla is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shimla",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "हिमाचल प्रदेश की राजधानी क्या है?",
+    "options_hi": {
+      "A": "शरवती",
+      "B": "शिमला",
+      "C": "उत्तराखंड",
+      "D": "भुवनेश्वर"
+    }
   },
   {
     "id": "ADD-116",
@@ -5159,7 +5754,14 @@
     "explanation": "Sharavathi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Sharavathi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी नदी प्रसिद्ध जोग जलप्रपात का निर्माण करती है?",
+    "options_hi": {
+      "A": "शरवती",
+      "B": "उत्तराखंड",
+      "C": "भुवनेश्वर",
+      "D": "पंजाब"
+    }
   },
   {
     "id": "ADD-117",
@@ -5178,7 +5780,14 @@
     "explanation": "Uttarakhand is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Uttarakhand",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत का कौन सा राज्य फूलों की घाटी राष्ट्रीय उद्यान का घर है?",
+    "options_hi": {
+      "A": "भुवनेश्वर",
+      "B": "पंजाब",
+      "C": "मुंबई",
+      "D": "उत्तराखंड"
+    }
   },
   {
     "id": "ADD-118",
@@ -5197,7 +5806,14 @@
     "explanation": "Bhubaneswar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bhubaneswar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "ओडिशा की राजधानी क्या है?",
+    "options_hi": {
+      "A": "पंजाब",
+      "B": "मुंबई",
+      "C": "भुवनेश्वर",
+      "D": "पाक जलडमरूमध्य"
+    }
   },
   {
     "id": "ADD-119",
@@ -5216,7 +5832,14 @@
     "explanation": "Punjab is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Punjab",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के किस राज्य को \"पाँच नदियों की भूमि\" के नाम से जाना जाता है?",
+    "options_hi": {
+      "A": "मुंबई",
+      "B": "पंजाब",
+      "C": "पाक जलडमरूमध्य",
+      "D": "अरुणाचल प्रदेश"
+    }
   },
   {
     "id": "ADD-120",
@@ -5235,7 +5858,14 @@
     "explanation": "Mumbai is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Mumbai",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "महाराष्ट्र की राजधानी कौन सा शहर है?",
+    "options_hi": {
+      "A": "मुंबई",
+      "B": "पाक जलडमरूमध्य",
+      "C": "अरुणाचल प्रदेश",
+      "D": "मैसूरु"
+    }
   },
   {
     "id": "ADD-121",
@@ -5254,7 +5884,14 @@
     "explanation": "Palk Strait is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Palk_Strait",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी जलडमरूमध्य भारत और श्रीलंका को अलग करती है?",
+    "options_hi": {
+      "A": "अरुणाचल प्रदेश",
+      "B": "मैसूरु",
+      "C": "अगरतला",
+      "D": "पाक जलडमरूमध्य"
+    }
   },
   {
     "id": "ADD-122",
@@ -5273,7 +5910,14 @@
     "explanation": "Arunachal Pradesh is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Arunachal_Pradesh",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के किस राज्य की राजधानी ईटानगर है?",
+    "options_hi": {
+      "A": "मैसूरु",
+      "B": "अगरतला",
+      "C": "अरुणाचल प्रदेश",
+      "D": "हुगली"
+    }
   },
   {
     "id": "ADD-123",
@@ -5292,7 +5936,14 @@
     "explanation": "Mysuru is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Mysuru",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय शहर मैसूर पैलेस के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "अगरतला",
+      "B": "मैसूरु",
+      "C": "हुगली",
+      "D": "मेघालय"
+    }
   },
   {
     "id": "ADD-124",
@@ -5311,7 +5962,14 @@
     "explanation": "Agartala is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Agartala",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "त्रिपुरा की राजधानी क्या है?",
+    "options_hi": {
+      "A": "अगरतला",
+      "B": "हुगली",
+      "C": "मेघालय",
+      "D": "जयपुर"
+    }
   },
   {
     "id": "ADD-125",
@@ -5330,7 +5988,14 @@
     "explanation": "Hooghly is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Hooghly",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कोलकाता शहर का संबंध किस नदी से है?",
+    "options_hi": {
+      "A": "मेघालय",
+      "B": "जयपुर",
+      "C": "राजस्थान",
+      "D": "हुगली"
+    }
   },
   {
     "id": "ADD-126",
@@ -5349,7 +6014,14 @@
     "explanation": "Meghalaya is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Meghalaya",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सा भारतीय राज्य अपने जीवित जड़ पुलों के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "जयपुर",
+      "B": "राजस्थान",
+      "C": "मेघालय",
+      "D": "गोदावरी"
+    }
   },
   {
     "id": "ADD-127",
@@ -5369,12 +6041,12 @@
     "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2309505&lang=1&reg=3",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which major international grouping held its 18th summit in New Delhi in September 2026?",
+    "question_hi": "सितंबर 2026 में किस प्रमुख अंतरराष्ट्रीय समूह ने अपना 18वां शिखर सम्मेलन नई दिल्ली में आयोजित किया?",
     "options_hi": {
-      "A": "BRICS",
-      "B": "G7",
-      "C": "ASEAN",
-      "D": "G20"
+      "A": "ब्रिक्स",
+      "B": "जी7",
+      "C": "आसियान",
+      "D": "जी20"
     }
   },
   {
@@ -5395,12 +6067,12 @@
     "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2309505&lang=1&reg=3",
     "verified": true,
     "type": "regular",
-    "question_hi": "What was the theme of the 18th BRICS Summit hosted by India in 2026?",
+    "question_hi": "2026 में भारत द्वारा आयोजित 18वें ब्रिक्स शिखर सम्मेलन का विषय क्या था?",
     "options_hi": {
-      "A": "Building for Resilience, Innovation, Cooperation and Sustainability",
-      "B": "One Earth, One Family, One Future",
-      "C": "Vasudhaiva Kutumbakam",
-      "D": "Shared Prosperity Through Digital India"
+      "A": "लचीलेपन, नवाचार, सहयोग और स्थिरता के लिए निर्माण",
+      "B": "एक पृथ्वी, एक परिवार, एक भविष्य",
+      "C": "वसुधैव कुटुंबकम",
+      "D": "डिजिटल इंडिया के माध्यम से साझा समृद्धि"
     }
   },
   {
@@ -5421,12 +6093,12 @@
     "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2312645&lang=1&reg=19",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which film won Best Feature Film at the 72nd National Film Awards?",
+    "question_hi": "72वें राष्ट्रीय फिल्म पुरस्कार में किस फिल्म ने सर्वश्रेष्ठ फीचर फिल्म का पुरस्कार जीता?",
     "options_hi": {
-      "A": "Article 370",
-      "B": "Amaran",
-      "C": "Kalki 2898 AD",
-      "D": "Bramayugam"
+      "A": "अनुच्छेद 370",
+      "B": "अमरन",
+      "C": "कल्कि 2898 ई.",
+      "D": "ब्रह्मयुगम्"
     }
   },
   {
@@ -5447,12 +6119,12 @@
     "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2312645&lang=1&reg=19",
     "verified": true,
     "type": "regular",
-    "question_hi": "Who won Best Actress in a Leading Role at the 72nd National Film Awards?",
+    "question_hi": "72वें राष्ट्रीय फिल्म पुरस्कार में अग्रणी भूमिका में सर्वश्रेष्ठ अभिनेत्री का पुरस्कार किसने जीता?",
     "options_hi": {
-      "A": "Yami Gautam",
-      "B": "Alia Bhatt",
-      "C": "Rashmika Mandanna",
-      "D": "Sai Pallavi"
+      "A": "यामी गौतम",
+      "B": "आलिया भट्ट",
+      "C": "रश्मिका मंदाना",
+      "D": "साई पल्लवी"
     }
   },
   {
@@ -5473,12 +6145,12 @@
     "source_url": "https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2312645&lang=1&reg=19",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which two actors shared Best Actor in a Leading Role at the 72nd National Film Awards?",
+    "question_hi": "72वें राष्ट्रीय फिल्म पुरस्कार में मुख्य भूमिका में सर्वश्रेष्ठ अभिनेता का पुरस्कार किन दो अभिनेताओं को मिला?",
     "options_hi": {
-      "A": "Mammootty and Kartik Aaryan",
-      "B": "Shah Rukh Khan and Ranbir Kapoor",
-      "C": "Vikrant Massey and Fahadh Faasil",
-      "D": "Vijay Sethupathi and Allu Arjun"
+      "A": "ममूटी और कार्तिक आर्यन",
+      "B": "शाहरुख खान और रणबीर कपूर",
+      "C": "विक्रांत मैसी और फहद फ़ासिल",
+      "D": "विजय सेतुपति और अल्लू अर्जुन"
     }
   },
   {
@@ -5499,12 +6171,12 @@
     "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2313663&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "Who received the Dadasaheb Phalke Award presented with the 72nd National Film Awards in 2026?",
+    "question_hi": "2026 में 72वें राष्ट्रीय फिल्म पुरस्कार के साथ प्रदान किया जाने वाला दादा साहब फाल्के पुरस्कार किसे प्राप्त हुआ?",
     "options_hi": {
-      "A": "Anant Nag",
-      "B": "Naseeruddin Shah",
-      "C": "Mohanlal",
-      "D": "R. Madhavan"
+      "A": "अनंत नाग",
+      "B": "नसीरुद्दीन शाह",
+      "C": "मोहनलाल",
+      "D": "आर. माधवन"
     }
   },
   {
@@ -5525,12 +6197,12 @@
     "source_url": "https://www.pib.gov.in/PressReleaseIframePage.aspx?PRID=2313663&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "In which place in Gujarat were the 72nd National Film Awards presented in 2026?",
+    "question_hi": "2026 में 72वें राष्ट्रीय फिल्म पुरस्कार गुजरात में किस स्थान पर प्रदान किये गये?",
     "options_hi": {
-      "A": "Ekta Nagar (Kevadia)",
-      "B": "Ahmedabad",
-      "C": "Dwarka",
-      "D": "Vadodara"
+      "A": "एकता नगर (केवड़िया)",
+      "B": "अहमदाबाद",
+      "C": "द्वारका",
+      "D": "वडोदरा"
     }
   },
   {
@@ -5551,7 +6223,7 @@
     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218547&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "How many Padma Awards were approved for 2026, including duo cases?",
+    "question_hi": "युगल मामलों सहित, 2026 के लिए कितने पद्म पुरस्कारों को मंजूरी दी गई?",
     "options_hi": {
       "A": "131",
       "B": "101",
@@ -5577,7 +6249,7 @@
     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218547&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "How many Padma Shri awards were announced for 2026?",
+    "question_hi": "2026 के लिए कितने पद्म श्री पुरस्कारों की घोषणा की गई?",
     "options_hi": {
       "A": "113",
       "B": "103",
@@ -5603,12 +6275,12 @@
     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2218547&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which actor was named for the Padma Bhushan in 2026?",
+    "question_hi": "2026 में किस अभिनेता को पद्म भूषण के लिए नामित किया गया था?",
     "options_hi": {
-      "A": "Mammootty",
-      "B": "Anant Nag",
-      "C": "Amitabh Bachchan",
-      "D": "Kamal Haasan"
+      "A": "ममूटी",
+      "B": "अनंत नाग",
+      "C": "अमिताभ बच्चन",
+      "D": "कमल हासन"
     }
   },
   {
@@ -5629,12 +6301,12 @@
     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238257&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which new scheme announced in Union Budget 2026–27 supports construction and infrastructure equipment manufacturing?",
+    "question_hi": "केंद्रीय बजट 2026-27 में घोषित कौन सी नई योजना निर्माण और बुनियादी ढांचे उपकरण विनिर्माण का समर्थन करती है?",
     "options_hi": {
-      "A": "Scheme for Enhancement of Construction and Infrastructure Equipment",
-      "B": "Bharat Construction Mission",
-      "C": "National Equipment Export Scheme",
-      "D": "Urban Machinery Renewal Programme"
+      "A": "निर्माण और बुनियादी ढांचे के उपकरण को बढ़ाने के लिए योजना",
+      "B": "भारत निर्माण मिशन",
+      "C": "राष्ट्रीय उपकरण निर्यात योजना",
+      "D": "शहरी मशीनरी नवीकरण कार्यक्रम"
     }
   },
   {
@@ -5655,12 +6327,12 @@
     "source_url": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2238257&lang=2&reg=48",
     "verified": true,
     "type": "regular",
-    "question_hi": "What total outlay was announced for the Construction and Infrastructure Equipment scheme?",
+    "question_hi": "निर्माण एवं अवसंरचना उपकरण योजना के लिए कुल कितने परिव्यय की घोषणा की गई?",
     "options_hi": {
-      "A": "₹14,300 crore over seven years",
-      "B": "₹5,000 crore over five years",
-      "C": "₹10,000 crore over ten years",
-      "D": "₹20,000 crore over seven years"
+      "A": "सात वर्षों में ₹14,300 करोड़",
+      "B": "पाँच वर्षों में ₹5,000 करोड़",
+      "C": "दस वर्षों में ₹10,000 करोड़",
+      "D": "सात वर्षों में ₹20,000 करोड़"
     }
   },
   {
@@ -5681,12 +6353,12 @@
     "source_url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150991&lang=1&reg=+3",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which India–United Kingdom trade agreement entered into force on 15 July 2026?",
+    "question_hi": "15 जुलाई 2026 को कौन सा भारत-यूनाइटेड किंगडम व्यापार समझौता लागू हुआ?",
     "options_hi": {
-      "A": "Comprehensive Economic and Trade Agreement (CETA)",
-      "B": "Bilateral Investment Agreement (BIA)",
-      "C": "Free Trade Area for Services (FTAS)",
-      "D": "Strategic Partnership and Tariff Pact"
+      "A": "व्यापक आर्थिक और व्यापार समझौता (सीईटीए)",
+      "B": "द्विपक्षीय निवेश समझौता (बीआईए)",
+      "C": "सेवाओं के लिए मुक्त व्यापार क्षेत्र (एफटीएएस)",
+      "D": "रणनीतिक साझेदारी और टैरिफ समझौता"
     }
   },
   {
@@ -5707,12 +6379,12 @@
     "source_url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150991&lang=1&reg=+3",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which bill was passed in August 2026 to simplify compliance for small and medium businesses?",
+    "question_hi": "छोटे और मध्यम व्यवसायों के लिए अनुपालन को सरल बनाने के लिए अगस्त 2026 में कौन सा विधेयक पारित किया गया?",
     "options_hi": {
-      "A": "MSME Development (Amendment) Bill, 2026",
-      "B": "Companies (Small Business) Bill, 2026",
-      "C": "National Startup Facilitation Bill, 2026",
-      "D": "Micro Trade Regulation Bill, 2026"
+      "A": "एमएसएमई विकास (संशोधन) विधेयक, 2026",
+      "B": "कंपनी (लघु व्यवसाय) विधेयक, 2026",
+      "C": "राष्ट्रीय स्टार्टअप सुविधा विधेयक, 2026",
+      "D": "सूक्ष्म व्यापार विनियमन विधेयक, 2026"
     }
   },
   {
@@ -5733,12 +6405,12 @@
     "source_url": "https://www.pib.gov.in/FactsheetDetails.aspx?Id=150991&lang=1&reg=+3",
     "verified": true,
     "type": "regular",
-    "question_hi": "Which new national scheme for offshore energy exploration was called “Samudra Manthan” in 2026?",
+    "question_hi": "2026 में अपतटीय ऊर्जा अन्वेषण के लिए किस नई राष्ट्रीय योजना को \"समुद्र मंथन\" कहा गया?",
     "options_hi": {
-      "A": "National Offshore Exploration Scheme",
-      "B": "Bharat Deep Sea Mission",
-      "C": "Sagarmala Energy Programme",
-      "D": "Blue Economy Export Scheme"
+      "A": "राष्ट्रीय अपतटीय अन्वेषण योजना",
+      "B": "भारत डीप सी मिशन",
+      "C": "सागरमाला ऊर्जा कार्यक्रम",
+      "D": "नीली अर्थव्यवस्था निर्यात योजना"
     }
   },
   {
@@ -5758,7 +6430,14 @@
     "explanation": "Kartavya Bhawan was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के केंद्रीय बजट 2026-27 की तैयारी किस भवन में की गई?",
+    "options_hi": {
+      "A": "कर्तव्य भवन",
+      "B": "संसद भवन",
+      "C": "विज्ञान भवन",
+      "D": "राष्ट्रपति भवन"
+    }
   },
   {
     "id": "ADD-143",
@@ -5777,7 +6456,14 @@
     "explanation": "Three was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "केंद्रीय बजट 2026-27 को कितनी \"कर्तव्य\" प्राथमिकताओं ने प्रेरित किया?",
+    "options_hi": {
+      "A": "दो",
+      "B": "तीन",
+      "C": "चार",
+      "D": "पांच"
+    }
   },
   {
     "id": "ADD-144",
@@ -5796,7 +6482,14 @@
     "explanation": "Kartavya Bhawan was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पहला केंद्रीय बजट 2026-27 किस भवन में तैयार किया गया था?",
+    "options_hi": {
+      "A": "कर्तव्य भवन",
+      "B": "संसद भवन",
+      "C": "विज्ञान भवन",
+      "D": "राष्ट्रपति भवन"
+    }
   },
   {
     "id": "ADD-145",
@@ -5815,7 +6508,14 @@
     "explanation": "Three was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "\"कर्तव्य\" नामक कितनी प्राथमिकताओं ने केंद्रीय बजट 2026-27 को निर्देशित किया?",
+    "options_hi": {
+      "A": "दो",
+      "B": "तीन",
+      "C": "चार",
+      "D": "पांच"
+    }
   },
   {
     "id": "ADD-146",
@@ -5834,7 +6534,14 @@
     "explanation": "Bharat-VISTAAR was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के 2026 के बजट में कृषि सलाह के लिए कौन सा बहुभाषी AI उपकरण प्रस्तावित किया गया था?",
+    "options_hi": {
+      "A": "भारत-विस्तार",
+      "B": "भुवन",
+      "C": "डिजिलॉकर",
+      "D": "उमंग"
+    }
   },
   {
     "id": "ADD-147",
@@ -5853,7 +6560,14 @@
     "explanation": "Chandragupta Maurya is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Chandragupta_Maurya",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "मौर्य साम्राज्य की स्थापना किसने की?",
+    "options_hi": {
+      "A": "अशोक",
+      "B": "चन्द्रगुप्त मौर्य",
+      "C": "बाबर",
+      "D": "रानी लक्ष्मीबाई"
+    }
   },
   {
     "id": "ADD-148",
@@ -5872,7 +6586,14 @@
     "explanation": "Ashoka is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Ashoka",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कलिंग युद्ध के बाद किस सम्राट ने बौद्ध धर्म अपनाया?",
+    "options_hi": {
+      "A": "अशोक",
+      "B": "बाबर",
+      "C": "रानी लक्ष्मीबाई",
+      "D": "अकबर"
+    }
   },
   {
     "id": "ADD-149",
@@ -5891,7 +6612,14 @@
     "explanation": "Babur is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Babur",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत में पहला मुगल सम्राट कौन था?",
+    "options_hi": {
+      "A": "रानी लक्ष्मीबाई",
+      "B": "अकबर",
+      "C": "1947",
+      "D": "बाबर"
+    }
   },
   {
     "id": "ADD-150",
@@ -5910,7 +6638,14 @@
     "explanation": "Rani Lakshmibai is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Rani_Lakshmibai",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "झाँसी में 1857 के विद्रोह से किस रानी का संबंध है?",
+    "options_hi": {
+      "A": "अकबर",
+      "B": "1947",
+      "C": "रानी लक्ष्मीबाई",
+      "D": "महात्मा गांधी"
+    }
   },
   {
     "id": "ADD-151",
@@ -5929,7 +6664,14 @@
     "explanation": "Akbar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Akbar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फ़तेहपुर सीकरी शहर की स्थापना किसने की?",
+    "options_hi": {
+      "A": "1947",
+      "B": "अकबर",
+      "C": "महात्मा गांधी",
+      "D": "नालन्दा"
+    }
   },
   {
     "id": "ADD-152",
@@ -5948,7 +6690,14 @@
     "explanation": "1947 is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/1947",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत किस वर्ष स्वतंत्र हुआ?",
+    "options_hi": {
+      "A": "1947",
+      "B": "महात्मा गांधी",
+      "C": "नालन्दा",
+      "D": "रजिया सुल्तान"
+    }
   },
   {
     "id": "ADD-153",
@@ -5967,7 +6716,14 @@
     "explanation": "Mahatma Gandhi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Mahatma_Gandhi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "1930 में दांडी मार्च का नेतृत्व किसने किया था?",
+    "options_hi": {
+      "A": "नालन्दा",
+      "B": "रजिया सुल्तान",
+      "C": "शाहजहाँ",
+      "D": "महात्मा गांधी"
+    }
   },
   {
     "id": "ADD-154",
@@ -5986,7 +6742,14 @@
     "explanation": "Nalanda is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Nalanda",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "वर्तमान बिहार में कौन सा प्राचीन विश्वविद्यालय स्थित था?",
+    "options_hi": {
+      "A": "रजिया सुल्तान",
+      "B": "शाहजहाँ",
+      "C": "नालन्दा",
+      "D": "गुरु नानक"
+    }
   },
   {
     "id": "ADD-155",
@@ -6005,7 +6768,14 @@
     "explanation": "Razia Sultan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Razia_Sultan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "दिल्ली सल्तनत की पहली महिला शासक कौन थी?",
+    "options_hi": {
+      "A": "शाहजहाँ",
+      "B": "रजिया सुल्तान",
+      "C": "गुरु नानक",
+      "D": "भारत छोड़ो आंदोलन"
+    }
   },
   {
     "id": "ADD-156",
@@ -6024,7 +6794,14 @@
     "explanation": "Shah Jahan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shah_Jahan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "दिल्ली में लाल किला किस सम्राट ने बनवाया था?",
+    "options_hi": {
+      "A": "शाहजहाँ",
+      "B": "गुरु नानक",
+      "C": "भारत छोड़ो आंदोलन",
+      "D": "सरदार वल्लभभाई पटेल"
+    }
   },
   {
     "id": "ADD-157",
@@ -6043,7 +6820,14 @@
     "explanation": "Guru Nanak is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Guru_Nanak",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "सिख धर्म के संस्थापक कौन थे?",
+    "options_hi": {
+      "A": "भारत छोड़ो आंदोलन",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "हम्पी",
+      "D": "गुरु नानक"
+    }
   },
   {
     "id": "ADD-158",
@@ -6062,7 +6846,14 @@
     "explanation": "Quit India Movement is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Quit_India_Movement",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "1942 में गांधीजी ने कौन सा आंदोलन चलाया?",
+    "options_hi": {
+      "A": "सरदार वल्लभभाई पटेल",
+      "B": "हम्पी",
+      "C": "भारत छोड़ो आंदोलन",
+      "D": "बंकिम चन्द्र चट्टोपाध्याय"
+    }
   },
   {
     "id": "ADD-159",
@@ -6081,7 +6872,14 @@
     "explanation": "Sardar Vallabhbhai Patel is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Sardar_Vallabhbhai_Patel",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के लौह पुरुष के नाम से किसे जाना जाता था?",
+    "options_hi": {
+      "A": "हम्पी",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "बंकिम चन्द्र चट्टोपाध्याय",
+      "D": "सिन्धु घाटी सभ्यता"
+    }
   },
   {
     "id": "ADD-160",
@@ -6100,7 +6898,14 @@
     "explanation": "Hampi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Hampi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "विजयनगर साम्राज्य की राजधानी कौन सा शहर था?",
+    "options_hi": {
+      "A": "हम्पी",
+      "B": "बंकिम चन्द्र चट्टोपाध्याय",
+      "C": "सिन्धु घाटी सभ्यता",
+      "D": "जवाहरलाल नेहरू"
+    }
   },
   {
     "id": "ADD-161",
@@ -6119,7 +6924,14 @@
     "explanation": "Bankim Chandra Chattopadhyay is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Bankim_Chandra_Chattopadhyay",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "राष्ट्रीय गीत \"वन्दे मातरम्\" किसने लिखा है?",
+    "options_hi": {
+      "A": "सिन्धु घाटी सभ्यता",
+      "B": "जवाहरलाल नेहरू",
+      "C": "सुभाष चंद्र बोस",
+      "D": "बंकिम चन्द्र चट्टोपाध्याय"
+    }
   },
   {
     "id": "ADD-162",
@@ -6138,7 +6950,14 @@
     "explanation": "Indus Valley Civilization is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Indus_Valley_Civilization",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "हड़प्पा और मोहनजो-दारो किस प्राचीन सभ्यता के प्रमुख शहर थे?",
+    "options_hi": {
+      "A": "जवाहरलाल नेहरू",
+      "B": "सुभाष चंद्र बोस",
+      "C": "सिन्धु घाटी सभ्यता",
+      "D": "इंदिरा गांधी"
+    }
   },
   {
     "id": "ADD-163",
@@ -6157,7 +6976,14 @@
     "explanation": "Jawaharlal Nehru is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Jawaharlal_Nehru",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "स्वतंत्र भारत के प्रथम प्रधानमंत्री कौन थे?",
+    "options_hi": {
+      "A": "सुभाष चंद्र बोस",
+      "B": "जवाहरलाल नेहरू",
+      "C": "इंदिरा गांधी",
+      "D": "लाल बहादुर शास्त्री"
+    }
   },
   {
     "id": "ADD-164",
@@ -6176,7 +7002,14 @@
     "explanation": "Subhas Chandra Bose is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Subhas_Chandra_Bose",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "\"तुम मुझे खून दो, मैं तुम्हें आजादी दूंगा\" का नारा किस स्वतंत्रता सेनानी ने दिया था?",
+    "options_hi": {
+      "A": "सुभाष चंद्र बोस",
+      "B": "इंदिरा गांधी",
+      "C": "लाल बहादुर शास्त्री",
+      "D": "ए. ओ. ह्यूम"
+    }
   },
   {
     "id": "ADD-165",
@@ -6195,7 +7028,14 @@
     "explanation": "Shah Jahan is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Shah_Jahan",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "ताज महल का निर्माण किस मुगल बादशाह ने करवाया था?",
+    "options_hi": {
+      "A": "गुरु नानक",
+      "B": "भारत छोड़ो आंदोलन",
+      "C": "सरदार वल्लभभाई पटेल",
+      "D": "शाहजहाँ"
+    }
   },
   {
     "id": "SUP-001",
@@ -6214,7 +7054,14 @@
     "explanation": "Indira Gandhi is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Indira_Gandhi",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत की प्रधान मंत्री बनने वाली पहली महिला कौन थी?",
+    "options_hi": {
+      "A": "लाल बहादुर शास्त्री",
+      "B": "ए. ओ. ह्यूम",
+      "C": "कुतुब मीनार",
+      "D": "इंदिरा गांधी"
+    }
   },
   {
     "id": "SUP-002",
@@ -6233,7 +7080,14 @@
     "explanation": "Lal Bahadur Shastri is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Lal_Bahadur_Shastri",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "\"जय जवान जय किसान\" का नारा किस भारतीय नेता से सम्बंधित है?",
+    "options_hi": {
+      "A": "ए. ओ. ह्यूम",
+      "B": "कुतुब मीनार",
+      "C": "लाल बहादुर शास्त्री",
+      "D": "चन्द्रगुप्त मौर्य"
+    }
   },
   {
     "id": "SUP-003",
@@ -6252,7 +7106,14 @@
     "explanation": "A. O. Hume is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/A._O._Hume",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "1885 में दूसरों के साथ मिलकर भारतीय राष्ट्रीय कांग्रेस की स्थापना किसने की?",
+    "options_hi": {
+      "A": "कुतुब मीनार",
+      "B": "ए. ओ. ह्यूम",
+      "C": "चन्द्रगुप्त मौर्य",
+      "D": "अशोक"
+    }
   },
   {
     "id": "SUP-004",
@@ -6271,7 +7132,14 @@
     "explanation": "Krishna is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Krishna",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस देवता को पारंपरिक रूप से बांसुरी बजाते हुए दिखाया जाता है?",
+    "options_hi": {
+      "A": "कृष्ण",
+      "B": "कोदंड",
+      "C": "भीम",
+      "D": "गणेश"
+    }
   },
   {
     "id": "SUP-005",
@@ -6290,7 +7158,14 @@
     "explanation": "Hanuman is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Hanuman",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "उस वानर नायक का नाम क्या है जिसने राम की सहायता की थी?",
+    "options_hi": {
+      "A": "पार्वती",
+      "B": "गरुड़",
+      "C": "युधिष्ठिर",
+      "D": "हनुमान"
+    }
   },
   {
     "id": "SUP-006",
@@ -6309,7 +7184,14 @@
     "explanation": "Blue pottery is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Blue_pottery",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कौन सी मिट्टी की बर्तन शैली जयपुर से दृढ़ता से जुड़ी हुई है?",
+    "options_hi": {
+      "A": "तमिलनाडु",
+      "B": "वर्ली पेंटिंग",
+      "C": "नीली मिट्टी के बर्तन",
+      "D": "भरतनाट्यम"
+    }
   },
   {
     "id": "SUP-007",
@@ -6328,7 +7210,14 @@
     "explanation": "Tamil Nadu is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Tamil_Nadu",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "कांचीपुरम रेशम साड़ियों के लिए कौन सा राज्य प्रसिद्ध है?",
+    "options_hi": {
+      "A": "वर्ली पेंटिंग",
+      "B": "तमिलनाडु",
+      "C": "भरतनाट्यम",
+      "D": "कथकली"
+    }
   },
   {
     "id": "SUP-008",
@@ -6347,7 +7236,14 @@
     "explanation": "Slumdog Millionaire is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Slumdog_Millionaire",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "किस फिल्म में \"जय हो\" गाना था और इसका निर्देशन डैनी बॉयल ने किया था?",
+    "options_hi": {
+      "A": "स्लमडॉग मिलियनेयर",
+      "B": "अक्षय कुमार",
+      "C": "सत्यजीत रे",
+      "D": "अनिल कपूर"
+    }
   },
   {
     "id": "SUP-009",
@@ -6366,7 +7262,14 @@
     "explanation": "Akshay Kumar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Akshay_Kumar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "फिल्म पैडमैन में शीर्षक किरदार किसने निभाया था?",
+    "options_hi": {
+      "A": "सत्यजीत रे",
+      "B": "अनिल कपूर",
+      "C": "नरगिस",
+      "D": "अक्षय कुमार"
+    }
   },
   {
     "id": "SUP-012",
@@ -6385,7 +7288,14 @@
     "explanation": "Gandhinagar is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Gandhinagar",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "गुजरात की राजधानी क्या है?",
+    "options_hi": {
+      "A": "गांधीनगर",
+      "B": "जयपुर",
+      "C": "राजस्थान",
+      "D": "गोदावरी"
+    }
   },
   {
     "id": "SUP-013",
@@ -6404,7 +7314,14 @@
     "explanation": "Goa is the correct answer.",
     "source_url": "https://en.wikipedia.org/wiki/Goa",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "पणजी किस भारतीय राज्य की राजधानी है?",
+    "options_hi": {
+      "A": "हिन्द महासागर",
+      "B": "गंगटोक",
+      "C": "कंचनजंघा",
+      "D": "गोवा"
+    }
   },
   {
     "id": "SUP-014",
@@ -6423,7 +7340,14 @@
     "explanation": "Biopharma Shakti was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "भारत के 2026 के बजट में कौन सी स्वास्थ्य देखभाल रणनीति प्रस्तावित की गई थी?",
+    "options_hi": {
+      "A": "बायोफार्मा शक्ति",
+      "B": "आयुष्मान भारत",
+      "C": "मिशन इंद्रधनुष",
+      "D": "डिजिटल इंडिया"
+    }
   },
   {
     "id": "SUP-015",
@@ -6442,7 +7366,14 @@
     "explanation": "₹12.2 lakh crore was included in the Union Budget 2026–27 announcement.",
     "source_url": "https://www.pib.gov.in/unionbudget/2026/en/index.aspx",
     "verified": true,
-    "type": "regular"
+    "type": "regular",
+    "question_hi": "केंद्रीय बजट 2026-27 में कौन सा सार्वजनिक पूंजीगत व्यय प्रस्तावित किया गया था?",
+    "options_hi": {
+      "A": "₹10.0 लाख करोड़",
+      "B": "₹11.1 लाख करोड़",
+      "C": "₹12.2 लाख करोड़",
+      "D": "₹13.5 लाख करोड़"
+    }
   },
   {
     "id": "ADD_001",
@@ -6461,7 +7392,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 14,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय एथलीट ने भारत के लिए पहला व्यक्तिगत ओलंपिक स्वर्ण पदक जीता?",
+    "options_hi": {
+      "A": "नीरज चोपड़ा",
+      "B": "राज्यवर्धन सिंह राठौड़",
+      "C": "लिएंडर पेस",
+      "D": "अभिनव बिंद्रा"
+    }
   },
   {
     "id": "ADD_002",
@@ -6480,7 +7418,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "एथलेटिक्स में भारत का पहला ओलंपिक स्वर्ण पदक किसने जीता?",
+    "options_hi": {
+      "A": "नीरज चोपड़ा",
+      "B": "मिल्खा सिंह",
+      "C": "पी. टी. उषा",
+      "D": "अंजू बॉबी जॉर्ज"
+    }
   },
   {
     "id": "ADD_003",
@@ -6499,7 +7444,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "किस भारतीय मुक्केबाज को \"मैग्नीफिसेंट मैरी\" उपनाम दिया गया है?",
+    "options_hi": {
+      "A": "मैरी कॉम",
+      "B": "लवलीना बोर्गोहेन",
+      "C": "सरिता देवी",
+      "D": "निकहत ज़रीन"
+    }
   },
   {
     "id": "ADD_004",
@@ -6518,7 +7470,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय बैडमिंटन खिलाड़ी ने रियो 2016 में ओलंपिक रजत पदक जीता?",
+    "options_hi": {
+      "A": "साइना नेहवाल",
+      "B": "पी. वी. सिंधु",
+      "C": "ज्वाला गुट्टा",
+      "D": "अश्विनी पोनप्पा"
+    }
   },
   {
     "id": "ADD_005",
@@ -6537,7 +7496,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "ओलंपिक पदक जीतने वाली पहली भारतीय महिला कौन बनी?",
+    "options_hi": {
+      "A": "पी. टी. उषा",
+      "B": "साइना नेहवाल",
+      "C": "कर्णम मल्लेश्वरी",
+      "D": "पी. वी. सिंधु"
+    }
   },
   {
     "id": "ADD_006",
@@ -6556,7 +7522,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय शतरंज खिलाड़ी देश का पहला ग्रैंडमास्टर बना?",
+    "options_hi": {
+      "A": "विश्वनाथन आनंद",
+      "B": "पेंटाला हरिकृष्णा",
+      "C": "डी. गुकेश",
+      "D": "प्रज्ञानन्दना"
+    }
   },
   {
     "id": "ADD_007",
@@ -6575,7 +7548,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "भारत के \"फ्लाइंग सिख\" के रूप में किसे जाना जाता है?",
+    "options_hi": {
+      "A": "टी. सी. योहन्नान",
+      "B": "श्रीराम सिंह",
+      "C": "मिल्खा सिंह",
+      "D": "गुरुबचन सिंह रंधावा"
+    }
   },
   {
     "id": "ADD_008",
@@ -6594,7 +7574,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "किस भारतीय क्रिकेटर को लोकप्रिय रूप से \"मास्टर ब्लास्टर\" कहा जाता है?",
+    "options_hi": {
+      "A": "सुनील गावस्कर",
+      "B": "सचिन तेंदुलकर",
+      "C": "कपिल देव",
+      "D": "विराट कोहली"
+    }
   },
   {
     "id": "ADD_009",
@@ -6613,7 +7600,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "1983 में भारत को पहली क्रिकेट विश्व कप जीत किसने दिलाई?",
+    "options_hi": {
+      "A": "सुनील गावस्कर",
+      "B": "कपिल देव",
+      "C": "मोहिंदर अमरनाथ",
+      "D": "रवि शास्त्री"
+    }
   },
   {
     "id": "ADD_010",
@@ -6632,7 +7626,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय कप्तान ने टीम को 2011 क्रिकेट विश्व कप खिताब दिलाया?",
+    "options_hi": {
+      "A": "सौरव गांगुली",
+      "B": "एम. एस. धोनी",
+      "C": "राहुल द्रविड़",
+      "D": "विराट कोहली"
+    }
   },
   {
     "id": "ADD_011",
@@ -6651,7 +7652,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "भारत के शीर्ष घरेलू प्रथम श्रेणी क्रिकेट टूर्नामेंट का नाम क्या है?",
+    "options_hi": {
+      "A": "रणजी ट्रॉफी",
+      "B": "दलीप ट्रॉफी",
+      "C": "ईरानी कप",
+      "D": "विजय हजारे ट्रॉफी"
+    }
   },
   {
     "id": "ADD_012",
@@ -6670,7 +7678,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "डूरंड कप किस खेल से सम्बंधित है?",
+    "options_hi": {
+      "A": "फ़ुटबॉल",
+      "B": "हॉकी",
+      "C": "क्रिकेट",
+      "D": "टेनिस"
+    }
   },
   {
     "id": "ADD_013",
@@ -6689,7 +7704,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "भारत की राष्ट्रीय फुटबॉल लीग के विजेता को कौन सी ट्रॉफी प्रदान की जाती है?",
+    "options_hi": {
+      "A": "संतोष ट्रॉफी",
+      "B": "रणजी ट्रॉफी",
+      "C": "थॉमस कप",
+      "D": "सुब्रतो कप"
+    }
   },
   {
     "id": "ADD_014",
@@ -6708,7 +7730,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "किस भारतीय फुटबॉलर को \"टुकड़ीज़ स्नाइपर\" उपनाम दिया गया था और बाईचुंग के नाम से जाना जाता है?",
+    "options_hi": {
+      "A": "सुनील छेत्री",
+      "B": "आई. एम. विजयन",
+      "C": "पी. के. बनर्जी",
+      "D": "बाईचुंग भूटिया"
+    }
   },
   {
     "id": "ADD_015",
@@ -6727,7 +7756,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "भारत की पुरुष फुटबॉल टीम के लिए सर्वकालिक अग्रणी अंतरराष्ट्रीय गोल स्कोरर कौन है?",
+    "options_hi": {
+      "A": "बाईचुंग भूटिया",
+      "B": "आई. एम. विजयन",
+      "C": "शब्बीर अली",
+      "D": "सुनील छेत्री"
+    }
   },
   {
     "id": "ADD_016",
@@ -6746,7 +7782,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय हॉकी दिग्गज को \"हॉकी का जादूगर\" कहा जाता था?",
+    "options_hi": {
+      "A": "बलबीर सिंह सीनियर",
+      "B": "ध्यानचंद",
+      "C": "धनराज पिल्ले",
+      "D": "लेस्ली क्लॉडियस"
+    }
   },
   {
     "id": "ADD_017",
@@ -6765,7 +7808,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "एक मानक हॉकी मैच में एक टीम के कितने खिलाड़ी मैदान पर होते हैं?",
+    "options_hi": {
+      "A": "7",
+      "B": "9",
+      "C": "15",
+      "D": "11"
+    }
   },
   {
     "id": "ADD_018",
@@ -6784,7 +7834,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "किस भारतीय महिला क्रिकेट कप्तान का उपनाम \"हरमन\" है?",
+    "options_hi": {
+      "A": "मिताली राज",
+      "B": "हरमनप्रीत कौर",
+      "C": "स्मृति मंधाना",
+      "D": "झूलन गोस्वामी"
+    }
   },
   {
     "id": "ADD_019",
@@ -6803,7 +7860,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "महिला टेस्ट क्रिकेट में दोहरा शतक बनाने वाली पहली भारतीय महिला कौन थी?",
+    "options_hi": {
+      "A": "हरमनप्रीत कौर",
+      "B": "स्मृति मंधाना",
+      "C": "शैफाली वर्मा",
+      "D": "मिताली राज"
+    }
   },
   {
     "id": "ADD_020",
@@ -6822,7 +7886,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "किस भारतीय तेज गेंदबाज को \"द टर्बनेटर\" उपनाम से जाना जाता है?",
+    "options_hi": {
+      "A": "जसप्रित बुमरा",
+      "B": "जहीर खान",
+      "C": "हरभजन सिंह",
+      "D": "इशांत शर्मा"
+    }
   },
   {
     "id": "ADD_021",
@@ -6841,7 +7912,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "क्रिकेट में LBW का क्या मतलब है?",
+    "options_hi": {
+      "A": "लंबी सीमा चौड़ी",
+      "B": "लेग बाय विकेट",
+      "C": "लेग बिफोर विकेट",
+      "D": "आखिरी गेंद पर जीत"
+    }
   },
   {
     "id": "ADD_022",
@@ -6860,7 +7938,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "एक बल्लेबाज गेंद को बिना उछाले सीमा रेखा के पार मारने पर कितने रन बनाता है?",
+    "options_hi": {
+      "A": "चार",
+      "B": "छह",
+      "C": "पांच",
+      "D": "सात"
+    }
   },
   {
     "id": "ADD_023",
@@ -6879,7 +7964,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "किस भारतीय टेनिस खिलाड़ी ने मार्टिना हिंगिस के साथ मिश्रित युगल ग्रैंड स्लैम खिताब जीता?",
+    "options_hi": {
+      "A": "लिएंडर पेस",
+      "B": "महेश भूपति",
+      "C": "रोहन बोपन्ना",
+      "D": "विजय अमृतराज"
+    }
   },
   {
     "id": "ADD_024",
@@ -6898,7 +7990,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "किस भारतीय टेनिस खिलाड़ी को लिएंडर पेस के साथ \"इंडियन एक्सप्रेस\" उपनाम दिया गया था?",
+    "options_hi": {
+      "A": "महेश भूपति",
+      "B": "रोहन बोपन्ना",
+      "C": "सोमदेव देववर्मन",
+      "D": "विजय अमृतराज"
+    }
   },
   {
     "id": "ADD_025",
@@ -6917,7 +8016,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "थॉमस कप किस खेल की विश्व टीम चैंपियनशिप है?",
+    "options_hi": {
+      "A": "टेबल टेनिस",
+      "B": "टेनिस",
+      "C": "बैडमिंटन",
+      "D": "स्क्वैश"
+    }
   },
   {
     "id": "ADD_026",
@@ -6936,7 +8042,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "डेविस कप किस खेल की एक अंतरराष्ट्रीय टीम प्रतियोगिता है?",
+    "options_hi": {
+      "A": "बैडमिंटन",
+      "B": "टेनिस",
+      "C": "गोल्फ",
+      "D": "हॉकी"
+    }
   },
   {
     "id": "ADD_027",
@@ -6955,7 +8068,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "2004 एथेंस ओलंपिक में किस भारतीय निशानेबाज ने कांस्य पदक जीता?",
+    "options_hi": {
+      "A": "राज्यवर्धन सिंह राठौड़",
+      "B": "अभिनव बिंद्रा",
+      "C": "गगन नारंग",
+      "D": "विजय कुमार"
+    }
   },
   {
     "id": "ADD_028",
@@ -6974,7 +8094,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय निशानेबाज ने 2012 लंदन ओलंपिक में दो पदक जीते?",
+    "options_hi": {
+      "A": "गगन नारंग",
+      "B": "सुशील कुमार",
+      "C": "विजय कुमार",
+      "D": "अभिनव बिंद्रा"
+    }
   },
   {
     "id": "ADD_029",
@@ -6993,7 +8120,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "2008 बीजिंग ओलंपिक में किस भारतीय पहलवान ने कांस्य पदक जीता?",
+    "options_hi": {
+      "A": "सुशील कुमार",
+      "B": "योगेश्वर दत्त",
+      "C": "बजरंग पुनिया",
+      "D": "अमन सहरावत"
+    }
   },
   {
     "id": "ADD_030",
@@ -7012,7 +8146,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "2012 लंदन ओलंपिक में किस भारतीय पहलवान ने कांस्य पदक जीता?",
+    "options_hi": {
+      "A": "योगेश्वर दत्त",
+      "B": "सुशील कुमार",
+      "C": "बजरंग पुनिया",
+      "D": "अमन सहरावत"
+    }
   },
   {
     "id": "ADD_031",
@@ -7031,7 +8172,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "टोक्यो 2020 ओलंपिक में किस भारतीय पहलवान ने रजत पदक जीता?",
+    "options_hi": {
+      "A": "बजरंग पुनिया",
+      "B": "रवि कुमार दहिया",
+      "C": "सुशील कुमार",
+      "D": "योगेश्वर दत्त"
+    }
   },
   {
     "id": "ADD_032",
@@ -7050,7 +8198,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "टोक्यो 2020 ओलंपिक में किस भारतीय पहलवान ने कांस्य पदक जीता?",
+    "options_hi": {
+      "A": "बजरंग पुनिया",
+      "B": "रवि कुमार दहिया",
+      "C": "अमन सहरावत",
+      "D": "सुशील कुमार"
+    }
   },
   {
     "id": "ADD_033",
@@ -7069,7 +8224,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "2016 ओलंपिक में किस भारतीय एथलीट ने बैडमिंटन में रजत पदक जीता?",
+    "options_hi": {
+      "A": "साइना नेहवाल",
+      "B": "लक्ष्य सेन",
+      "C": "पी. वी. सिंधु",
+      "D": "किदांबी श्रीकांत"
+    }
   },
   {
     "id": "ADD_034",
@@ -7088,7 +8250,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "लंदन 2012 ओलंपिक में किस भारतीय बैडमिंटन खिलाड़ी ने कांस्य पदक जीता?",
+    "options_hi": {
+      "A": "साइना नेहवाल",
+      "B": "पी. वी. सिंधु",
+      "C": "ज्वाला गुट्टा",
+      "D": "अश्विनी पोनप्पा"
+    }
   },
   {
     "id": "ADD_035",
@@ -7107,7 +8276,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "भारत में 2010 राष्ट्रमंडल खेलों की मेजबानी किस शहर ने की?",
+    "options_hi": {
+      "A": "मुंबई",
+      "B": "बेंगलुरु",
+      "C": "नई दिल्ली",
+      "D": "हैदराबाद"
+    }
   },
   {
     "id": "ADD_036",
@@ -7126,7 +8302,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय शहर वार्षिक राष्ट्रीय खेल 2023 संस्करण की मेजबानी करता है?",
+    "options_hi": {
+      "A": "गुजरात",
+      "B": "गोवा",
+      "C": "केरल",
+      "D": "असम"
+    }
   },
   {
     "id": "ADD_037",
@@ -7145,7 +8328,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "\"चेकमेट\" शब्द का प्रयोग किस खेल में किया जाता है?",
+    "options_hi": {
+      "A": "शतरंज",
+      "B": "कैरम",
+      "C": "बिलियर्ड्स",
+      "D": "पुल"
+    }
   },
   {
     "id": "ADD_038",
@@ -7164,7 +8354,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "एक मानक शतरंज की बिसात पर कितने वर्ग होते हैं?",
+    "options_hi": {
+      "A": "48",
+      "B": "72",
+      "C": "100",
+      "D": "64"
+    }
   },
   {
     "id": "ADD_039",
@@ -7183,7 +8380,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय शतरंज खिलाड़ी 2024 में सबसे कम उम्र का विश्व शतरंज चैंपियन बना?",
+    "options_hi": {
+      "A": "विश्वनाथन आनंद",
+      "B": "आर. प्रग्गनानंद",
+      "C": "डी. गुकेश",
+      "D": "अर्जुन एरिगैसी"
+    }
   },
   {
     "id": "ADD_040",
@@ -7202,7 +8406,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय क्रिकेटर को उसकी रक्षात्मक बल्लेबाजी के लिए \"दीवार\" के नाम से जाना जाता है?",
+    "options_hi": {
+      "A": "वी. वी. एस. लक्ष्मण",
+      "B": "चेतेश्वर पुजारा",
+      "C": "सुनील गावस्कर",
+      "D": "राहुल द्रविड़"
+    }
   },
   {
     "id": "ADD_041",
@@ -7221,7 +8432,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "किस भारतीय क्रिकेटर को \"कैप्टन कूल\" उपनाम दिया गया है?",
+    "options_hi": {
+      "A": "एम. एस. धोनी",
+      "B": "कपिल देव",
+      "C": "रोहित शर्मा",
+      "D": "सौरव गांगुली"
+    }
   },
   {
     "id": "ADD_042",
@@ -7240,7 +8458,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "भारत की प्रसिद्ध भारत-पाकिस्तान हॉकी प्रतिद्वंद्विता में कौन सी ट्रॉफी लड़ी जाती है?",
+    "options_hi": {
+      "A": "आगा खान कप",
+      "B": "सुल्तान अजलान शाह कप",
+      "C": "रंगास्वामी कप",
+      "D": "बेइटन कप"
+    }
   },
   {
     "id": "ADD_043",
@@ -7259,7 +8484,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "2020 टोक्यो ओलंपिक में किस भारतीय महिला भारोत्तोलक ने रजत पदक जीता?",
+    "options_hi": {
+      "A": "कर्णम मल्लेश्वरी",
+      "B": "संजीता चानू",
+      "C": "मीराबाई चानू",
+      "D": "कुंजरानी देवी"
+    }
   },
   {
     "id": "ADD_044",
@@ -7278,7 +8510,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सा खेल \"लव\", \"ड्यूस\" और \"ऐस\" शब्दों का उपयोग करता है?",
+    "options_hi": {
+      "A": "बैडमिंटन",
+      "B": "टेनिस",
+      "C": "वॉलीबॉल",
+      "D": "स्क्वैश"
+    }
   },
   {
     "id": "ADD_045",
@@ -7297,7 +8536,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "वॉलीबॉल में एक टीम के कितने खिलाड़ी कोर्ट पर होते हैं?",
+    "options_hi": {
+      "A": "5",
+      "B": "7",
+      "C": "6",
+      "D": "11"
+    }
   },
   {
     "id": "ADD_046",
@@ -7316,7 +8562,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "बी. सी. रॉय ट्रॉफी किस खेल में दी जाती है?",
+    "options_hi": {
+      "A": "जूनियर क्रिकेट",
+      "B": "जूनियर हॉकी",
+      "C": "जूनियर फुटबॉल",
+      "D": "जूनियर टेनिस"
+    }
   },
   {
     "id": "ADD_047",
@@ -7335,7 +8588,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "नेहरू ट्रॉफी बोट रेस किस भारतीय राज्य में आयोजित की जाती है?",
+    "options_hi": {
+      "A": "गोवा",
+      "B": "केरल",
+      "C": "असम",
+      "D": "पश्चिम बंगाल"
+    }
   },
   {
     "id": "ADD_048",
@@ -7354,7 +8614,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय क्रिकेटर 100 अंतर्राष्ट्रीय शतक बनाने वाला पहला खिलाड़ी था?",
+    "options_hi": {
+      "A": "विराट कोहली",
+      "B": "रिकी पोंटिंग",
+      "C": "कुमार संगकारा",
+      "D": "सचिन तेंदुलकर"
+    }
   },
   {
     "id": "ADD_049",
@@ -7373,7 +8640,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय एथलीट ने भाला फेंक में 2022 विश्व एथलेटिक्स चैंपियनशिप का रजत पदक जीता?",
+    "options_hi": {
+      "A": "अन्नू रानी",
+      "B": "किशोर जेना",
+      "C": "-शिवपाल सिंह",
+      "D": "नीरज चोपड़ा"
+    }
   },
   {
     "id": "ADD_050",
@@ -7392,7 +8666,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सी नदी \"दक्षिण गंगा\" के नाम से जानी जाती है?",
+    "options_hi": {
+      "A": "कृष्ण",
+      "B": "कावेरी",
+      "C": "गोदावरी",
+      "D": "नर्मदा"
+    }
   },
   {
     "id": "ADD_051",
@@ -7411,7 +8692,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय राज्य कोणार्क के सूर्य मंदिर के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "गुजरात",
+      "B": "राजस्थान",
+      "C": "मध्य प्रदेश",
+      "D": "ओडिशा"
+    }
   },
   {
     "id": "ADD_052",
@@ -7430,7 +8718,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "अजंता की गुफाएँ किस राज्य में स्थित हैं?",
+    "options_hi": {
+      "A": "कर्नाटक",
+      "B": "महाराष्ट्र",
+      "C": "बिहार",
+      "D": "ओडिशा"
+    }
   },
   {
     "id": "ADD_053",
@@ -7449,7 +8744,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "वर्तमान बिहार में कौन सा प्राचीन विश्वविद्यालय स्थल है?",
+    "options_hi": {
+      "A": "तक्षशिला",
+      "B": "विक्रमशिला",
+      "C": "कांची",
+      "D": "नालन्दा"
+    }
   },
   {
     "id": "ADD_054",
@@ -7468,7 +8770,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "स्वर्ण मंदिर किस शहर में है?",
+    "options_hi": {
+      "A": "जयपुर",
+      "B": "चंडीगढ़",
+      "C": "अमृतसर",
+      "D": "लुधियाना"
+    }
   },
   {
     "id": "ADD_055",
@@ -7487,7 +8796,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "मुमताज महल की याद में शाहजहाँ ने कौन सा भारतीय स्मारक बनवाया था?",
+    "options_hi": {
+      "A": "ताजमहल",
+      "B": "हुमायूं का मकबरा",
+      "C": "बीबी का मकबरा",
+      "D": "सफदरजंग मकबरा"
+    }
   },
   {
     "id": "ADD_056",
@@ -7506,7 +8822,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "राजा राज चोल प्रथम द्वारा निर्मित बृहदीश्वर मंदिर कहाँ है?",
+    "options_hi": {
+      "A": "मदुरै",
+      "B": "तंजावुर",
+      "C": "कांचीपुरम",
+      "D": "तिरुचिरापल्ली"
+    }
   },
   {
     "id": "ADD_057",
@@ -7525,7 +8848,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय राज्य मेघालय के जीवित जड़ पुलों का घर है?",
+    "options_hi": {
+      "A": "सिक्किम",
+      "B": "मेघालय",
+      "C": "नागालैंड",
+      "D": "त्रिपुरा"
+    }
   },
   {
     "id": "ADD_058",
@@ -7544,7 +8874,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "तमिलनाडु में कौन सा त्योहार फसल उत्सव के रूप में मनाया जाता है?",
+    "options_hi": {
+      "A": "बैसाखी",
+      "B": "ओणम",
+      "C": "लोहड़ी",
+      "D": "पोंगल"
+    }
   },
   {
     "id": "ADD_059",
@@ -7563,7 +8900,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 14,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "बिहू किस राज्य का प्रमुख त्योहार है?",
+    "options_hi": {
+      "A": "मणिपुर",
+      "B": "मिजोरम",
+      "C": "मेघालय",
+      "D": "असम"
+    }
   },
   {
     "id": "ADD_060",
@@ -7582,7 +8926,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 14,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा शास्त्रीय नृत्य आंध्र प्रदेश से संबंधित है?",
+    "options_hi": {
+      "A": "ओडिसी",
+      "B": "कथकली",
+      "C": "मणिपुरी",
+      "D": "कुचिपुड़ी"
+    }
   },
   {
     "id": "ADD_061",
@@ -7601,7 +8952,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 14,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस शास्त्रीय नृत्य शैली की उत्पत्ति ओडिशा में हुई?",
+    "options_hi": {
+      "A": "कथक",
+      "B": "भरतनाट्यम",
+      "C": "सत्त्रिया",
+      "D": "ओडिसी"
+    }
   },
   {
     "id": "ADD_062",
@@ -7620,7 +8978,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "सत्रिया किस राज्य की शास्त्रीय नृत्य परंपरा है?",
+    "options_hi": {
+      "A": "केरल",
+      "B": "गुजरात",
+      "C": "असम",
+      "D": "पंजाब"
+    }
   },
   {
     "id": "ADD_063",
@@ -7639,7 +9004,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा तार वाद्य यंत्र रविशंकर के साथ दृढ़ता से जुड़ा हुआ है?",
+    "options_hi": {
+      "A": "सरोद",
+      "B": "संतूर",
+      "C": "सितार",
+      "D": "वीणा"
+    }
   },
   {
     "id": "ADD_064",
@@ -7658,7 +9030,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 15,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "ज़ाकिर हुसैन द्वारा कौन सा तालवाद्य बजाया जाता है?",
+    "options_hi": {
+      "A": "मृदंगम",
+      "B": "पखावज",
+      "C": "तबला",
+      "D": "ढोलक"
+    }
   },
   {
     "id": "ADD_065",
@@ -7677,7 +9056,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "\"वंदे मातरम्\" गीत किसने लिखा है?",
+    "options_hi": {
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "सरोजिनी नायडू",
+      "C": "बंकिम चन्द्र चट्टोपाध्याय",
+      "D": "सुब्रमण्यम भारती"
+    }
   },
   {
     "id": "ADD_066",
@@ -7696,7 +9082,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "भारतीय राष्ट्रगान \"जन गण मन\" किसने लिखा है?",
+    "options_hi": {
+      "A": "बंकिम चन्द्र चट्टोपाध्याय",
+      "B": "काजी नजरूल इस्लाम",
+      "C": "डी. एल. रॉय",
+      "D": "रवीन्द्रनाथ टैगोर"
+    }
   },
   {
     "id": "ADD_067",
@@ -7715,7 +9108,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 16,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "साहित्य में नोबेल पुरस्कार पाने वाले पहले भारतीय कौन थे?",
+    "options_hi": {
+      "A": "आर. के. नारायण",
+      "B": "विक्रम सेठ",
+      "C": "रवीन्द्रनाथ टैगोर",
+      "D": "अमर्त्य सेन"
+    }
   },
   {
     "id": "ADD_068",
@@ -7734,7 +9134,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सा महाकाव्य राम के वनवास और वापसी की कहानी कहता है?",
+    "options_hi": {
+      "A": "महाभारत",
+      "B": "रामायण",
+      "C": "ऋग्वेद",
+      "D": "अर्थशास्त्र"
+    }
   },
   {
     "id": "ADD_069",
@@ -7753,7 +9160,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कुरूक्षेत्र युद्ध में अर्जुन का सारथी कौन था?",
+    "options_hi": {
+      "A": "बलराम",
+      "B": "कृष्ण",
+      "C": "भीष्म",
+      "D": "द्रोण"
+    }
   },
   {
     "id": "ADD_070",
@@ -7772,7 +9186,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 17,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "महाभारत में भीम की माता का क्या नाम था?",
+    "options_hi": {
+      "A": "गांधारी",
+      "B": "माद्री",
+      "C": "सत्यवती",
+      "D": "कुंती"
+    }
   },
   {
     "id": "ADD_071",
@@ -7791,7 +9212,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कोई नया उद्यम शुरू करने से पहले परंपरागत रूप से किस देवता की पूजा की जाती है?",
+    "options_hi": {
+      "A": "इंद्र",
+      "B": "वरुणा",
+      "C": "गणेश",
+      "D": "सूर्य"
+    }
   },
   {
     "id": "ADD_072",
@@ -7810,7 +9238,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "देवी सरस्वती का संबंध किस वाहन से है?",
+    "options_hi": {
+      "A": "सिंह",
+      "B": "उल्लू",
+      "C": "हंस",
+      "D": "मोर"
+    }
   },
   {
     "id": "ADD_073",
@@ -7829,7 +9264,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 18,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "हिंदू परंपरा में, त्रिमूर्ति में संरक्षक के रूप में किसे जाना जाता है?",
+    "options_hi": {
+      "A": "ब्रह्मा",
+      "B": "शिव",
+      "C": "इंद्र",
+      "D": "विष्णु"
+    }
   },
   {
     "id": "ADD_074",
@@ -7848,7 +9290,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "पारंपरिक रूप से किस प्राचीन भारतीय ग्रंथ का श्रेय चाणक्य को दिया जाता है?",
+    "options_hi": {
+      "A": "अर्थशास्त्र",
+      "B": "अष्टाध्यायी",
+      "C": "नाट्य शास्त्र",
+      "D": "योग सूत्र"
+    }
   },
   {
     "id": "ADD_075",
@@ -7867,7 +9316,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "मौर्य साम्राज्य की स्थापना किसने की?",
+    "options_hi": {
+      "A": "अशोक",
+      "B": "बिन्दुसार",
+      "C": "हर्ष",
+      "D": "चन्द्रगुप्त मौर्य"
+    }
   },
   {
     "id": "ADD_076",
@@ -7886,7 +9342,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 19,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "कलिंग युद्ध के बाद बौद्ध धर्म के प्रसार से किस सम्राट का गहरा संबंध है?",
+    "options_hi": {
+      "A": "चन्द्रगुप्त मौर्य",
+      "B": "अशोक",
+      "C": "समुद्रगुप्त",
+      "D": "कनिष्क"
+    }
   },
   {
     "id": "ADD_077",
@@ -7905,7 +9368,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "चरक संहिता ग्रंथ का संबंध किस प्राचीन भारतीय चिकित्सक से है?",
+    "options_hi": {
+      "A": "सुश्रुत",
+      "B": "पतंजलि",
+      "C": "चरक",
+      "D": "पाणिनि"
+    }
   },
   {
     "id": "ADD_078",
@@ -7924,7 +9394,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "परंपरागत रूप से भारतीय सिनेमा का जनक किसे कहा जाता है?",
+    "options_hi": {
+      "A": "सत्यजीत रे",
+      "B": "दादा साहब फाल्के",
+      "C": "बिमल रॉय",
+      "D": "वी. शांताराम"
+    }
   },
   {
     "id": "ADD_079",
@@ -7943,7 +9420,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 20,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "पहली पूर्ण लंबाई वाली भारतीय फीचर फिल्म कौन सी थी?",
+    "options_hi": {
+      "A": "आलम आरा",
+      "B": "किसान कन्या",
+      "C": "राजा हरिश्चंद्र",
+      "D": "पथेर पांचाली"
+    }
   },
   {
     "id": "ADD_080",
@@ -7962,7 +9446,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "भारत की पहली टॉकी फीचर फिल्म कौन सी थी?",
+    "options_hi": {
+      "A": "राजा हरिश्चंद्र",
+      "B": "अछूत कन्या",
+      "C": "आलम आरा",
+      "D": "देवदास"
+    }
   },
   {
     "id": "ADD_081",
@@ -7981,7 +9472,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "अपु त्रयी का निर्देशन किसने किया?",
+    "options_hi": {
+      "A": "ऋत्विक घटक",
+      "B": "मृणाल सेन",
+      "C": "सत्यजीत रे",
+      "D": "बिमल रॉय"
+    }
   },
   {
     "id": "ADD_082",
@@ -8000,7 +9498,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 1,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय फिल्म ने \"नातू नातू\" के लिए सर्वश्रेष्ठ मूल गीत का अकादमी पुरस्कार जीता?",
+    "options_hi": {
+      "A": "लगान",
+      "B": "आरआरआर",
+      "C": "स्लमडॉग मिलियनेयर",
+      "D": "दंगल"
+    }
   },
   {
     "id": "ADD_083",
@@ -8019,7 +9524,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "फिल्म \"रोजा\" के लिए संगीत किसने तैयार किया?",
+    "options_hi": {
+      "A": "इलैयाराजा",
+      "B": "आर. डी. बर्मन",
+      "C": "ए आर रहमान",
+      "D": "शंकर–एहसान–लॉय"
+    }
   },
   {
     "id": "ADD_084",
@@ -8038,7 +9550,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "किस भारतीय अभिनेता को फिल्म मिस्टर इंडिया में उनके किरदार \"मोगैम्बो\" के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "अमरीश पुरी",
+      "B": "अनुपम खेर",
+      "C": "प्रेम चोपड़ा",
+      "D": "डैनी डेन्जोंगपा"
+    }
   },
   {
     "id": "ADD_085",
@@ -8057,7 +9576,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 2,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "किस भारतीय फिल्म निर्देशक ने \"पाथेर पांचाली\" फिल्म बनाई?",
+    "options_hi": {
+      "A": "सत्यजीत रे",
+      "B": "अडूर गोपालकृष्णन",
+      "C": "श्याम बेनेगल",
+      "D": "गुरुदत्त"
+    }
   },
   {
     "id": "ADD_086",
@@ -8076,7 +9602,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "भारतीय राज्य सिक्किम की राजधानी क्या है?",
+    "options_hi": {
+      "A": "ईटानगर",
+      "B": "कोहिमा",
+      "C": "गंगटोक",
+      "D": "आइजोल"
+    }
   },
   {
     "id": "ADD_087",
@@ -8095,7 +9628,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "क्षेत्रफल की दृष्टि से सबसे बड़ा भारतीय राज्य कौन सा है?",
+    "options_hi": {
+      "A": "मध्य प्रदेश",
+      "B": "महाराष्ट्र",
+      "C": "राजस्थान",
+      "D": "उत्तर प्रदेश"
+    }
   },
   {
     "id": "ADD_088",
@@ -8114,7 +9654,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 3,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "भारत के किस राज्य की तटरेखा सबसे लंबी है?",
+    "options_hi": {
+      "A": "गुजरात",
+      "B": "तमिलनाडु",
+      "C": "आंध्र प्रदेश",
+      "D": "महाराष्ट्र"
+    }
   },
   {
     "id": "ADD_089",
@@ -8133,7 +9680,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "भारत की मुख्य भूमि का सबसे दक्षिणी बिंदु कौन सा है?",
+    "options_hi": {
+      "A": "इंदिरा प्वाइंट",
+      "B": "रामेश्‍वरम",
+      "C": "कन्याकुमारी",
+      "D": "कोच्चि"
+    }
   },
   {
     "id": "ADD_090",
@@ -8152,7 +9706,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय द्वीप समूह अरब सागर में स्थित है?",
+    "options_hi": {
+      "A": "अंडमान और निकोबार द्वीप समूह",
+      "B": "लक्षद्वीप",
+      "C": "सुंदरबन",
+      "D": "दीव और दमन"
+    }
   },
   {
     "id": "ADD_091",
@@ -8171,7 +9732,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 4,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "कौन सा भारतीय राज्य काजीरंगा राष्ट्रीय उद्यान का घर है?",
+    "options_hi": {
+      "A": "असम",
+      "B": "पश्चिम बंगाल",
+      "C": "उत्तराखंड",
+      "D": "गुजरात"
+    }
   },
   {
     "id": "ADD_092",
@@ -8190,7 +9758,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "गिर राष्ट्रीय उद्यान किस जानवर के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "बंगाल टाइगर",
+      "B": "एशियाई शेर",
+      "C": "एक सींग वाला गैंडा",
+      "D": "हिम तेंदुआ"
+    }
   },
   {
     "id": "ADD_093",
@@ -8209,7 +9784,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "पूर्णतः भारत के भीतर स्थित सबसे ऊँची पर्वत चोटी कौन सी है?",
+    "options_hi": {
+      "A": "नंदा देवी",
+      "B": "कंचनजंघा",
+      "C": "अनामुदी",
+      "D": "कामेट"
+    }
   },
   {
     "id": "ADD_094",
@@ -8228,7 +9810,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 5,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "भारत के किस शहर को \"गुलाबी शहर\" कहा जाता है?",
+    "options_hi": {
+      "A": "जोधपुर",
+      "B": "उदयपुर",
+      "C": "जयपुर",
+      "D": "बीकानेर"
+    }
   },
   {
     "id": "ADD_095",
@@ -8247,13 +9836,20 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "राजस्थान में किस भारतीय शहर को लोकप्रिय रूप से \"झीलों का शहर\" कहा जाता है?",
+    "options_hi": {
+      "A": "उदयपुर",
+      "B": "जयपुर",
+      "C": "अजमेर",
+      "D": "जैसलमेर"
+    }
   },
   {
     "id": "ADD_096",
     "difficulty": "moderate",
     "category": "Indian Culture",
-    "question": "What is the traditional Japanese-inspired Indian martial art of Kerala called?",
+    "question": "What is the traditional Indian martial art of Kerala called?",
     "options": {
       "A": "Silambam",
       "B": "Kalaripayattu",
@@ -8266,7 +9862,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "केरल की पारंपरिक भारतीय मार्शल आर्ट को क्या कहते हैं?",
+    "options_hi": {
+      "A": "सिलंबम",
+      "B": "कलारीपयट्टु",
+      "C": "थांग-ता",
+      "D": "गतका"
+    }
   },
   {
     "id": "ADD_097",
@@ -8285,7 +9888,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 6,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "कौन सा भारतीय शिल्प नीली मिट्टी के बर्तनों के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "मैसूरु",
+      "B": "जयपुर",
+      "C": "कच्छ",
+      "D": "कश्मीर"
+    }
   },
   {
     "id": "ADD_098",
@@ -8304,7 +9914,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "बनारसी रेशम साड़ी के लिए कौन सा शहर प्रसिद्ध है?",
+    "options_hi": {
+      "A": "सूरत",
+      "B": "कांचीपुरम",
+      "C": "भागलपुर",
+      "D": "वाराणसी"
+    }
   },
   {
     "id": "ADD_099",
@@ -8323,7 +9940,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "वर्ली चित्रकला परंपरा किस भारतीय राज्य से सम्बंधित है?",
+    "options_hi": {
+      "A": "बिहार",
+      "B": "ओडिशा",
+      "C": "राजस्थान",
+      "D": "महाराष्ट्र"
+    }
   },
   {
     "id": "ADD_100",
@@ -8342,7 +9966,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 7,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "मधुबनी पेंटिंग पारंपरिक रूप से किस राज्य से सम्बंधित है?",
+    "options_hi": {
+      "A": "गुजरात",
+      "B": "पंजाब",
+      "C": "बिहार",
+      "D": "केरल"
+    }
   },
   {
     "id": "ADD_101",
@@ -8361,7 +9992,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सा राज्य पट्टचित्र चित्रकला परंपरा के लिए जाना जाता है?",
+    "options_hi": {
+      "A": "हरियाणा",
+      "B": "ओडिशा",
+      "C": "गोवा",
+      "D": "हिमाचल प्रदेश"
+    }
   },
   {
     "id": "ADD_102",
@@ -8380,7 +10018,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "चारमीनार का घर कौन सा भारतीय शहर है?",
+    "options_hi": {
+      "A": "लखनऊ",
+      "B": "भोपाल",
+      "C": "हैदराबाद",
+      "D": "अहमदाबाद"
+    }
   },
   {
     "id": "ADD_103",
@@ -8399,7 +10044,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 8,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "गेटवे ऑफ इंडिया किस शहर में स्थित है?",
+    "options_hi": {
+      "A": "कोलकाता",
+      "B": "मुंबई",
+      "C": "चेन्नई",
+      "D": "पुणे"
+    }
   },
   {
     "id": "ADD_104",
@@ -8418,7 +10070,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "दिल्ली में कौन सा किला मुगल सम्राटों का मुख्य निवास स्थान था?",
+    "options_hi": {
+      "A": "आगरा किला",
+      "B": "ग्वालियर किला",
+      "C": "चित्तौड़गढ़ किला",
+      "D": "लाल किला"
+    }
   },
   {
     "id": "ADD_105",
@@ -8437,7 +10096,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "हैदराबाद में कौन सा स्मारक कुतुब शाही मकबरा परिसर स्थलचिह्न के रूप में जाना जाता है?",
+    "options_hi": {
+      "A": "गोल गुम्बज",
+      "B": "हवा महल",
+      "C": "चारमीनार",
+      "D": "इंडिया गेट"
+    }
   },
   {
     "id": "ADD_106",
@@ -8456,7 +10122,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 9,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "श्रवणबेलगोला में गोमतेश्वर की प्रसिद्ध मूर्ति कहाँ है?",
+    "options_hi": {
+      "A": "तमिलनाडु",
+      "B": "गुजरात",
+      "C": "मध्य प्रदेश",
+      "D": "कर्नाटक"
+    }
   },
   {
     "id": "ADD_107",
@@ -8475,7 +10148,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सा भारतीय राज्य हॉर्नबिल महोत्सव के लिए प्रसिद्ध है?",
+    "options_hi": {
+      "A": "मणिपुर",
+      "B": "त्रिपुरा",
+      "C": "नागालैंड",
+      "D": "सिक्किम"
+    }
   },
   {
     "id": "ADD_108",
@@ -8494,7 +10174,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "केरल में सजे-धजे हाथियों और नौका दौड़ के साथ कौन सा त्योहार मनाया जाता है?",
+    "options_hi": {
+      "A": "पोंगल",
+      "B": "ओणम",
+      "C": "बैसाखी",
+      "D": "बिहू"
+    }
   },
   {
     "id": "ADD_109",
@@ -8513,7 +10200,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 10,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "कौन सा त्योहार पंजाब में वसंत की फसल का प्रतीक है?",
+    "options_hi": {
+      "A": "बैसाखी",
+      "B": "ओणम",
+      "C": "पोंगल",
+      "D": "नुआखाई"
+    }
   },
   {
     "id": "ADD_110",
@@ -8532,7 +10226,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सी भारतीय नदी भेड़ाघाट में संगमरमर की चट्टानों से होकर बहती है?",
+    "options_hi": {
+      "A": "ताप्ती",
+      "B": "माही",
+      "C": "नर्मदा",
+      "D": "साबरमती"
+    }
   },
   {
     "id": "ADD_111",
@@ -8551,7 +10252,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सा भारतीय शहर साबरमती नदी के तट पर स्थित है?",
+    "options_hi": {
+      "A": "पटना",
+      "B": "वाराणसी",
+      "C": "अहमदाबाद",
+      "D": "कोच्चि"
+    }
   },
   {
     "id": "ADD_112",
@@ -8570,7 +10278,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 11,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "भारत में खारे पानी का सबसे बड़ा लैगून कौन सा है?",
+    "options_hi": {
+      "A": "सांभर झील",
+      "B": "वुलर झील",
+      "C": "चिल्का झील",
+      "D": "पुलिकट झील"
+    }
   },
   {
     "id": "ADD_113",
@@ -8589,7 +10304,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "कौन सी भारतीय शास्त्रीय संगीत प्रणाली मुख्य रूप से दक्षिण भारत में प्रचलित है?",
+    "options_hi": {
+      "A": "हिंदुस्तानी संगीत",
+      "B": "कव्वाली",
+      "C": "बाउल संगीत",
+      "D": "कर्नाटक संगीत"
+    }
   },
   {
     "id": "ADD_114",
@@ -8608,7 +10330,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "कौन सी भारतीय शास्त्रीय संगीत प्रणाली मुख्यतः उत्तर भारत से सम्बंधित है?",
+    "options_hi": {
+      "A": "कर्नाटक संगीत",
+      "B": "भांगड़ा",
+      "C": "लावणी",
+      "D": "हिंदुस्तानी संगीत"
+    }
   },
   {
     "id": "ADD_115",
@@ -8627,7 +10356,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 12,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "प्रसिद्ध नाटक \"अभिज्ञानशाकुंतलम\" किसने लिखा था?",
+    "options_hi": {
+      "A": "भासा",
+      "B": "बाणभट्ट",
+      "C": "तुलसीदास",
+      "D": "कालिदास"
+    }
   },
   {
     "id": "ADD_116",
@@ -8646,7 +10382,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "प्रारंभिक वैदिक साहित्य के अधिकांश भाग में किस भाषा का प्रयोग किया गया था?",
+    "options_hi": {
+      "A": "संस्कृत",
+      "B": "पाली",
+      "C": "प्राकृत",
+      "D": "तमिल"
+    }
   },
   {
     "id": "ADD_117",
@@ -8665,7 +10408,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 2
+    "question_number": 2,
+    "question_hi": "सबसे पुरानी जीवित द्रविड़ भाषा कौन सी है?",
+    "options_hi": {
+      "A": "तेलुगु",
+      "B": "तमिल",
+      "C": "कन्नडा",
+      "D": "मलयालम"
+    }
   },
   {
     "id": "ADD_118",
@@ -8684,7 +10434,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 13,
-    "question_number": 4
+    "question_number": 4,
+    "question_hi": "सिख धर्म की स्थापना किसने की?",
+    "options_hi": {
+      "A": "गुरु गोबिंद सिंह",
+      "B": "गुरु अर्जन",
+      "C": "गुरु नानक",
+      "D": "गुरु तेग बहादुर"
+    }
   },
   {
     "id": "ADD_119",
@@ -8703,7 +10460,14 @@
     "verified": true,
     "type": "regular",
     "guest_set": 14,
-    "question_number": 1
+    "question_number": 1,
+    "question_hi": "आदि ग्रंथ का संकलन किस सिख गुरु ने किया था?",
+    "options_hi": {
+      "A": "गुरु अर्जन",
+      "B": "गुरु नानक",
+      "C": "गुरु गोबिंद सिंह",
+      "D": "गुरु राम दास"
+    }
   },
   {
     "image_file": "/assets/questions/images/reveal/pers_rev_01.jpg",
@@ -8727,10 +10491,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Amitabh Bachchan",
-      "B": "Ravi Shankar",
-      "C": "Virat Kohli",
-      "D": "Rajinikanth"
+      "A": "अमिताभ बच्चन",
+      "B": "रविशंकर",
+      "C": "विराट कोहली",
+      "D": "रजनीकांत"
     },
     "guest_set": 1,
     "source_url": ""
@@ -8757,10 +10521,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Satyajit Ray",
-      "C": "Mahatma Gandhi",
-      "D": "Indira Gandhi"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "सत्यजीत रे",
+      "C": "महात्मा गांधी",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 1,
     "source_url": ""
@@ -8787,10 +10551,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Subhas Chandra Bose",
-      "B": "P.V. Sindhu",
-      "C": "Ravi Shankar",
-      "D": "Indira Gandhi"
+      "A": "सुभाष चंद्र बोस",
+      "B": "पी.वी. सिन्धु",
+      "C": "रविशंकर",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 1,
     "source_url": ""
@@ -8817,10 +10581,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Lata Mangeshkar",
-      "B": "Subhas Chandra Bose",
-      "C": "Shah Rukh Khan",
-      "D": "Zakir Hussain"
+      "A": "लता मंगेशकर",
+      "B": "सुभाष चंद्र बोस",
+      "C": "शाहरुख खान",
+      "D": "ज़ाकिर हुसैन"
     },
     "guest_set": 2,
     "source_url": ""
@@ -8847,10 +10611,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mary Kom",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Vikram Sarabhai",
-      "D": "A.R. Rahman"
+      "A": "मैरी कॉम",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "विक्रम साराभाई",
+      "D": "ए.आर. रहमान"
     },
     "guest_set": 2,
     "source_url": ""
@@ -8877,10 +10641,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "M. F. Husain",
-      "B": "Rabindranath Tagore",
-      "C": "Sridevi",
-      "D": "Jawaharlal Nehru"
+      "A": "एम. एफ. हुसैन",
+      "B": "रवीन्द्रनाथ टैगोर",
+      "C": "श्री देवी",
+      "D": "जवाहरलाल नेहरू"
     },
     "guest_set": 2,
     "source_url": ""
@@ -8907,10 +10671,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rajinikanth",
-      "B": "Rani Lakshmibai",
-      "C": "Amartya Sen",
-      "D": "Mary Kom"
+      "A": "रजनीकांत",
+      "B": "रानी लक्ष्मीबाई",
+      "C": "अमर्त्य सेन",
+      "D": "मैरी कॉम"
     },
     "guest_set": 3,
     "source_url": ""
@@ -8937,10 +10701,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rani Lakshmibai",
-      "B": "Amartya Sen",
-      "C": "Dadabhai Naoroji",
-      "D": "A. P. J. Abdul Kalam"
+      "A": "रानी लक्ष्मीबाई",
+      "B": "अमर्त्य सेन",
+      "C": "दादाभाई नौरोजी",
+      "D": "ए. पी. जे. अब्दुल कलाम"
     },
     "guest_set": 3,
     "source_url": ""
@@ -8967,10 +10731,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kalpana Chawla",
-      "B": "Jawaharlal Nehru",
-      "C": "M. F. Husain",
-      "D": "Zakir Hussain"
+      "A": "कल्पना चावला",
+      "B": "जवाहरलाल नेहरू",
+      "C": "एम. एफ. हुसैन",
+      "D": "ज़ाकिर हुसैन"
     },
     "guest_set": 3,
     "source_url": ""
@@ -8997,10 +10761,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Shah Rukh Khan",
-      "B": "Jawaharlal Nehru",
-      "C": "Lata Mangeshkar",
-      "D": "Raja Ravi Varma"
+      "A": "शाहरुख खान",
+      "B": "जवाहरलाल नेहरू",
+      "C": "लता मंगेशकर",
+      "D": "राजा रवि वर्मा"
     },
     "guest_set": 4,
     "source_url": ""
@@ -9027,10 +10791,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Mother Teresa",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ratan Tata"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "मदर टेरेसा",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रतन टाटा"
     },
     "guest_set": 4,
     "source_url": ""
@@ -9057,10 +10821,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "P.V. Sindhu",
-      "B": "Satyajit Ray",
-      "C": "Sachin Tendulkar",
-      "D": "Mahatma Gandhi"
+      "A": "पी.वी. सिन्धु",
+      "B": "सत्यजीत रे",
+      "C": "सचिन तेंदुलकर",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 4,
     "source_url": ""
@@ -9087,10 +10851,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Rajinikanth",
-      "C": "A.R. Rahman",
-      "D": "Sarojini Naidu"
+      "A": "सी. वी. रमन",
+      "B": "रजनीकांत",
+      "C": "ए.आर. रहमान",
+      "D": "सरोजिनी नायडू"
     },
     "guest_set": 5,
     "source_url": ""
@@ -9117,10 +10881,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Bhimsen Joshi",
-      "C": "A.P.J. Abdul Kalam",
-      "D": "M. F. Husain"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "भीमसेन जोशी",
+      "C": "ए.पी.जे. अब्दुल कलाम",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 5,
     "source_url": ""
@@ -9147,10 +10911,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Bal Gangadhar Tilak",
-      "B": "Amitabh Bachchan",
-      "C": "Homi J. Bhabha",
-      "D": "A. P. J. Abdul Kalam"
+      "A": "बाल गंगाधर तिलक",
+      "B": "अमिताभ बच्चन",
+      "C": "होमी जे भाभा",
+      "D": "ए. पी. जे. अब्दुल कलाम"
     },
     "guest_set": 5,
     "source_url": ""
@@ -9177,10 +10941,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Asha Bhosle",
-      "B": "Subhas Chandra Bose",
-      "C": "M. S. Subbulakshmi",
-      "D": "Mary Kom"
+      "A": "आशा भोसले",
+      "B": "सुभाष चंद्र बोस",
+      "C": "एम. एस. सुब्बुलक्ष्मी",
+      "D": "मैरी कॉम"
     },
     "guest_set": 6,
     "source_url": ""
@@ -9207,10 +10971,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Sridevi",
-      "B": "C. V. Raman",
-      "C": "Jawaharlal Nehru",
-      "D": "Satyajit Ray"
+      "A": "श्री देवी",
+      "B": "सी. वी. रमन",
+      "C": "जवाहरलाल नेहरू",
+      "D": "सत्यजीत रे"
     },
     "guest_set": 6,
     "source_url": ""
@@ -9237,10 +11001,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Ravi Shankar",
-      "C": "Amartya Sen",
-      "D": "Mahatma Gandhi"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "रविशंकर",
+      "C": "अमर्त्य सेन",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 6,
     "source_url": ""
@@ -9267,10 +11031,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Sachin Tendulkar",
-      "B": "Kalpana Chawla",
-      "C": "Sridevi",
-      "D": "Rani Lakshmibai"
+      "A": "सचिन तेंदुलकर",
+      "B": "कल्पना चावला",
+      "C": "श्री देवी",
+      "D": "रानी लक्ष्मीबाई"
     },
     "guest_set": 7,
     "source_url": ""
@@ -9297,10 +11061,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Mary Kom",
-      "D": "Amartya Sen"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "मैरी कॉम",
+      "D": "अमर्त्य सेन"
     },
     "guest_set": 7,
     "source_url": ""
@@ -9327,10 +11091,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Jawaharlal Nehru",
-      "B": "Dadabhai Naoroji",
-      "C": "Mother Teresa",
-      "D": "Deepika Padukone"
+      "A": "जवाहरलाल नेहरू",
+      "B": "दादाभाई नौरोजी",
+      "C": "मदर टेरेसा",
+      "D": "दीपिका पादुकोन"
     },
     "guest_set": 7,
     "source_url": ""
@@ -9357,10 +11121,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "A.P.J. Abdul Kalam",
-      "C": "M.S. Dhoni",
-      "D": "M. F. Husain"
+      "A": "सी. वी. रमन",
+      "B": "ए.पी.जे. अब्दुल कलाम",
+      "C": "एमएस। धोनी",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -9387,10 +11151,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Sarojini Naidu",
-      "C": "Priyanka Chopra",
-      "D": "C. V. Raman"
+      "A": "इंदिरा गांधी",
+      "B": "सरोजिनी नायडू",
+      "C": "प्रियंका चोपड़ा",
+      "D": "सी. वी. रमन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -9417,10 +11181,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Sarojini Naidu",
-      "C": "Virat Kohli",
-      "D": "M. F. Husain"
+      "A": "इंदिरा गांधी",
+      "B": "सरोजिनी नायडू",
+      "C": "विराट कोहली",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 8,
     "source_url": ""
@@ -9447,10 +11211,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Homi J. Bhabha",
-      "B": "Vikram Sarabhai",
-      "C": "Amartya Sen",
-      "D": "Virat Kohli"
+      "A": "होमी जे भाभा",
+      "B": "विक्रम साराभाई",
+      "C": "अमर्त्य सेन",
+      "D": "विराट कोहली"
     },
     "guest_set": 9,
     "source_url": ""
@@ -9477,10 +11241,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Vikram Sarabhai",
-      "B": "M. S. Subbulakshmi",
-      "C": "Bhimsen Joshi",
-      "D": "Shah Rukh Khan"
+      "A": "विक्रम साराभाई",
+      "B": "एम. एस. सुब्बुलक्ष्मी",
+      "C": "भीमसेन जोशी",
+      "D": "शाहरुख खान"
     },
     "guest_set": 9,
     "source_url": ""
@@ -9507,10 +11271,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Lata Mangeshkar",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ravi Shankar"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "लता मंगेशकर",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रविशंकर"
     },
     "guest_set": 9,
     "source_url": ""
@@ -9537,10 +11301,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "P.V. Sindhu",
-      "B": "Mother Teresa",
-      "C": "M. S. Subbulakshmi",
-      "D": "Vikram Sarabhai"
+      "A": "पी.वी. सिन्धु",
+      "B": "मदर टेरेसा",
+      "C": "एम. एस. सुब्बुलक्ष्मी",
+      "D": "विक्रम साराभाई"
     },
     "guest_set": 10,
     "source_url": ""
@@ -9567,10 +11331,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Raja Ravi Varma",
-      "B": "Mother Teresa",
-      "C": "Zakir Hussain",
-      "D": "Indira Gandhi"
+      "A": "राजा रवि वर्मा",
+      "B": "मदर टेरेसा",
+      "C": "ज़ाकिर हुसैन",
+      "D": "इंदिरा गांधी"
     },
     "guest_set": 10,
     "source_url": ""
@@ -9597,10 +11361,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Rabindranath Tagore",
-      "B": "Mary Kom",
-      "C": "Indira Gandhi",
-      "D": "Bhimsen Joshi"
+      "A": "रवीन्द्रनाथ टैगोर",
+      "B": "मैरी कॉम",
+      "C": "इंदिरा गांधी",
+      "D": "भीमसेन जोशी"
     },
     "guest_set": 10,
     "source_url": ""
@@ -9627,10 +11391,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Priyanka Chopra",
-      "C": "Raja Ravi Varma",
-      "D": "Mary Kom"
+      "A": "सी. वी. रमन",
+      "B": "प्रियंका चोपड़ा",
+      "C": "राजा रवि वर्मा",
+      "D": "मैरी कॉम"
     },
     "guest_set": 11,
     "source_url": ""
@@ -9657,10 +11421,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "P.V. Sindhu",
-      "C": "Rani Lakshmibai",
-      "D": "M. F. Husain"
+      "A": "इंदिरा गांधी",
+      "B": "पी.वी. सिन्धु",
+      "C": "रानी लक्ष्मीबाई",
+      "D": "एम. एफ. हुसैन"
     },
     "guest_set": 11,
     "source_url": ""
@@ -9687,10 +11451,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Mary Kom",
-      "B": "Kalpana Chawla",
-      "C": "Priyanka Chopra",
-      "D": "Mahatma Gandhi"
+      "A": "मैरी कॉम",
+      "B": "कल्पना चावला",
+      "C": "प्रियंका चोपड़ा",
+      "D": "महात्मा गांधी"
     },
     "guest_set": 12,
     "source_url": ""
@@ -9717,10 +11481,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Indira Gandhi",
-      "B": "Subhas Chandra Bose",
-      "C": "Raja Ravi Varma",
-      "D": "Sridevi"
+      "A": "इंदिरा गांधी",
+      "B": "सुभाष चंद्र बोस",
+      "C": "राजा रवि वर्मा",
+      "D": "श्री देवी"
     },
     "guest_set": 12,
     "source_url": ""
@@ -9747,10 +11511,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Subhas Chandra Bose",
-      "B": "A. P. J. Abdul Kalam",
-      "C": "Lata Mangeshkar",
-      "D": "Virat Kohli"
+      "A": "सुभाष चंद्र बोस",
+      "B": "ए. पी. जे. अब्दुल कलाम",
+      "C": "लता मंगेशकर",
+      "D": "विराट कोहली"
     },
     "guest_set": 13,
     "source_url": ""
@@ -9777,10 +11541,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Deepika Padukone",
-      "B": "Dadasaheb Phalke",
-      "C": "Homi J. Bhabha",
-      "D": "Satyajit Ray"
+      "A": "दीपिका पादुकोन",
+      "B": "दादा साहब फाल्के",
+      "C": "होमी जे भाभा",
+      "D": "सत्यजीत रे"
     },
     "guest_set": 13,
     "source_url": ""
@@ -9807,10 +11571,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "M. F. Husain",
-      "B": "Sardar Vallabhbhai Patel",
-      "C": "Lata Mangeshkar",
-      "D": "Ravi Shankar"
+      "A": "एम. एफ. हुसैन",
+      "B": "सरदार वल्लभभाई पटेल",
+      "C": "लता मंगेशकर",
+      "D": "रविशंकर"
     },
     "guest_set": 14,
     "source_url": ""
@@ -9837,10 +11601,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "C. V. Raman",
-      "B": "Homi J. Bhabha",
-      "C": "Ratan Tata",
-      "D": "Sridevi"
+      "A": "सी. वी. रमन",
+      "B": "होमी जे भाभा",
+      "C": "रतन टाटा",
+      "D": "श्री देवी"
     },
     "guest_set": 14,
     "source_url": ""
@@ -9867,10 +11631,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Jawaharlal Nehru",
-      "B": "Sachin Tendulkar",
-      "C": "C. V. Raman",
-      "D": "Sardar Vallabhbhai Patel"
+      "A": "जवाहरलाल नेहरू",
+      "B": "सचिन तेंदुलकर",
+      "C": "सी. वी. रमन",
+      "D": "सरदार वल्लभभाई पटेल"
     },
     "guest_set": 15,
     "source_url": ""
@@ -9897,10 +11661,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Lata Mangeshkar",
-      "B": "Priyanka Chopra",
-      "C": "Rabindranath Tagore",
-      "D": "Dadasaheb Phalke"
+      "A": "लता मंगेशकर",
+      "B": "प्रियंका चोपड़ा",
+      "C": "रवीन्द्रनाथ टैगोर",
+      "D": "दादा साहब फाल्के"
     },
     "guest_set": 15,
     "source_url": ""
@@ -9927,10 +11691,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Sarojini Naidu",
-      "B": "A.P.J. Abdul Kalam",
-      "C": "Bhimsen Joshi",
-      "D": "Amitabh Bachchan"
+      "A": "सरोजिनी नायडू",
+      "B": "ए.पी.जे. अब्दुल कलाम",
+      "C": "भीमसेन जोशी",
+      "D": "अमिताभ बच्चन"
     },
     "guest_set": 16,
     "source_url": ""
@@ -9957,10 +11721,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Deepika Padukone",
-      "C": "Ravi Shankar",
-      "D": "Dadasaheb Phalke"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "दीपिका पादुकोन",
+      "C": "रविशंकर",
+      "D": "दादा साहब फाल्के"
     },
     "guest_set": 16,
     "source_url": ""
@@ -9987,10 +11751,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dadabhai Naoroji",
-      "B": "Shah Rukh Khan",
-      "C": "Sardar Vallabhbhai Patel",
-      "D": "Kalpana Chawla"
+      "A": "दादाभाई नौरोजी",
+      "B": "शाहरुख खान",
+      "C": "सरदार वल्लभभाई पटेल",
+      "D": "कल्पना चावला"
     },
     "guest_set": 17,
     "source_url": ""
@@ -10017,10 +11781,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Vikram Sarabhai",
-      "B": "B. R. Ambedkar",
-      "C": "Sarojini Naidu",
-      "D": "Asha Bhosle"
+      "A": "विक्रम साराभाई",
+      "B": "बी. आर. अम्बेडकर",
+      "C": "सरोजिनी नायडू",
+      "D": "आशा भोसले"
     },
     "guest_set": 17,
     "source_url": ""
@@ -10047,10 +11811,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Rajinikanth",
-      "B": "Ratan Tata",
-      "C": "Amitabh Bachchan",
-      "D": "Asha Bhosle"
+      "A": "रजनीकांत",
+      "B": "रतन टाटा",
+      "C": "अमिताभ बच्चन",
+      "D": "आशा भोसले"
     },
     "guest_set": 18,
     "source_url": ""
@@ -10077,10 +11841,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Rani Lakshmibai",
-      "B": "A.R. Rahman",
-      "C": "Dadabhai Naoroji",
-      "D": "Jawaharlal Nehru"
+      "A": "रानी लक्ष्मीबाई",
+      "B": "ए.आर. रहमान",
+      "C": "दादाभाई नौरोजी",
+      "D": "जवाहरलाल नेहरू"
     },
     "guest_set": 18,
     "source_url": ""
@@ -10107,10 +11871,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Raja Ravi Varma",
-      "B": "Satyajit Ray",
-      "C": "Bal Gangadhar Tilak",
-      "D": "Ratan Tata"
+      "A": "राजा रवि वर्मा",
+      "B": "सत्यजीत रे",
+      "C": "बाल गंगाधर तिलक",
+      "D": "रतन टाटा"
     },
     "guest_set": 19,
     "source_url": ""
@@ -10137,10 +11901,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Bal Gangadhar Tilak",
-      "B": "Satyajit Ray",
-      "C": "Virat Kohli",
-      "D": "Ravi Shankar"
+      "A": "बाल गंगाधर तिलक",
+      "B": "सत्यजीत रे",
+      "C": "विराट कोहली",
+      "D": "रविशंकर"
     },
     "guest_set": 19,
     "source_url": ""
@@ -10167,10 +11931,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "M.S. Dhoni",
-      "B": "Ravi Shankar",
-      "C": "Rabindranath Tagore",
-      "D": "C. V. Raman"
+      "A": "एमएस। धोनी",
+      "B": "रविशंकर",
+      "C": "रवीन्द्रनाथ टैगोर",
+      "D": "सी. वी. रमन"
     },
     "guest_set": 20,
     "source_url": ""
@@ -10197,10 +11961,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "B. R. Ambedkar",
-      "B": "Bhimsen Joshi",
-      "C": "Virat Kohli",
-      "D": "Dadabhai Naoroji"
+      "A": "बी. आर. अम्बेडकर",
+      "B": "भीमसेन जोशी",
+      "C": "विराट कोहली",
+      "D": "दादाभाई नौरोजी"
     },
     "guest_set": 20,
     "source_url": ""
@@ -10230,10 +11994,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Hawa Hawai",
-      "C": "Saat Samundar Paar",
-      "D": "Jalte Hain Jiske Liye"
+      "A": "आँखों में तेरी",
+      "B": "हवा हवाई",
+      "C": "सात समुंदर पार",
+      "D": "जलते हैं जिसके लिए"
     },
     "guest_set": 1,
     "source_url": ""
@@ -10263,10 +12027,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Brown Rang",
-      "C": "Jashn-E-Bahaara",
-      "D": "Hawa Hawai"
+      "A": "दम मारो दम",
+      "B": "भूरा रंग",
+      "C": "जश्न-ए-बहारा",
+      "D": "हवा हवाई"
     },
     "guest_set": 1,
     "source_url": ""
@@ -10296,10 +12060,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Jashn-E-Bahaara",
-      "B": "Aankhon Mein Teri",
-      "C": "Dum Maro Dum",
-      "D": "Tanha Dil"
+      "A": "जश्न-ए-बहारा",
+      "B": "आँखों में तेरी",
+      "C": "दम मारो दम",
+      "D": "तन्हा दिल"
     },
     "guest_set": 1,
     "source_url": ""
@@ -10329,10 +12093,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Saat Samundar Paar",
-      "B": "DJ Waley Babu",
-      "C": "Aashiq Banaya Aapne",
-      "D": "Barso Re"
+      "A": "सात समुंदर पार",
+      "B": "डीजे वाले बाबू",
+      "C": "आशिक बनाया आपने",
+      "D": "बरसो रे"
     },
     "guest_set": 2,
     "source_url": ""
@@ -10362,10 +12126,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kabhi Kabhie Mere Dil Mein",
-      "B": "Dheere Dheere Se Meri Zindagi",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Kabhi To Nazar Milao"
+      "A": "कभी कभी मेरे दिल में",
+      "B": "धीरे धीरे से मेरी जिंदगी",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "कभी तो नज़र मिलाओ"
     },
     "guest_set": 2,
     "source_url": ""
@@ -10395,10 +12159,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Kamli",
-      "B": "Chitthi Aayi Hai",
-      "C": "Teri Deewani",
-      "D": "Mile Ho Tum Humko"
+      "A": "कमली",
+      "B": "चिट्ठी आई है",
+      "C": "तेरी दीवानी",
+      "D": "मिले हो तुम हमको"
     },
     "guest_set": 2,
     "source_url": ""
@@ -10428,10 +12192,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Babuji Dheere Chalna",
-      "B": "Hai Apna Dil To Aawara",
-      "C": "Dil Deewana Bin Sajna Ke",
-      "D": "Mauja Hi Mauja"
+      "A": "बाबूजी धीरे चलना",
+      "B": "है अपना दिल तो आवारा",
+      "C": "दिल दीवाना बिन सजना के",
+      "D": "मौजा ही मौजा"
     },
     "guest_set": 3,
     "source_url": ""
@@ -10461,10 +12225,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Pehla Nasha",
-      "B": "Kabhi To Nazar Milao",
-      "C": "Woh Lamhe",
-      "D": "Kabhi Kabhie Mere Dil Mein"
+      "A": "पहला नशा",
+      "B": "कभी तो नज़र मिलाओ",
+      "C": "वो लम्हे",
+      "D": "कभी कभी मेरे दिल में"
     },
     "guest_set": 3,
     "source_url": ""
@@ -10494,10 +12258,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "B": "Teri Mitti",
-      "C": "Kabhi Kabhie Mere Dil Mein",
-      "D": "Saat Samundar Paar"
+      "A": "तुझे देखा तो ये जाना सनम",
+      "B": "तेरी मिट्टी",
+      "C": "कभी कभी मेरे दिल में",
+      "D": "सात समुंदर पार"
     },
     "guest_set": 3,
     "source_url": ""
@@ -10527,10 +12291,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Bol Do Na Zara",
-      "B": "Dum Maro Dum",
-      "C": "Barso Re",
-      "D": "Maa Tujhe Salaam"
+      "A": "बोल दो ना ज़रा",
+      "B": "दम मारो दम",
+      "C": "बरसो रे",
+      "D": "माँ तुझे सलाम"
     },
     "guest_set": 4,
     "source_url": ""
@@ -10560,10 +12324,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Mere Sapno Ki Rani",
-      "B": "Teri Mitti",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Kajra Mohabbat Wala"
+      "A": "मेरे सपनों की रानी",
+      "B": "तेरी मिट्टी",
+      "C": "टिप टिप बरसा पानी",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 4,
     "source_url": ""
@@ -10593,10 +12357,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Kal Ho Naa Ho",
-      "B": "Dum Maro Dum",
-      "C": "Tum Hi Ho",
-      "D": "Tip Tip Barsa Paani"
+      "A": "कल हो ना हो",
+      "B": "दम मारो दम",
+      "C": "तुम ही हो",
+      "D": "टिप टिप बरसा पानी"
     },
     "guest_set": 4,
     "source_url": ""
@@ -10626,10 +12390,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Raataan Lambiyan",
-      "B": "Kajra Mohabbat Wala",
-      "C": "Bol Do Na Zara",
-      "D": "Tanha Dil"
+      "A": "रातां लंबियां",
+      "B": "कजरा मोहब्बत वाला",
+      "C": "बोल दो ना ज़रा",
+      "D": "तन्हा दिल"
     },
     "guest_set": 5,
     "source_url": ""
@@ -10659,10 +12423,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Teri Deewani",
-      "B": "Chaiyya Chaiyya",
-      "C": "Tanha Dil",
-      "D": "Kal Ho Naa Ho"
+      "A": "तेरी दीवानी",
+      "B": "छैंया-छैंया",
+      "C": "तन्हा दिल",
+      "D": "कल हो ना हो"
     },
     "guest_set": 5,
     "source_url": ""
@@ -10692,10 +12456,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Hawa Hawai",
-      "B": "Tu Hi Re",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Moh Moh Ke Dhaage"
+      "A": "हवा हवाई",
+      "B": "तू हाय रे",
+      "C": "टिप टिप बरसा पानी",
+      "D": "मोह मोह के धागे"
     },
     "guest_set": 5,
     "source_url": ""
@@ -10725,10 +12489,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Brown Rang",
-      "B": "Dil Deewana Bin Sajna Ke",
-      "C": "Jalte Hain Jiske Liye",
-      "D": "DJ Waley Babu"
+      "A": "भूरा रंग",
+      "B": "दिल दीवाना बिन सजना के",
+      "C": "जलते हैं जिसके लिए",
+      "D": "डीजे वाले बाबू"
     },
     "guest_set": 6,
     "source_url": ""
@@ -10758,10 +12522,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Kamli",
-      "B": "O Sanam",
-      "C": "Kajra Mohabbat Wala",
-      "D": "Kal Ho Naa Ho"
+      "A": "कमली",
+      "B": "हे सनम",
+      "C": "कजरा मोहब्बत वाला",
+      "D": "कल हो ना हो"
     },
     "guest_set": 6,
     "source_url": ""
@@ -10791,10 +12555,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "DJ Waley Babu",
-      "B": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Kehna Hi Kya"
+      "A": "डीजे वाले बाबू",
+      "B": "तुझे देखा तो ये जाना सनम",
+      "C": "मोह मोह के धागे",
+      "D": "कहना ही क्या"
     },
     "guest_set": 6,
     "source_url": ""
@@ -10824,10 +12588,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Chaiyya Chaiyya",
-      "B": "Tanha Dil",
-      "C": "Lover",
-      "D": "Bol Do Na Zara"
+      "A": "छैंया-छैंया",
+      "B": "तन्हा दिल",
+      "C": "प्रेमी",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 7,
     "source_url": ""
@@ -10857,10 +12621,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Maa Tujhe Salaam",
-      "B": "Dooba Dooba",
-      "C": "Tip Tip Barsa Paani",
-      "D": "Kehna Hi Kya"
+      "A": "माँ तुझे सलाम",
+      "B": "डूबा डूबा",
+      "C": "टिप टिप बरसा पानी",
+      "D": "कहना ही क्या"
     },
     "guest_set": 7,
     "source_url": ""
@@ -10890,10 +12654,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Tum Hi Ho",
-      "B": "Mile Ho Tum Humko",
-      "C": "Teri Deewani",
-      "D": "Aankhon Mein Teri"
+      "A": "तुम ही हो",
+      "B": "मिले हो तुम हमको",
+      "C": "तेरी दीवानी",
+      "D": "आँखों में तेरी"
     },
     "guest_set": 7,
     "source_url": ""
@@ -10923,10 +12687,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Hothon Se Chhoo Lo Tum",
-      "B": "Mile Ho Tum Humko",
-      "C": "Chitthi Aayi Hai",
-      "D": "Tanha Dil"
+      "A": "होठों से छू लो तुम",
+      "B": "मिले हो तुम हमको",
+      "C": "चिट्ठी आई है",
+      "D": "तन्हा दिल"
     },
     "guest_set": 8,
     "source_url": ""
@@ -10956,10 +12720,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Kal Ho Naa Ho",
-      "B": "Lag Ja Gale",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Dooba Dooba"
+      "A": "कल हो ना हो",
+      "B": "लग जा गले",
+      "C": "मोह मोह के धागे",
+      "D": "डूबा डूबा"
     },
     "guest_set": 8,
     "source_url": ""
@@ -10989,10 +12753,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Tunak Tunak Tun",
-      "B": "Gulabi Aankhen",
-      "C": "Dheere Dheere Se Meri Zindagi",
-      "D": "Kajra Mohabbat Wala"
+      "A": "तुनक तुनक तुन",
+      "B": "गुलाबी आँखें",
+      "C": "धीरे धीरे से मेरी जिंदगी",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 8,
     "source_url": ""
@@ -11022,10 +12786,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Bol Do Na Zara",
-      "B": "Kabhi To Nazar Milao",
-      "C": "Kal Ho Naa Ho",
-      "D": "Dheere Dheere Se Meri Zindagi"
+      "A": "बोल दो ना ज़रा",
+      "B": "कभी तो नज़र मिलाओ",
+      "C": "कल हो ना हो",
+      "D": "धीरे धीरे से मेरी जिंदगी"
     },
     "guest_set": 9,
     "source_url": ""
@@ -11055,10 +12819,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Lover",
-      "B": "Gulabi Aankhen",
-      "C": "Maa Tujhe Salaam",
-      "D": "Jalte Hain Jiske Liye"
+      "A": "प्रेमी",
+      "B": "गुलाबी आँखें",
+      "C": "माँ तुझे सलाम",
+      "D": "जलते हैं जिसके लिए"
     },
     "guest_set": 9,
     "source_url": ""
@@ -11088,10 +12852,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Woh Lamhe",
-      "B": "Tunak Tunak Tun",
-      "C": "Kehna Hi Kya",
-      "D": "Maa Tujhe Salaam"
+      "A": "वो लम्हे",
+      "B": "तुनक तुनक तुन",
+      "C": "कहना ही क्या",
+      "D": "माँ तुझे सलाम"
     },
     "guest_set": 9,
     "source_url": ""
@@ -11121,10 +12885,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Dil Chahta Hai",
-      "B": "Namo Namo",
-      "C": "Hai Apna Dil To Aawara",
-      "D": "Mile Ho Tum Humko"
+      "A": "दिल चाहता है",
+      "B": "नमो नमो",
+      "C": "है अपना दिल तो आवारा",
+      "D": "मिले हो तुम हमको"
     },
     "guest_set": 10,
     "source_url": ""
@@ -11154,10 +12918,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Tu Hi Re",
-      "C": "Maa Tujhe Salaam",
-      "D": "Kajra Mohabbat Wala"
+      "A": "आँखों में तेरी",
+      "B": "तू हाय रे",
+      "C": "माँ तुझे सलाम",
+      "D": "कजरा मोहब्बत वाला"
     },
     "guest_set": 10,
     "source_url": ""
@@ -11187,10 +12951,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Aankhon Mein Teri",
-      "B": "Teri Deewani",
-      "C": "Hai Apna Dil To Aawara",
-      "D": "Zindagi Kaisi Hai Paheli"
+      "A": "आँखों में तेरी",
+      "B": "तेरी दीवानी",
+      "C": "है अपना दिल तो आवारा",
+      "D": "जिंदगी कैसी है पहेली"
     },
     "guest_set": 10,
     "source_url": ""
@@ -11220,10 +12984,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Tip Tip Barsa Paani",
-      "B": "Kajra Mohabbat Wala",
-      "C": "Hawa Hawai",
-      "D": "Dil Deewana Bin Sajna Ke"
+      "A": "टिप टिप बरसा पानी",
+      "B": "कजरा मोहब्बत वाला",
+      "C": "हवा हवाई",
+      "D": "दिल दीवाना बिन सजना के"
     },
     "guest_set": 11,
     "source_url": ""
@@ -11253,10 +13017,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "O Sanam",
-      "B": "Mauja Hi Mauja",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Tum Hi Ho"
+      "A": "हे सनम",
+      "B": "मौजा ही मौजा",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "तुम ही हो"
     },
     "guest_set": 11,
     "source_url": ""
@@ -11286,10 +13050,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Lover",
-      "C": "Tu Hi Re",
-      "D": "Din Shagna Da"
+      "A": "दम मारो दम",
+      "B": "प्रेमी",
+      "C": "तू हाय रे",
+      "D": "दीन शगना दा"
     },
     "guest_set": 12,
     "source_url": ""
@@ -11319,10 +13083,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Jashn-E-Bahaara",
-      "B": "Bol Do Na Zara",
-      "C": "Mere Sapno Ki Rani",
-      "D": "Mauja Hi Mauja"
+      "A": "जश्न-ए-बहारा",
+      "B": "बोल दो ना ज़रा",
+      "C": "मेरे सपनों की रानी",
+      "D": "मौजा ही मौजा"
     },
     "guest_set": 12,
     "source_url": ""
@@ -11352,10 +13116,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "DJ Waley Babu",
-      "B": "Mile Ho Tum Humko",
-      "C": "Barso Re",
-      "D": "Pehla Nasha"
+      "A": "डीजे वाले बाबू",
+      "B": "मिले हो तुम हमको",
+      "C": "बरसो रे",
+      "D": "पहला नशा"
     },
     "guest_set": 13,
     "source_url": ""
@@ -11385,10 +13149,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Mile Ho Tum Humko",
-      "B": "Din Shagna Da",
-      "C": "Kamli",
-      "D": "Bol Do Na Zara"
+      "A": "मिले हो तुम हमको",
+      "B": "दीन शगना दा",
+      "C": "कमली",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 13,
     "source_url": ""
@@ -11418,10 +13182,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mere Sapno Ki Rani",
-      "B": "Dooba Dooba",
-      "C": "Hawa Hawai",
-      "D": "Namo Namo"
+      "A": "मेरे सपनों की रानी",
+      "B": "डूबा डूबा",
+      "C": "हवा हवाई",
+      "D": "नमो नमो"
     },
     "guest_set": 14,
     "source_url": ""
@@ -11451,10 +13215,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Chaiyya Chaiyya",
-      "B": "O Sanam",
-      "C": "Moh Moh Ke Dhaage",
-      "D": "Dil Chahta Hai"
+      "A": "छैंया-छैंया",
+      "B": "हे सनम",
+      "C": "मोह मोह के धागे",
+      "D": "दिल चाहता है"
     },
     "guest_set": 14,
     "source_url": ""
@@ -11484,10 +13248,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "Dooba Dooba",
-      "C": "Namo Namo",
-      "D": "DJ Waley Babu"
+      "A": "दम मारो दम",
+      "B": "डूबा डूबा",
+      "C": "नमो नमो",
+      "D": "डीजे वाले बाबू"
     },
     "guest_set": 15,
     "source_url": ""
@@ -11517,10 +13281,10 @@
     },
     "correct_option": "A",
     "options_hi": {
-      "A": "Namo Namo",
-      "B": "Hai Apna Dil To Aawara",
-      "C": "Zindagi Kaisi Hai Paheli",
-      "D": "Teri Mitti"
+      "A": "नमो नमो",
+      "B": "है अपना दिल तो आवारा",
+      "C": "जिंदगी कैसी है पहेली",
+      "D": "तेरी मिट्टी"
     },
     "guest_set": 15,
     "source_url": ""
@@ -11550,10 +13314,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Tunak Tunak Tun",
-      "B": "Gulabi Aankhen",
-      "C": "Kamli",
-      "D": "Bol Do Na Zara"
+      "A": "तुनक तुनक तुन",
+      "B": "गुलाबी आँखें",
+      "C": "कमली",
+      "D": "बोल दो ना ज़रा"
     },
     "guest_set": 16,
     "source_url": ""
@@ -11583,10 +13347,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Jalte Hain Jiske Liye",
-      "B": "O Re Piya",
-      "C": "Kal Ho Naa Ho",
-      "D": "Dooba Dooba"
+      "A": "जलते हैं जिसके लिए",
+      "B": "ओ रे पिया",
+      "C": "कल हो ना हो",
+      "D": "डूबा डूबा"
     },
     "guest_set": 16,
     "source_url": ""
@@ -11616,10 +13380,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Dil Deewana Bin Sajna Ke",
-      "B": "Teri Deewani",
-      "C": "Barso Re",
-      "D": "Hai Apna Dil To Aawara"
+      "A": "दिल दीवाना बिन सजना के",
+      "B": "तेरी दीवानी",
+      "C": "बरसो रे",
+      "D": "है अपना दिल तो आवारा"
     },
     "guest_set": 17,
     "source_url": ""
@@ -11649,10 +13413,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Dum Maro Dum",
-      "B": "O Sanam",
-      "C": "Saat Samundar Paar",
-      "D": "Tu Hi Re"
+      "A": "दम मारो दम",
+      "B": "हे सनम",
+      "C": "सात समुंदर पार",
+      "D": "तू हाय रे"
     },
     "guest_set": 17,
     "source_url": ""
@@ -11682,10 +13446,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Mauja Hi Mauja",
-      "B": "Hawa Hawai",
-      "C": "DJ Waley Babu",
-      "D": "Dum Maro Dum"
+      "A": "मौजा ही मौजा",
+      "B": "हवा हवाई",
+      "C": "डीजे वाले बाबू",
+      "D": "दम मारो दम"
     },
     "guest_set": 18,
     "source_url": ""
@@ -11715,10 +13479,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Chitthi Aayi Hai",
-      "B": "Woh Lamhe",
-      "C": "DJ Waley Babu",
-      "D": "Pehla Nasha"
+      "A": "चिट्ठी आई है",
+      "B": "वो लम्हे",
+      "C": "डीजे वाले बाबू",
+      "D": "पहला नशा"
     },
     "guest_set": 18,
     "source_url": ""
@@ -11748,10 +13512,10 @@
     },
     "correct_option": "B",
     "options_hi": {
-      "A": "Hawa Hawai",
-      "B": "Hothon Se Chhoo Lo Tum",
-      "C": "Dum Maro Dum",
-      "D": "Aashiq Banaya Aapne"
+      "A": "हवा हवाई",
+      "B": "होठों से छू लो तुम",
+      "C": "दम मारो दम",
+      "D": "आशिक बनाया आपने"
     },
     "guest_set": 19,
     "source_url": ""
@@ -11781,10 +13545,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Hothon Se Chhoo Lo Tum",
-      "B": "Mile Ho Tum Humko",
-      "C": "Raataan Lambiyan",
-      "D": "Tip Tip Barsa Paani"
+      "A": "होठों से छू लो तुम",
+      "B": "मिले हो तुम हमको",
+      "C": "रातां लंबियां",
+      "D": "टिप टिप बरसा पानी"
     },
     "guest_set": 19,
     "source_url": ""
@@ -11814,10 +13578,10 @@
     },
     "correct_option": "C",
     "options_hi": {
-      "A": "Din Shagna Da",
-      "B": "Teri Mitti",
-      "C": "Jalte Hain Jiske Liye",
-      "D": "Kal Ho Naa Ho"
+      "A": "दीन शगना दा",
+      "B": "तेरी मिट्टी",
+      "C": "जलते हैं जिसके लिए",
+      "D": "कल हो ना हो"
     },
     "guest_set": 20,
     "source_url": ""
@@ -11847,10 +13611,10 @@
     },
     "correct_option": "D",
     "options_hi": {
-      "A": "Maa Tujhe Salaam",
-      "B": "Tujhe Dekha Toh Yeh Jaana Sanam",
-      "C": "Gulabi Aankhen",
-      "D": "Saat Samundar Paar"
+      "A": "माँ तुझे सलाम",
+      "B": "तुझे देखा तो ये जाना सनम",
+      "C": "गुलाबी आँखें",
+      "D": "सात समुंदर पार"
     },
     "guest_set": 20,
     "source_url": ""

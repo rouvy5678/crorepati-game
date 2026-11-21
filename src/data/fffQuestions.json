@@ -42,7 +42,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन दिनों को आरंभ से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "गुरुवार",
+      "B": "बुधवार",
+      "C": "मंगलवार",
+      "D": "सोमवार"
+    }
   },
   {
     "id": "EXT-FFF-01",
@@ -61,7 +68,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन ग्रहों को सूर्य से निकटतम से सबसे दूर तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "मंगल",
+      "B": "पृथ्वी",
+      "C": "शुक्र",
+      "D": "बुध"
+    }
   },
   {
     "id": "FFF03",
@@ -106,7 +120,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन सामान्य लंबाईयों को सबसे छोटी से सबसे लंबी तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "किलोमीटर",
+      "B": "मीटर",
+      "C": "सेंटीमीटर",
+      "D": "मिलीमीटर"
+    }
   },
   {
     "id": "FFF04",
@@ -125,7 +146,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन जीवन चरणों को सबसे छोटे से लेकर सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "वयस्क",
+      "B": "किशोर",
+      "C": "बच्चा",
+      "D": "बेबी"
+    }
   },
   {
     "id": "FFF05",
@@ -144,12 +172,19 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन समयों को सबसे छोटे से सबसे लंबे समय तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "दिन",
+      "B": "घंटा",
+      "C": "मिनट",
+      "D": "दूसरा"
+    }
   },
   {
     "id": "EXT-FFF-03",
     "question": "Arrange these plant stages from first to last:",
-    "question_hi": "इन विश्व कप वर्षों को कालानुक्रम में व्यवस्थित करें",
+    "question_hi": "पौधों के इन चरणों को बीज से परिपक्व पौधे तक क्रम में लगाएँ:",
     "items": {
       "A": "Plant",
       "B": "Seedling",
@@ -166,10 +201,10 @@
     "source_url": "",
     "verified": true,
     "items_hi": {
-      "A": "2011",
-      "B": "1983",
-      "C": "2019",
-      "D": "2007"
+      "A": "पौधा",
+      "B": "पौध",
+      "C": "अंकुर",
+      "D": "बीज"
     }
   },
   {
@@ -189,7 +224,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "बुधवार से प्रारंभ करते हुए, इन कार्यदिवसों को क्रम में रखें:",
+    "items_hi": {
+      "A": "शनिवार",
+      "B": "शुक्रवार",
+      "C": "गुरुवार",
+      "D": "बुधवार"
+    }
   },
   {
     "id": "EXT-FFF-04",
@@ -208,7 +250,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय फ़िल्मों को सबसे पुरानी रिलीज़ से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "दंगल (2016)",
+      "B": "लगान (2001)",
+      "C": "शोले (1975)",
+      "D": "मदर इंडिया (1957)"
+    }
   },
   {
     "id": "FFF07",
@@ -253,7 +302,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय नृत्यों को उत्तर से दक्षिण तक स्थान के अनुसार व्यवस्थित करें:",
+    "items_hi": {
+      "A": "भरतनाट्यम (तमिलनाडु)",
+      "B": "कथकली (केरल)",
+      "C": "ओडिसी (ओडिशा)",
+      "D": "कथक (उत्तर प्रदेश)"
+    }
   },
   {
     "id": "EXT-FFF-05",
@@ -272,7 +328,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भिन्नों को सबसे छोटे से सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "1",
+      "B": "3/4",
+      "C": "1/2",
+      "D": "1/4"
+    }
   },
   {
     "id": "FFF09",
@@ -291,7 +354,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन संख्याओं को सबसे छोटे से सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "20",
+      "B": "15",
+      "C": "10",
+      "D": "5"
+    }
   },
   {
     "id": "EXT-FFF-06",
@@ -310,7 +380,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन आकारों को छोटे से बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "अतिरिक्त बड़ा",
+      "B": "बड़ा",
+      "C": "मध्यम",
+      "D": "छोटा"
+    }
   },
   {
     "id": "FFF10",
@@ -329,7 +406,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "अगले चार कार्यदिवसों को कैलेंडर क्रम में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "रविवार",
+      "B": "शनिवार",
+      "C": "शुक्रवार",
+      "D": "गुरुवार"
+    }
   },
   {
     "id": "FFF11",
@@ -348,7 +432,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "तितली के जीवन के इन चरणों को व्यवस्थित करें:",
+    "items_hi": {
+      "A": "तितली",
+      "B": "क्रिसलिस",
+      "C": "कैटरपिलर",
+      "D": "अंडा"
+    }
   },
   {
     "id": "EXT-FFF-07",
@@ -367,7 +458,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "बाहरी ग्रहों को सूर्य के निकटतम से सबसे दूर तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "नेपच्यून",
+      "B": "यूरेनस",
+      "C": "शनि",
+      "D": "बृहस्पति"
+    }
   },
   {
     "id": "FFF12",
@@ -386,7 +484,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय स्थलों को उत्तर से दक्षिण तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "मीनाक्षी मंदिर (मदुरै)",
+      "B": "चारमीनार (हैदराबाद)",
+      "C": "ताज महल (आगरा)",
+      "D": "कुतुब मीनार (दिल्ली)"
+    }
   },
   {
     "id": "EXT-FFF-08",
@@ -405,7 +510,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन पृष्ठ संख्याओं को आरोही क्रम में क्रमबद्ध करें:",
+    "items_hi": {
+      "A": "48",
+      "B": "36",
+      "C": "24",
+      "D": "12"
+    }
   },
   {
     "id": "FFF13",
@@ -424,7 +536,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन महीनों को आरंभ से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "अप्रैल",
+      "B": "मार्च",
+      "C": "फ़रवरी",
+      "D": "जनवरी"
+    }
   },
   {
     "id": "FFF14",
@@ -443,7 +562,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन आयु समूहों को सबसे छोटे से लेकर सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "वरिष्ठ",
+      "B": "वयस्क",
+      "C": "बच्चा",
+      "D": "नवजात"
+    }
   },
   {
     "id": "EXT-FFF-09",
@@ -488,7 +614,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "पाँच के इन गुणजों को निम्न से उच्च क्रम में लगाएँ:",
+    "items_hi": {
+      "A": "20",
+      "B": "15",
+      "C": "10",
+      "D": "5"
+    }
   },
   {
     "id": "EXT-FFF-10",
@@ -507,7 +640,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन लम्बाइयों को सबसे छोटे से सबसे बड़े तक के क्रम में रखें:",
+    "items_hi": {
+      "A": "2 मी",
+      "B": "1 मी",
+      "C": "25 सेमी",
+      "D": "10 सेमी"
+    }
   },
   {
     "id": "FFF16",
@@ -526,7 +666,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन घड़ी रीडिंग को प्रारंभिक से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "शाम 4 बजे",
+      "B": "दोपहर 1 बजे",
+      "C": "सुबह 10 बजे",
+      "D": "सुबह 7 बजे"
+    }
   },
   {
     "id": "FFF17",
@@ -571,7 +718,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "दिन के इन समयों को आरंभ से नवीनतम तक क्रम में रखें:",
+    "items_hi": {
+      "A": "अपराह्न 3 बजे",
+      "B": "दोपहर 12 बजे",
+      "C": "सुबह 9 बजे",
+      "D": "सुबह 6 बजे"
+    }
   },
   {
     "id": "FFF18",
@@ -590,7 +744,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "किसी पेड़ के विकास के इन चरणों को व्यवस्थित करें:",
+    "items_hi": {
+      "A": "परिपक्व पेड़",
+      "B": "पौधा",
+      "C": "अंकुर",
+      "D": "बीज"
+    }
   },
   {
     "id": "EXT-FFF-12",
@@ -609,7 +770,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय फ़िल्मों को रिलीज़ क्रम में रखें, सबसे पुराना पहले:",
+    "items_hi": {
+      "A": "लगान (2001)",
+      "B": "शोले (1975)",
+      "C": "मदर इंडिया (1957)",
+      "D": "पाथेर पांचाली (1955)"
+    }
   },
   {
     "id": "FFF19",
@@ -654,7 +822,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन समान-विभाजक भिन्नों को सबसे छोटे से सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "4/5",
+      "B": "3/5",
+      "C": "2/5",
+      "D": "1/5"
+    }
   },
   {
     "id": "EXT-FFF-13",
@@ -673,7 +848,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "7 के इन गुणजों को सबसे छोटे से सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "28",
+      "B": "21",
+      "C": "14",
+      "D": "7"
+    }
   },
   {
     "id": "FFF21",
@@ -718,7 +900,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन ऋतुओं को सर्दी से गर्मी की ओर व्यवस्थित करें:",
+    "items_hi": {
+      "A": "मानसून",
+      "B": "ग्रीष्म",
+      "C": "वसंत",
+      "D": "सर्दी"
+    }
   },
   {
     "id": "FFF22",
@@ -737,7 +926,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "कपड़ों के आकार को छोटे से बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "एल",
+      "B": "एम",
+      "C": "एस",
+      "D": "एक्सएस"
+    }
   },
   {
     "id": "FFF23",
@@ -756,7 +952,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "मेंढक के जीवन में इन चरणों को व्यवस्थित करें:",
+    "items_hi": {
+      "A": "वयस्क मेंढक",
+      "B": "फ़्रॉग्लेट",
+      "C": "टैडपोल",
+      "D": "अंडा"
+    }
   },
   {
     "id": "EXT-FFF-15",
@@ -775,7 +978,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन संख्याओं को बढ़ते क्रम में रखें:",
+    "items_hi": {
+      "A": "8",
+      "B": "6",
+      "C": "4",
+      "D": "2"
+    }
   },
   {
     "id": "FFF24",
@@ -794,7 +1004,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन लंबाईयों को सबसे छोटी से सबसे लंबी तक पंक्तिबद्ध करें:",
+    "items_hi": {
+      "A": "1 मी",
+      "B": "50 सेमी",
+      "C": "2 सेमी",
+      "D": "5 मिमी"
+    }
   },
   {
     "id": "EXT-FFF-16",
@@ -813,7 +1030,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन स्कूल स्तरों को प्रारंभिक से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "कॉलेज",
+      "B": "हाई स्कूल",
+      "C": "मिडिल स्कूल",
+      "D": "प्राथमिक विद्यालय"
+    }
   },
   {
     "id": "FFF41",
@@ -832,7 +1056,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय मौसमों को ठंडे महीनों से गर्म महीनों तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "सर्दी",
+      "B": "वसंत",
+      "C": "ग्रीष्म",
+      "D": "मानसून"
+    }
   },
   {
     "id": "FFF42",
@@ -851,7 +1082,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय फ़िल्मों के शीर्षकों को रिलीज़ वर्ष के अनुसार व्यवस्थित करें, सबसे पुराने पहले:",
+    "items_hi": {
+      "A": "शोले (1975)",
+      "B": "मिस्टर इंडिया (1987)",
+      "C": "लगान (2001)",
+      "D": "दंगल (2016)"
+    }
   },
   {
     "id": "FFF43",
@@ -870,7 +1108,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय शास्त्रीय नृत्यों को मूल के आधार पर उत्तर से दक्षिण तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "कथक (उत्तर प्रदेश)",
+      "B": "ओडिसी (ओडिशा)",
+      "C": "कथकली (केरल)",
+      "D": "भरतनाट्यम (तमिलनाडु)"
+    }
   },
   {
     "id": "FFF44",
@@ -889,7 +1134,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "पौधे के विकास के इन बुनियादी चरणों को व्यवस्थित करें:",
+    "items_hi": {
+      "A": "बीज",
+      "B": "अंकुरण",
+      "C": "अंकुर",
+      "D": "परिपक्व पौधा"
+    }
   },
   {
     "id": "FFF45",
@@ -908,7 +1160,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन प्रसिद्ध भारतीय स्मारकों को पुराने से नए में व्यवस्थित करें:",
+    "items_hi": {
+      "A": "सांची स्तूप",
+      "B": "कुतुब मीनार",
+      "C": "ताजमहल",
+      "D": "इंडिया गेट"
+    }
   },
   {
     "id": "FFF46",
@@ -927,7 +1186,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन मानों को निम्नतम से उच्चतम तक क्रमबद्ध करें:",
+    "items_hi": {
+      "A": "40",
+      "B": "30",
+      "C": "20",
+      "D": "10"
+    }
   },
   {
     "id": "FFF47",
@@ -946,7 +1212,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन रोजमर्रा की समय इकाइयों को सबसे छोटी से सबसे लंबी तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "दूसरा",
+      "B": "मिनट",
+      "C": "घंटा",
+      "D": "दिन"
+    }
   },
   {
     "id": "FFF48",
@@ -965,7 +1238,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन मीट्रिक लंबाई को सबसे छोटे से सबसे बड़े तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "1 किलोमीटर",
+      "B": "1 मीटर",
+      "C": "1 सेंटीमीटर",
+      "D": "1 मिलीमीटर"
+    }
   },
   {
     "id": "FFF49",
@@ -984,7 +1264,14 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "किसी व्यक्ति के जीवन के इन चरणों को व्यवस्थित करें:",
+    "items_hi": {
+      "A": "वरिष्ठ",
+      "B": "वयस्क",
+      "C": "किशोर",
+      "D": "बच्चा"
+    }
   },
   {
     "id": "FFF50",
@@ -1003,6 +1290,13 @@
     ],
     "explanation": "The items are shown in the requested order.",
     "source_url": "",
-    "verified": true
+    "verified": true,
+    "question_hi": "इन भारतीय फ़िल्म वर्षों को आरंभ से नवीनतम तक व्यवस्थित करें:",
+    "items_hi": {
+      "A": "1980",
+      "B": "1970",
+      "C": "1960",
+      "D": "1950"
+    }
   }
 ]
