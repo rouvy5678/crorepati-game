@@ -1,13 +1,14 @@
 // src/components/GuestScreen.tsx
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import Image from 'next/image';
 import { GameState, Contestant, Question, FFFQuestion, OptionKey } from '@/types/game';
 import { syncEngine } from '@/utils/syncEngine';
 import { BroadcastStage } from './BroadcastStage';
 import { PhoneFriendModal } from './PhoneFriendModal';
 import { CheckCircle, LogOut } from 'lucide-react';
+import { audioManager } from '@/utils/audioManager';
 
 interface GuestScreenProps {
   currentContestant: Contestant;
@@ -24,6 +25,7 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   const [acceptingHotSeat, setAcceptingHotSeat] = useState(false);
   const [hotSeatError, setHotSeatError] = useState('');
   const [fffSubmitError, setFffSubmitError] = useState('');
+  const celebratedRoundRef = useRef<string | null>(null);
 
   useEffect(() => {
     const unsub = syncEngine.subscribe((state, conts) => {
@@ -34,6 +36,16 @@ export const GuestScreen: React.FC<GuestScreenProps> = ({
   }, []);
 
   useEffect(() => syncEngine.subscribeRealtimeStatus(setRealtimeStatus), []);
+
+  useEffect(() => {
+    if (gameState.phase !== 'ROUND_COMPLETE') return;
+    const roundKey = `${gameState.active_contestant_id || 'unknown'}:${gameState.current_question_index}`;
+    if (celebratedRoundRef.current === roundKey) return;
+    celebratedRoundRef.current = roundKey;
+    audioManager.resume();
+    audioManager.stopAllBGM();
+    audioManager.play('prize_milestone');
+  }, [gameState.phase, gameState.active_contestant_id, gameState.current_question_index]);
 
   const me = contestants.find((c) => c.id === currentContestant.id) || currentContestant;
   const isMyHotSeat = gameState.active_contestant_id === me.id;

@@ -7,6 +7,7 @@ import { motion } from 'framer-motion';
 import { Contestant } from '@/types/game';
 import confetti from 'canvas-confetti';
 import { Trophy, Award, Download, RotateCcw, Medal, CheckCircle, Crown } from 'lucide-react';
+import { audioManager } from '@/utils/audioManager';
 
 interface WinnerScreenProps {
   contestants: Contestant[];
@@ -19,6 +20,8 @@ export const WinnerScreen: React.FC<WinnerScreenProps> = ({
 }) => {
   // Fire celebratory fireworks confetti on mount
   useEffect(() => {
+    audioManager.resume();
+    audioManager.play('final_winner');
     const duration = 4.5 * 1000;
     const end = Date.now() + duration;
 

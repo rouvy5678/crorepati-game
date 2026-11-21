@@ -130,7 +130,10 @@ export class SyncEngine {
       }
       const incomingState = result?.state as GameState | undefined;
       if (!result?.success || !incomingState || incomingState.room_pin !== this.roomPin) return;
-      if (result.question && typeof result.question.id === 'string') this.serverQuestion = result.question as Question;
+      const receivedQuestion = result.question && typeof result.question.id === 'string'
+        ? result.question as Question
+        : null;
+      if (receivedQuestion) this.serverQuestion = receivedQuestion;
       else if (!incomingState.active_contestant_id) this.serverQuestion = null;
       else if (this.serverQuestion && this.serverQuestion.question_number !== incomingState.current_question_index + 1) this.serverQuestion = null;
       const incomingContestants = Array.isArray(result.contestants)
@@ -166,6 +169,12 @@ export class SyncEngine {
       }
 
       if (revisionAtRequest !== this.localStateRevision) {
+        // A guest can receive the revealed result over Broadcast before the
+        // authorized server read finishes. Keep that newer room state, but
+        // still notify once the server supplies the answer key for the result.
+        if (this.authenticatedRole === 'GUEST' && receivedQuestion?.correct_option &&
+            incomingState.is_revealed && incomingState.host_revealed_result &&
+            this.state.is_revealed && this.state.host_revealed_result) this.notify();
         if (mergedFFFResults) {
           this.saveToStorage();
           this.notify();
@@ -182,6 +191,9 @@ export class SyncEngine {
       // A read may have started before a newer event, or may beat the paired
       // database write. Never let that stale response roll a screen backward.
       if (this.lastRealtimeStateAt > requestStartedAt || responseReceivedAt - this.lastRealtimeStateAt < 1200) {
+        if (this.authenticatedRole === 'GUEST' && receivedQuestion?.correct_option &&
+            incomingState.is_revealed && incomingState.host_revealed_result &&
+            this.state.is_revealed && this.state.host_revealed_result) this.notify();
         if (mergedFFFResults) {
           this.saveToStorage();
           this.notify();
@@ -353,6 +365,11 @@ export class SyncEngine {
 
   public applyServerRoomSnapshot(state: GameState, contestants: Contestant[]) {
     if (!state || state.room_pin !== this.roomPin || !Array.isArray(contestants)) return;
+    // Invalidate any GET /api/room/state started before this explicit accept
+    // response; otherwise an older QUESTION_ACTIVE snapshot can beat the
+    // authoritative CONTESTANT_INTRO state and reveal the next screen early.
+    this.localStateRevision += 1;
+    this.lastRealtimeStateAt = Date.now();
     this.state = { ...state, last_updated_at: Date.now() };
     this.contestants = contestants;
     this.serverQuestion = null;
@@ -370,6 +387,7 @@ export class SyncEngine {
     }
     this.saveToStorage();
     this.notify();
+    if (this.authenticatedRole) void this.syncRoomFromServer();
   }
 
   private getServerNow() {
@@ -409,6 +427,13 @@ export class SyncEngine {
 
     this.saveToStorage();
     this.notify();
+    // The host's Broadcast payload intentionally strips answer keys. After a
+    // reveal, fetch the server-authorized result so guests can render the same
+    // correct/incorrect feedback without broadcasting private answer data.
+    if (payload.type === 'STATE_SYNC' && payload.sender_role === 'HOST' &&
+        this.authenticatedRole === 'GUEST' && this.state.is_revealed && this.state.host_revealed_result) {
+      void this.syncRoomFromServer();
+    }
   }
 
   private sanitizeHostPayload(payload: GameEventPayload): GameEventPayload {
@@ -920,7 +945,6 @@ export class SyncEngine {
           });
         } else {
           this.state.phase = 'FINAL_RESULTS';
-          audioManager.play('final_winner');
         }
       }
 
@@ -1300,6 +1324,7 @@ export class SyncEngine {
   }
 
   public getCurrentQuestion(): Question | null {
+    if (!['QUESTION_ACTIVE', 'ANSWER_SELECTED', 'ANSWER_LOCKED', 'ANSWER_REVEAL'].includes(this.state.phase)) return null;
     const active = this.getActiveContestant();
     if (!active) return null;
     const setNum = active.assigned_set;

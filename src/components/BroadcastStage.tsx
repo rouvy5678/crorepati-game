@@ -7,7 +7,7 @@ import { FFFStage } from './FFFStage';
 import { HotSeatStage } from './HotSeatStage';
 import { WinnerScreen } from './WinnerScreen';
 import { GameState, Contestant, Question, FFFQuestion, OptionKey } from '@/types/game';
-import { Sparkles, Trophy, Users } from 'lucide-react';
+import { CheckCircle2, Trophy, Users, XCircle } from 'lucide-react';
 
 interface BroadcastStageProps {
   mode: 'HOST_PREVIEW' | 'GUEST_FULLSCREEN';
@@ -83,25 +83,62 @@ export const BroadcastStage: React.FC<BroadcastStageProps> = ({
               {isHost ? 'The contestant is ready. Start the first question when you are ready.' : 'You are in the Hot Seat. The host will show your first question shortly.'}
             </p>
           </div>
-        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_') || gameState.phase === 'ROUND_COMPLETE') ? (
+        ) : gameState.phase === 'ROUND_COMPLETE' ? (
+          <div className="flex h-full flex-col items-center justify-center p-8 text-center text-white" role="status" aria-live="polite">
+            <Trophy className="mb-4 h-16 w-16 text-amber-300" aria-hidden="true" />
+            <p className="text-xs font-bold uppercase tracking-[0.25em] text-cyan-300">Hot Seat round complete</p>
+            <h2 className="mt-2 text-3xl font-black text-amber-300">Well played, {activeContestant?.name || 'contestant'}!</h2>
+            <p className="mt-3 text-lg text-white">Five questions completed</p>
+            <p className="mt-1 text-sm font-mono text-emerald-300">
+              Banked score: ₹{(activeContestant?.score || 0).toLocaleString()}
+            </p>
+            <p className="mt-4 max-w-md text-sm text-slate-300">
+              {isHost ? 'The round is saved. Continue when you are ready.' : 'Your Hot Seat result has been saved.'}
+            </p>
+          </div>
+        ) : currentQuestion && (gameState.phase.startsWith('QUESTION_') || gameState.phase.startsWith('ANSWER_')) ? (
           /* SCENARIO 2: HOT SEAT BROADCAST STAGE */
-          <HotSeatStage
-            question={currentQuestion}
-            phase={gameState.phase}
-            currentQuestionIndex={gameState.current_question_index}
-            timerSeconds={gameState.timer_seconds}
-            timerActive={gameState.timer_active}
-            selectedOption={gameState.selected_option}
-            isLocked={gameState.is_locked}
-            isRevealed={gameState.is_revealed}
-            eliminatedOptions={gameState.eliminated_options}
-            activeContestant={activeContestant}
-            isHostPreview={isHost}
-            onSelectOption={onSelectOption}
-            onLockAnswer={onLockAnswer}
-            onTrigger5050={onTrigger5050}
-            onTriggerCallFriend={onTriggerCallFriend}
-          />
+          <>
+            <HotSeatStage
+              question={currentQuestion}
+              phase={gameState.phase}
+              currentQuestionIndex={gameState.current_question_index}
+              timerSeconds={gameState.timer_seconds}
+              timerActive={gameState.timer_active}
+              selectedOption={gameState.selected_option}
+              isLocked={gameState.is_locked}
+              isRevealed={gameState.is_revealed}
+              eliminatedOptions={gameState.eliminated_options}
+              activeContestant={activeContestant}
+              isHostPreview={isHost}
+              onSelectOption={onSelectOption}
+              onLockAnswer={onLockAnswer}
+              onTrigger5050={onTrigger5050}
+              onTriggerCallFriend={onTriggerCallFriend}
+            />
+            {gameState.is_locked && gameState.is_revealed && gameState.host_revealed_result &&
+              gameState.selected_option && currentQuestion.correct_option && (
+                <div className="pointer-events-none absolute inset-x-0 top-1/2 z-40 flex -translate-y-1/2 justify-center px-4">
+                  <div className={`flex max-w-xl items-center gap-3 rounded-2xl border-2 px-6 py-4 text-center shadow-2xl ${
+                    gameState.selected_option === currentQuestion.correct_option
+                      ? 'border-emerald-300 bg-emerald-950/95 text-emerald-200'
+                      : 'border-red-300 bg-red-950/95 text-red-200'
+                  }`} role="status" aria-live="assertive">
+                    {gameState.selected_option === currentQuestion.correct_option
+                      ? <CheckCircle2 className="h-8 w-8 shrink-0" aria-hidden="true" />
+                      : <XCircle className="h-8 w-8 shrink-0" aria-hidden="true" />}
+                    <div>
+                      <p className="text-xl font-black uppercase tracking-wide">
+                        {gameState.selected_option === currentQuestion.correct_option ? 'Correct answer!' : 'That answer is incorrect'}
+                      </p>
+                      <p className="mt-1 text-sm text-white">
+                        Correct answer: {currentQuestion.correct_option} — {currentQuestion.options_hi?.[currentQuestion.correct_option] || currentQuestion.options[currentQuestion.correct_option]}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              )}
+          </>
         ) : gameState.phase === 'FINAL_RESULTS' || gameState.phase === 'WINNER_CEREMONY' ? (
           /* SCENARIO 3: GRAND FINALE CEREMONY */
           <WinnerScreen
