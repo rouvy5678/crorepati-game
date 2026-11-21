@@ -5,6 +5,7 @@ import React, { useState, useEffect } from 'react';
 import Image from 'next/image';
 import { GameState, Contestant, Question, FFFQuestion, FFFSubmission, OptionKey } from '@/types/game';
 import { syncEngine } from '@/utils/syncEngine';
+import fffQuestionBank from '@/data/fffQuestions.json';
 import { BroadcastStage } from './BroadcastStage';
 import { HostSoundboard } from './HostSoundboard';
 import { PrizeLadder } from './PrizeLadder';
@@ -413,6 +414,19 @@ export const HostDashboard: React.FC<HostDashboardProps> = ({ onLogout }) => {
                 Group {gameState.current_group}
               </span>
             </div>
+
+            {/* FFF was missing its entry button, so the host could not start the round from the lobby. */}
+            {(['LOBBY', 'SELECTING_CONTESTANT', 'ROUND_COMPLETE'].includes(gameState.phase) ||
+              (gameState.phase === 'FFF_LEADERBOARD' && !gameState.active_contestant_id)) && (
+              <button
+                type="button"
+                onClick={() => syncEngine.hostTriggerFFFAnnouncement()}
+                className="w-full flex items-center justify-center gap-2 rounded-lg border border-cyan-400/60 bg-cyan-950/70 px-3 py-2 text-xs font-bold text-cyan-100 transition hover:bg-cyan-900"
+              >
+                <Play className="h-3.5 w-3.5" />
+                <span>Start FFF Round · {gameState.current_fff_index + 1}/{fffQuestionBank.length}</span>
+              </button>
+            )}
 
             {/* Select a contestant directly for the Hot Seat. */}
             {(gameState.phase === 'LOBBY' || gameState.phase === 'ROUND_COMPLETE') && (

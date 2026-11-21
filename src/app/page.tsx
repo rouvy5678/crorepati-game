@@ -15,6 +15,7 @@ import { Contestant, GameState } from '@/types/game';
 import { syncEngine, isProductionBackendMissing } from '@/utils/syncEngine';
 import { audioManager } from '@/utils/audioManager';
 import questionBank from '@/data/questions.json';
+import fffQuestionBank from '@/data/fffQuestions.json';
 
 export default function Home() {
   const [currentView, setCurrentView] = useState<'HOME' | 'HOST_LOGIN' | 'HOST' | 'GUEST_LOGIN' | 'GUEST' | 'WINNER'>('HOME');
@@ -163,6 +164,8 @@ export default function Home() {
           <span><strong>20</strong> Contestants</span><i />
           <span><strong>{questionBank.filter((question) => question.type === 'audio').length}</strong> Audio</span><i />
           <span><strong>{questionBank.filter((question) => question.type === 'visual').length}</strong> Image</span>
+          <i />
+          <span><strong>{fffQuestionBank.length}</strong> FFF Questions</span>
         </div>
       </main>
 
